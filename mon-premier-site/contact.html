@@ -110,17 +110,21 @@
                         required></textarea>
                 </p>
 
-                <fieldset>
-                    <legend>Quelles sont vos disponibilités&#42;&nbsp;?</legend>
-                    <input type="checkbox" id="matin" name="dispo" value="matin" >
-                    <label for="matin">Matin</label>
+<fieldset>
+    <legend>Quelles sont vos disponibilités&#42;&nbsp;?</legend>
 
-                    <input type="checkbox" id="apresmidi" name="dispo" value="apresmidi" >
-                    <label for="apresmidi">Après-midi</label>
+    <input type="radio" id="matin" name="dispo" value="matin" required>
+    <label for="matin">Matin</label>
 
-                    <input type="checkbox" id="soir" name="dispo" value="soir" >
-                    <label for="soir">Soir</label>
-                </fieldset>
+    <input type="radio" id="apresmidi" name="dispo" value="apresmidi">
+    <label for="apresmidi">Après-midi</label>
+
+    <input type="radio" id="soir" name="dispo" value="soir">
+    <label for="soir">Soir</label>
+
+    <input type="radio" id="indifferent" name="dispo" value="indifferent">
+    <label for="indifferent">Peu importe</label>
+</fieldset>
 
                 <div>
                     <input type="checkbox" id="consentement" name="consentement" required >
