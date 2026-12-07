@@ -4,9 +4,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width">
-    <meta name="description" content="Diagnostic en ligne">
+    <meta name="description"
+        content="Décrivez votre problème informatique en quelques minutes grâce au questionnaire de diagnostic d'Eva T'Assister, assistance informatique dans le Libournais.">
     <link rel="icon" type="image/png" href="images/favicon.png">
     <title>Diagnostic - Eva T'Assister</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -17,7 +19,7 @@
                 <li><a href="assistance.html">Assistance</a></li>
                 <li><a href="developpement.html">Développement</a></li>
                 <li><a href="formules.html">Formules</a></li>
-                <li>Diagnostic</li>
+                <li><a href="diagnostic.html" aria-current="page">Diagnostic</a></li>
                 <li><a href="avisclients.html">Avis clients</a></li>
                 <li><a href="apropos.html">À propos</a></li>
                 <li><a href="contact.html">Contact</a></li>
@@ -27,8 +29,248 @@
     </header>
 
     <main>
-        <h1>Diagnostic en ligne</h1>
-        <p>Page en cours de construction</p>
+        <section class="hero">
+            <div class="container">
+                <h1>Diagnostic en ligne</h1>
+                <p>Votre ordinateur, votre imprimante ou votre connexion vous posent problème&nbsp;? Remplissez ce
+                    questionnaire&nbsp;: je reviens vers vous avec une solution adaptée.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Décrivez votre problème</h2>
+                <p>Répondez aux questions dans l'ordre&nbsp;: elles me permettent de comprendre votre panne avant
+                    même de vous rappeler. Les champs marqués d'un astérisque (&#42;) sont obligatoires.</p>
+
+                <form action="https://formspree.io/f/VOTRE-ID" method="post">
+                <!--L'APPAREIL-->
+                    <fieldset>
+                        <legend>1. Votre appareil</legend>
+
+                        <fieldset>
+                            <legend>Quel appareil pose problème&nbsp;?&#42;</legend>
+                            <input type="radio" id="app-portable" name="appareil" value="Ordinateur portable" required>
+                            <label for="app-portable">Ordinateur portable</label>
+                            <input type="radio" id="app-fixe" name="appareil" value="Ordinateur fixe">
+                            <label for="app-fixe">Ordinateur fixe</label>
+                            <input type="radio" id="app-tablette" name="appareil" value="Tablette">
+                            <label for="app-tablette">Tablette</label>
+                            <input type="radio" id="app-smartphone" name="appareil" value="Smartphone">
+                            <label for="app-smartphone">Smartphone</label>
+                            <input type="radio" id="app-imprimante" name="appareil" value="Imprimante">
+                            <label for="app-imprimante">Imprimante</label>
+                            <input type="radio" id="app-box" name="appareil" value="Box ou Wi-Fi">
+                            <label for="app-box">Box ou Wi-Fi</label>
+                            <input type="radio" id="app-autre" name="appareil" value="Autre">
+                            <label for="app-autre">Autre</label>
+                        </fieldset>
+
+                        <label for="systeme">Quel est son système d'exploitation&nbsp;?</label>
+                        <select id="systeme" name="systeme">
+                            <option value="">-- Choisissez --</option>
+                            <option value="Windows 11">Windows 11</option>
+                            <option value="Windows 10">Windows 10</option>
+                            <option value="macOS">macOS (Apple)</option>
+                            <option value="Android">Android</option>
+                            <option value="iOS">iPhone ou iPad</option>
+                            <option value="Je ne sais pas">Je ne sais pas</option>
+                        </select>
+
+
+                        <label for="age">Quel âge a votre appareil&nbsp;?</label>
+                        <select id="age" name="age">
+                            <option value="">-- Choisissez --</option>
+                            <option value="Moins de 2 ans">Moins de 2&nbsp;ans</option>
+                            <option value="2 à 5 ans">De 2 à 5&nbsp;ans</option>
+                            <option value="Plus de 5 ans">Plus de 5&nbsp;ans</option>
+                            <option value="Je ne sais pas">Je ne sais pas</option>
+                        </select>
+
+                    </fieldset>
+
+                    <!--LE PROBLÈME-->
+
+                    <fieldset>
+                        <legend>2. Le problème</legend>
+
+                        <fieldset>
+                            <legend>Quel type de problème rencontrez-vous&nbsp;?</legend>
+                            <input type="checkbox" id="pb-lent" name="probleme" value="Lenteur">
+                            <label for="pb-lent">L'appareil est lent</label>
+                            <input type="checkbox" id="pb-demarre" name="probleme" value="Ne démarre pas">
+                            <label for="pb-demarre">Il ne démarre pas ou s'éteint tout seul</label>
+                            <input type="checkbox" id="pb-ecran" name="probleme" value="Écran">
+                            <label for="pb-ecran">Problème d'écran ou d'affichage</label>
+                            <input type="checkbox" id="pb-internet" name="probleme" value="Internet">
+                            <label for="pb-internet">Pas d'Internet ou Wi-Fi instable</label>
+                            <input type="checkbox" id="pb-virus" name="probleme" value="Virus">
+                            <label for="pb-virus">Virus, publicités ou fenêtres suspectes</label>
+                            <input type="checkbox" id="pb-imprimante" name="probleme" value="Imprimante">
+                            <label for="pb-imprimante">L'imprimante ne fonctionne pas</label>
+                            <input type="checkbox" id="pb-mail" name="probleme" value="Messagerie">
+                            <label for="pb-mail">Problème de boîte mail</label>
+                            <input type="checkbox" id="pb-logiciel" name="probleme" value="Logiciel">
+                            <label for="pb-logiciel">Un logiciel à installer ou qui ne marche pas</label>
+                            <input type="checkbox" id="pb-donnees" name="probleme" value="Données perdues">
+                            <label for="pb-donnees">Fichiers ou photos perdus</label>
+                            <input type="checkbox" id="pb-autre" name="probleme" value="Autre">
+                            <label for="pb-autre">Autre</label>
+                        </fieldset>
+
+                        <label for="description">Décrivez votre problème en quelques mots&#42;</label>
+                        <textarea id="description" name="description" rows="5" required
+                            placeholder="Exemple : quand j'allume l'ordinateur, l'écran reste noir..."></textarea>
+
+                        <label for="message-erreur">Un message d'erreur s'affiche-t-il&nbsp;? Si oui, recopiez-le
+                            ici</label>
+                        <textarea id="message-erreur" name="message-erreur" rows="3"></textarea>
+                        <p class="notice">Astuce&nbsp;: vous pouvez aussi prendre l'écran en photo avec votre téléphone
+                            et me l'envoyer lorsque je vous recontacte.</p>
+                    </fieldset>
+
+                    <!--LE CONTEXTE-->
+
+                    <fieldset>
+                        <legend>3. Le contexte</legend>
+
+                        <label for="depuis">Depuis quand le problème existe-t-il&nbsp;?&#42;</label>
+                        <select id="depuis" name="depuis" required>
+                            <option value="">-- Choisissez --</option>
+                            <option value="Aujourd'hui">Aujourd'hui</option>
+                            <option value="Quelques jours">Depuis quelques jours</option>
+                            <option value="Quelques semaines">Depuis quelques semaines</option>
+                            <option value="Plus d'un mois">Depuis plus d'un mois</option>
+                        </select>
+
+                        <fieldset>
+                            <legend>À quelle fréquence se produit-il&nbsp;?&#42;</legend>
+                            <input type="radio" id="freq-tout" name="frequence" value="En permanence" required>
+                            <label for="freq-tout">En permanence</label>
+                            <input type="radio" id="freq-parfois" name="frequence" value="De temps en temps">
+                            <label for="freq-parfois">De temps en temps</label>
+                            <input type="radio" id="freq-action" name="frequence" value="Lors d'une action précise">
+                            <label for="freq-action">Seulement quand je fais une action précise</label>
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>Que s'est-il passé juste avant&nbsp;? (plusieurs choix possibles)</legend>
+                            <input type="checkbox" id="av-maj" name="avant" value="Mise à jour">
+                            <label for="av-maj">Une mise à jour</label>
+                            <input type="checkbox" id="av-logiciel" name="avant" value="Nouveau logiciel">
+                            <label for="av-logiciel">L'installation d'un logiciel ou d'une application</label>
+                            <input type="checkbox" id="av-materiel" name="avant" value="Nouveau matériel">
+                            <label for="av-materiel">Le branchement d'un nouvel appareil</label>
+                            <input type="checkbox" id="av-choc" name="avant" value="Chute ou liquide">
+                            <label for="av-choc">Une chute, un choc ou un liquide renversé</label>
+                            <input type="checkbox" id="av-courant" name="avant" value="Coupure de courant">
+                            <label for="av-courant">Une coupure de courant ou un orage</label>
+                            <input type="checkbox" id="av-mail" name="avant" value="Lien ou pièce jointe">
+                            <label for="av-mail">L'ouverture d'un lien ou d'une pièce jointe suspecte</label>
+                            <input type="checkbox" id="av-rien" name="avant" value="Rien de particulier">
+                            <label for="av-rien">Rien de particulier / je ne sais pas</label>
+                        </fieldset>
+                        <p class="notice">Si votre appareil a pris l'eau, ne l'allumez pas et débranchez-le&nbsp;:
+                            vous éviterez d'aggraver les dégâts.</p>
+                    </fieldset>
+
+                    <!--CE QUI A ETE ESSAYE-->
+
+                    <fieldset>
+                        <legend>4. Ce que vous avez déjà essayé</legend>
+
+                        <fieldset>
+                            <legend>Qu'avez-vous déjà tenté&nbsp;? (plusieurs choix possibles)</legend>
+                            <input type="checkbox" id="es-redem" name="essaye" value="Redémarrer">
+                            <label for="es-redem">Redémarrer l'appareil</label>
+                            <input type="checkbox" id="es-debranche" name="essaye" value="Débrancher et rebrancher">
+                            <label for="es-debranche">Débrancher et rebrancher les câbles ou la box</label>
+                            <input type="checkbox" id="es-antivirus" name="essaye" value="Antivirus">
+                            <label for="es-antivirus">Lancer un antivirus</label>
+                            <input type="checkbox" id="es-aide" name="essaye" value="Aide d'un tiers">
+                            <label for="es-aide">Demander de l'aide à quelqu'un d'autre</label>
+                            <input type="checkbox" id="es-rien" name="essaye" value="Rien">
+                            <label for="es-rien">Rien pour l'instant</label>
+                        </fieldset>
+                    </fieldset>
+
+                    <!--LA DEMANDE-->
+
+                    <fieldset>
+                        <legend>5. Votre demande</legend>
+
+                        <fieldset>
+                            <legend>L'appareil s'allume-t-il et a-t-il accès à Internet&nbsp;?&#42;</legend>
+                            <input type="radio" id="acces-oui" name="acces" value="Oui" required>
+                            <label for="acces-oui">Oui</label>
+                            <input type="radio" id="acces-non" name="acces" value="Non">
+                            <label for="acces-non">Non</label>
+                            <input type="radio" id="acces-nsp" name="acces" value="Je ne sais pas">
+                            <label for="acces-nsp">Je ne sais pas</label>
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>Contient-il des fichiers importants qui ne sont pas sauvegardés ailleurs&nbsp;?&#42;
+                            </legend>
+                            <input type="radio" id="donnees-oui" name="donnees" value="Oui" required>
+                            <label for="donnees-oui">Oui</label>
+                            <input type="radio" id="donnees-non" name="donnees" value="Non">
+                            <label for="donnees-non">Non</label>
+                            <input type="radio" id="donnees-nsp" name="donnees" value="Je ne sais pas">
+                            <label for="donnees-nsp">Je ne sais pas</label>
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>Quel est le degré d'urgence&nbsp;?&#42;</legend>
+                            <input type="radio" id="urg-bloque" name="urgence" value="Bloquant" required>
+                            <label for="urg-bloque">Je suis bloqué(e), c'est urgent</label>
+                            <input type="radio" id="urg-gene" name="urgence" value="Gênant">
+                            <label for="urg-gene">C'est gênant, mais je peux attendre quelques jours</label>
+                            <input type="radio" id="urg-pas" name="urgence" value="Pas urgent">
+                            <label for="urg-pas">Ce n'est pas urgent</label>
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>Quel type d'intervention préférez-vous&nbsp;?&#42;</legend>
+                            <input type="radio" id="mode-distance" name="mode" value="À distance" required>
+                            <label for="mode-distance">À distance</label>
+                            <input type="radio" id="mode-domicile" name="mode" value="À domicile">
+                            <label for="mode-domicile">À domicile</label>
+                            <input type="radio" id="mode-indiff" name="mode" value="Peu importe">
+                            <label for="mode-indiff">Peu importe, je vous laisse me conseiller</label>
+                        </fieldset>
+                    </fieldset>
+
+                    <!--COORDONNÉES CLIENTS-->
+
+                    <fieldset>
+                        <legend>6. Vos coordonnées</legend>
+
+                        <label for="nom">Nom et prénom&#42;</label>
+                        <input type="text" id="nom" name="nom" autocomplete="name" required>
+
+                        <label for="email">Adresse e-mail&#42;</label>
+                        <input type="email" id="email" name="email" autocomplete="email" required>
+
+                        <label for="telephone">Téléphone&#42;</label>
+                        <input type="tel" id="telephone" name="telephone" autocomplete="tel" inputmode="tel"
+                            pattern="0[1-9]([ .]?[0-9]{2}){4}" placeholder="06 12 34 56 78" required>
+
+                        <label for="commune">Commune&#42;</label>
+                        <input type="text" id="commune" name="commune" autocomplete="address-level2" required>
+                    </fieldset>
+
+                    <input type="checkbox" id="consentement" name="consentement" required>
+                    <label for="consentement">J'accepte que mes informations soient utilisées pour traiter ma
+                        demande.&#42;</label>
+
+                    <button type="submit" class="btn">Envoyer mon diagnostic</button>
+
+                </form>
+            </div>
+        </section>
+
+
     </main>
 
     <footer>
