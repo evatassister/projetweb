@@ -30,9 +30,11 @@
     <main>
 
         <section class="hero">
-            <div class="contenair">
+            <div class="container">
                 <img src="images/banniere4.webp" width="600" height="225" alt="">
-                <h1>Votre avis compte&nbsp;!</h1>
+                <div class="section-title">
+                    <h1>Votre avis compte&nbsp;!</h1>
+                </div>
                 <p>Votre expérience est précieuse&nbsp;! Partagez à votre tour votre expérience avec Eva T'Assister.
                     Chaque
                     avis contribue à améliorer mes services.</p>
@@ -41,68 +43,71 @@
         </section>
 
         <section class="formulaire">
-            <div class="section-title">
-                <h2>Partagez votre expérience</h2>
+            <div class="container">
+                <div class="section-title">
+                    <h2>Partagez votre expérience</h2>
+                </div>
+
+                <p>Les champs marqués d'un * sont obligatoires.</p>
+
+                <form action="..." method="post">
+
+
+                    <p>
+                        <label for="name">Prénom&#42;&nbsp;:</label>
+                        <input type="text" name="name" id="name" placeholder="Votre prénom" required>
+                    </p>
+
+
+                    <label for="prestation">Type de prestation&#42;&nbsp;:</label>
+                    <select name="prestation" id="prestation" required>
+                        <option value="">Veuillez choisir une prestation</option>
+                        <option value="assistance">Assistance informatique</option>
+                        <option value="depannage">Dépannage informatique</option>
+                        <option value="installation">Installation et configuration</option>
+                        <option value="creationsite">Création de site internet</option>
+                        <option value="developpement">Développement web</option>
+                        <option value="refonte">Refonte de site internet</option>
+                        <option value="maintenance">Maintenance informatique ou web</option>
+                        <option value="autre">Autre demande</option>
+                    </select>
+
+
+                    <p>
+                        <label for="message">Votre message&#42;&nbsp;:</label>
+                        <textarea id="message" name="message" placeholder="Écrivez votre message ici..."
+                            required></textarea>
+                    </p>
+
+                    <fieldset class="notation">
+                        <legend>Votre note&#42;</legend>
+
+                        <input type="radio" id="note5" name="note" value="5" required>
+                        <label for="note5" title="5 étoiles">★<span class="visuellement-cache">5 étoiles</span></label>
+
+                        <input type="radio" id="note4" name="note" value="4">
+                        <label for="note4" title="4 étoiles">★<span class="visuellement-cache">4 étoiles</span></label>
+
+                        <input type="radio" id="note3" name="note" value="3">
+                        <label for="note3" title="3 étoiles">★<span class="visuellement-cache">3 étoiles</span></label>
+
+                        <input type="radio" id="note2" name="note" value="2">
+                        <label for="note2" title="2 étoiles">★<span class="visuellement-cache">2 étoiles</span></label>
+
+                        <input type="radio" id="note1" name="note" value="1">
+                        <label for="note1" title="1 étoile">★<span class="visuellement-cache">1 étoile</span></label>
+                    </fieldset>
+
+                    <p>
+                        <input type="checkbox" id="publication" name="publication" required>
+                        <label for="publication">J'accepte que mon avis soit publié sur le site avec mon
+                            prénom&#42;</label>
+                    </p>
+                    <p>
+                        <button type="submit" class="btn">Envoyer mon avis</button>
+                    </p>
+                </form>
             </div>
-
-            <p>Les champs marqués d'un * sont obligatoires.</p>
-
-            <form action="..." method="post">
-
-
-                <p>
-                    <label for="name">Prénom&#42;&nbsp;:</label>
-                    <input type="text" name="name" id="name" placeholder="Votre prénom" required>
-                </p>
-
-
-                <label for="prestation">Type de prestation&#42;&nbsp;:</label>
-                <select name="prestation" id="prestation" required>
-                    <option value="">Veuillez choisir une prestation</option>
-                    <option value="assistance">Assistance informatique</option>
-                    <option value="depannage">Dépannage informatique</option>
-                    <option value="installation">Installation et configuration</option>
-                    <option value="creationsite">Création de site internet</option>
-                    <option value="developpement">Développement web</option>
-                    <option value="refonte">Refonte de site internet</option>
-                    <option value="maintenance">Maintenance informatique ou web</option>
-                    <option value="autre">Autre demande</option>
-                </select>
-
-
-                <p>
-                    <label for="message">Votre message&#42;&nbsp;:</label>
-                    <textarea id="message" name="message" placeholder="Écrivez votre message ici..."
-                        required></textarea>
-                </p>
-
-                <fieldset class="notation">
-                    <legend>Votre note&#42;</legend>
-
-                    <input type="radio" id="note5" name="note" value="5" required>
-                    <label for="note5" title="5 étoiles">★<span class="visuellement-cache">5 étoiles</span></label>
-
-                    <input type="radio" id="note4" name="note" value="4">
-                    <label for="note4" title="4 étoiles">★<span class="visuellement-cache">4 étoiles</span></label>
-
-                    <input type="radio" id="note3" name="note" value="3">
-                    <label for="note3" title="3 étoiles">★<span class="visuellement-cache">3 étoiles</span></label>
-
-                    <input type="radio" id="note2" name="note" value="2">
-                    <label for="note2" title="2 étoiles">★<span class="visuellement-cache">2 étoiles</span></label>
-
-                    <input type="radio" id="note1" name="note" value="1">
-                    <label for="note1" title="1 étoile">★<span class="visuellement-cache">1 étoile</span></label>
-                </fieldset>
-
-                <p>
-                    <input type="checkbox" id="publication" name="publication" required>
-                    <label for="publication">J'accepte que mon avis soit publié sur le site avec mon prénom&#42;</label>
-                </p>
-                <p>
-                    <button type="submit">Envoyer mon avis</button>
-                </p>
-            </form>
         </section>
 
         <!--rajouter une automatisation des publications d'avis site et google-->
