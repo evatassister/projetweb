@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width">
     <meta name="description"
         content="Eva T'Assister vous accompagne pour tous vos besoins informatiques, du dépannage à l'accompagnement personnalisé, à domicile comme à distance">
-    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="icon" type="image/png" href="images/favicon.webp">
     <title>Assistance - Eva T'Assister</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -33,13 +33,14 @@
         <section class="hero">
             <div class="container">
 
-                <img src="images/bannniere2.png" width="600" alt="">
+                <img src="images/bannniere2.webp" width="600" height="225" alt="">
 
                 <h1>Assistance informatique à domicile et à distance</h1>
 
                 <p>Que ce soit pour résoudre un problème, installer vos équipements ou améliorer votre confort
                     numérique, je
                     vous propose une assistance informatique adaptée à vos besoins.</p>
+                <div class="hero-line"></div>
             </div>
         </section>
 
@@ -52,7 +53,7 @@
 
                 <div class="services">
                     <article class="service">
-                        <img src="images/depannage.png" alt="" width="80" height="80">
+                        <i data-lucide="wrench" class="service-icon" aria-hidden="true"></i>
                         <h3>Dépannage informatique</h3>
                         <ul class="features">
                             <li>Diagnostic des dysfonctionnements</li>
@@ -63,7 +64,7 @@
 
 
                     <article class="service">
-                        <img src="images/installation.png" alt="" width="80" height="80">
+                        <i data-lucide="download" class="service-icon" aria-hidden="true"></i>
                         <h3>Installation et configuration</h3>
                         <ul class="features">
                             <li>Installation de logiciels</li>
@@ -73,7 +74,7 @@
                     </article>
 
                     <article class="service">
-                        <img src="images/entretien.png" alt="" width="80" height="80">
+                        <i data-lucide="gauge" class="service-icon" aria-hidden="true"></i>
                         <h3>Entretien et optimisation</h3>
                         <ul class="features">
                             <li>Nettoyage logiciel</li>
@@ -83,7 +84,7 @@
                     </article>
 
                     <article class="service">
-                        <img src="images/reseau.png" alt="" width="80" height="80">
+                        <i data-lucide="wifi" class="service-icon" aria-hidden="true"></i>
                         <h3>Réseau et connexion</h3>
                         <ul class="features">
                             <li>Configuration Wi-Fi</li>
@@ -93,7 +94,7 @@
                     </article>
 
                     <article class="service">
-                        <img src="images/accompagnement.png" alt="" width="80" height="80">
+                        <i data-lucide="graduation-cap" class="service-icon" aria-hidden="true"></i>
                         <h3>Accompagnement informatique</h3>
                         <ul class="features">
                             <li>Aide à la prise en main</li>
@@ -137,7 +138,7 @@
                 <div class="services">
 
                     <article class="service">
-                        <img src="images/distance.png" alt="" width="80" height="80">
+                        <i data-lucide="monitor-smartphone" class="service-icon" aria-hidden="true"></i>
                         <h3>À distance</h3>
                         <p>Pour certains problèmes logiciels ou paramétrages pouvant être réalisés via une connexion
                             sécurisée,
@@ -145,7 +146,7 @@
                     </article>
 
                     <article class="service">
-                        <img src="images/domicile.png" alt="" width="80" height="80">
+                        <i data-lucide="house" class="service-icon" aria-hidden="true"></i>
                         <h3>À domicile</h3>
                         <p>Pour les problèmes nécessitant une intervention physique, la configuration de matériel ou
                             un
@@ -158,7 +159,9 @@
         <!--DEMANDE DE DIAGNOSTIC-->
         <section class="quote-section">
             <div class="container">
-                <h2>Un problème informatique&nbsp;?</h2>
+                <div class="section-title">
+                    <h2>Un problème informatique&nbsp;?</h2>
+                </div>
                 <p>Répondez au questionnaire et bénéficiez d'un accompagnement adapté à vos besoins</p>
                 <a href="diagnostic.html" class="btn">Lancer un diagnostic</a>
             </div>
@@ -167,7 +170,9 @@
         <!--MES TARIFS ET AVIS CLIENTS-->
         <section class="quote-section">
             <div class="container">
-                <h2>Pour plus d'informations</h2>
+                <div class="section-title">
+                    <h2>Pour plus d'informations</h2>
+                </div>
                 <a href="formules.html" class="btn">Retrouvez tous mes tarifs</a>
                 <a href="avisclients.html" class="btn">Les avis de mes clients</a>
             </div>
@@ -176,8 +181,13 @@
     </main>
 
     <footer>
-        <p>&#169; 2026 Eva T'Assister. Tous droits réservés.</p>
+        <p>&copy; 2026 Eva T'Assister. Tous droits réservés.</p>
     </footer>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+    </script>
 
 </body>
 
