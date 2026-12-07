@@ -5,11 +5,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width">
     <title>Contact - Eva T'Assister</title>
-    <link rel="icon" type="image/png" href="images/favicon.png" >
+    <link rel="icon" type="image/png" href="images/favicon.png">
     <meta name="Description"
-        content="Contactez Eva T'Assister pour toute demande d'assistance informatique, de dépannage à domicile ou de création web. Obtenez des renseignements personnalisés et votre devis facilement." >
+        content="Contactez Eva T'Assister pour toute demande d'assistance informatique, de dépannage à domicile ou de création web. Obtenez des renseignements personnalisés et votre devis facilement.">
     <link rel="stylesheet" href="style.css">
-    </head>
+</head>
 
 
 <body>
@@ -30,138 +30,154 @@
         </nav>
     </header>
     <main>
-        <section>
-
-            <img src="images/banniere.png" alt=", assistance informatique et développement web" width="600" height="200">
+        <section class="hero">
+            <div class="container"></div>
+            <img src="images/banniere.png" alt="Assistance informatique et développement web" width="600" height="200">
 
             <h1>Un projet, une question ou un problème informatique&nbsp;?</h1>
 
             <p><em>Ne restez pas sans solution. Échangeons ensemble pour trouver la réponse adaptée à vos besoins.</em>
             </p>
-        </section>
-        <form action="contact_requests" method="POST">
-            <section class="formulaire">
-                <h2>Formulaire de contact</h2>
-
-<p>Les champs marqués d'un * sont obligatoires.</p>
-
-                <h3>Informations personnelles</h3>
-
-                <p>
-                    <label for="name">Nom et prénom&#42;&nbsp;:</label>
-                    <input type="text" name="name" id="name" placeholder="Votre nom et prénom" required >
-                </p>
-
-                <p>
-                    <label for="email">Adresse e-mail&#42;&nbsp;:</label>
-                    <input type="email" id="email" name="email" placeholder="exemple@email.com" autocomplete="email"
-                        required >
-                </p>
-
-                <p>
-                    <label for="phone">Numéro de téléphone&#42;&nbsp;:</label>
-                    <input type="tel" name="phone" id="phone" placeholder="ex.&nbsp;: 06 20 32 58 69"
-                        pattern="0[1-9]( ?[0-9]{2}){4}" required >
-                </p>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="ville">Ville&#42;&nbsp;:</label>
-                        <input type="text" name="ville" id="ville" placeholder="votre ville"
-                            autocomplete="address-level2" required >
-                    </div>
-                    <div class="form-group">
-                        <label for="code-postal">Code postal&#42;&nbsp;:</label>
-                        <input type="text" name="code-postal" id="code-postal" placeholder="ex.&nbsp;: 33630"
-                            pattern="[0-9]{5}" inputmode="numeric" autocomplete="postal-code" required >
-                    </div>
-                </div>
-
-                <h3>Votre demande</h3>
-
-                <div>
-                    <label for="prestation">Type de prestation&#42;&nbsp;:</label>
-                    <select name="prestation" id="prestation" required>
-                        <option value="">Veuillez choisir une option</option>
-                        <option value="assistance">Assistance informatique</option>
-                        <option value="depannage">Dépannage informatique</option>
-                        <option value="installation">Installation et configuration</option>
-                        <option value="creationsite">Création de site internet</option>
-                        <option value="developpement">Développement web</option>
-                        <option value="refonte">Refonte de site internet</option>
-                        <option value="maintenance">Maintenance informatique ou web</option>
-                        <option value="autre">Autre demande</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label for="demande">Objet de votre demande&#42;&nbsp;:</label>
-                    <select name="demande" id="demande" required>
-                        <option value="">Veuillez choisir une option</option>
-                        <option value="renseignement">Demande de renseignement</option>
-                        <option value="devis">Demande de devis</option>
-                        <option value="intervention">Demande d'intervention</option>
-                        <option value="autre">Autre demande</option>
-                    </select>
-                </div>
-
-                <p>
-                    <label for="message">Votre message&#42;&nbsp;:</label>
-                    <textarea id="message" name="message" placeholder="Écrivez votre message ici..."
-                        required></textarea>
-                </p>
-
-<fieldset>
-    <legend>Quelles sont vos disponibilités&#42;&nbsp;?</legend>
-
-    <input type="radio" id="matin" name="dispo" value="matin" required>
-    <label for="matin">Matin</label>
-
-    <input type="radio" id="apresmidi" name="dispo" value="apresmidi">
-    <label for="apresmidi">Après-midi</label>
-
-    <input type="radio" id="soir" name="dispo" value="soir">
-    <label for="soir">Soir</label>
-
-    <input type="radio" id="indifferent" name="dispo" value="indifferent">
-    <label for="indifferent">Peu importe</label>
-</fieldset>
-
-                <div>
-                    <input type="checkbox" id="consentement" name="consentement" required >
-                    <label for="consentement">J'accepte que mes données soient utilisées pour traiter ma
-                        demande&#42;</label>
-                </div>
-
-                <p>
-                    <button type="submit">Envoyer ma demande</button>
-                </p>
-            </section>
-        </form>
-        <section>
-
-            <h2>Votre demande en 4 étapes</h2>
-
-            <ol>
-                <li><strong>Vous envoyez votre demande</strong> en expliquant votre besoin dans le formulaire.</li>
-                <li><strong>J'étudie votre besoin</strong> et je prends connaissance de votre demande.</li>
-                <li><strong>Nous échangeons</strong> pour préciser ensemble les détails de votre projet ou de votre
-                    problème.</li>
-                <li><strong>Nous trouvons une solution</strong> : vous recevez une proposition adaptée, un devis ou une
-                    date d'intervention.</li>
-            </ol>
+            </div>
         </section>
 
-        <section>
-            <h2>Une assistance informatique au plus proche de vous</h2>
 
-            <ul>
-                <li>Libourne, Saint-Médard-de-Guizières, Les Églisottes, Guîtres, Saint-Denis-de-Pile, Coutras.</li>
-                <li>Intervention à domicile.</li>
-                <li>Possibilité d'assistance à distance lorsque la prestation le permet.</li>
-                <li>Création et développement web accessibles indépendamment de la localisation.</li>
-                <li>Devis gratuit.</li>
-            </ul>
+        <section class="formulaire">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Formulaire de contact</h2>
+                </div>
+                <p>Les champs marqués d'un * sont obligatoires.</p>
+                <form action="contact_requests" method="POST">
+                    <h3>Informations personnelles</h3>
+
+                    <p>
+                        <label for="name">Nom et prénom&#42;&nbsp;:</label>
+                        <input type="text" name="name" id="name" placeholder="Votre nom et prénom" required>
+                    </p>
+
+                    <p>
+                        <label for="email">Adresse e-mail&#42;&nbsp;:</label>
+                        <input type="email" id="email" name="email" placeholder="exemple@email.com" autocomplete="email"
+                            required>
+                    </p>
+
+                    <p>
+                        <label for="phone">Numéro de téléphone&#42;&nbsp;:</label>
+                        <input type="tel" name="phone" id="phone" placeholder="ex.&nbsp;: 06 20 32 58 69"
+                            pattern="0[1-9]( ?[0-9]{2}){4}" required>
+                    </p>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ville">Ville&#42;&nbsp;:</label>
+                            <input type="text" name="ville" id="ville" placeholder="votre Ville"
+                                autocomplete="address-level2" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="code-postal">Code postal&#42;&nbsp;:</label>
+                            <input type="text" name="code-postal" id="code-postal" placeholder="ex.&nbsp;: 33630"
+                                pattern="[0-9]{5}" inputmode="numeric" autocomplete="postal-code" required>
+                        </div>
+                    </div>
+
+                    <h3>Votre demande</h3>
+
+                    <div>
+                        <label for="prestation">Type de prestation&#42;&nbsp;:</label>
+                        <select name="prestation" id="prestation" required>
+                            <option value="">Veuillez choisir une option</option>
+                            <option value="assistance">Assistance informatique</option>
+                            <option value="depannage">Dépannage informatique</option>
+                            <option value="installation">Installation et configuration</option>
+                            <option value="creationsite">Création de site internet</option>
+                            <option value="developpement">Développement web</option>
+                            <option value="refonte">Refonte de site internet</option>
+                            <option value="maintenance">Maintenance informatique ou web</option>
+                            <option value="autre">Autre demande</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="demande">Objet de votre demande&#42;&nbsp;:</label>
+                        <select name="demande" id="demande" required>
+                            <option value="">Veuillez choisir une option</option>
+                            <option value="renseignement">Demande de renseignement</option>
+                            <option value="devis">Demande de devis</option>
+                            <option value="intervention">Demande d'intervention</option>
+                            <option value="autre">Autre demande</option>
+                        </select>
+                    </div>
+
+                    <p>
+                        <label for="message">Votre message&#42;&nbsp;:</label>
+                        <textarea id="message" name="message" placeholder="Écrivez votre message ici..."
+                            required></textarea>
+                    </p>
+
+                    <fieldset>
+                        <legend>Quelles sont vos disponibilités&#42;&nbsp;?</legend>
+
+                        <input type="radio" id="matin" name="dispo" value="matin" required>
+                        <label for="matin">Matin</label>
+
+                        <input type="radio" id="apresmidi" name="dispo" value="apresmidi">
+                        <label for="apresmidi">Après-midi</label>
+
+                        <input type="radio" id="soir" name="dispo" value="soir">
+                        <label for="soir">Soir</label>
+
+                        <input type="radio" id="indifferent" name="dispo" value="indifferent">
+                        <label for="indifferent">Peu importe</label>
+                    </fieldset>
+
+                    <div>
+                        <input type="checkbox" id="consentement" name="consentement" required>
+                        <label for="consentement">J'accepte que mes données soient utilisées pour traiter ma
+                            demande&#42;</label>
+                    </div>
+
+                    <p>
+                        <button type="submit" class="btn">Envoyer ma demande</button>
+                    </p>
+                </form>
+            </div>
+        </section>
+
+
+        <section class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Votre demande en 4 étapes</h2>
+                </div>
+
+                <ol class="features">
+                    <li><strong>Vous envoyez votre demande</strong> en expliquant votre besoin dans le formulaire.</li>
+                    <li><strong>J'étudie votre besoin</strong> et je prends connaissance de votre demande.</li>
+                    <li><strong>Nous échangeons</strong> pour préciser ensemble les détails de votre projet ou de votre
+                        problème.</li>
+                    <li><strong>Nous trouvons une solution</strong>&nbsp;: vous recevez une proposition adaptée, un
+                        devis ou
+                        une
+                        date d'intervention.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Une assistance informatique au plus proche de vous</h2>
+                </div>
+
+                <ul class="features">
+                    <li>Libourne, Saint-Médard-de-Guizières, Les Églisottes, Guîtres, Saint-Denis-de-Pile, Coutras.</li>
+                    <li>Intervention à domicile.</li>
+                    <li>Possibilité d'assistance à distance lorsque la prestation le permet.</li>
+                    <li>Création et développement web accessibles indépendamment de la localisation.</li>
+                    <li>Devis gratuit.</li>
+                </ul>
+            </div>
         </section>
     </main>
 

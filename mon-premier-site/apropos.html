@@ -7,6 +7,7 @@
     <meta name="description" content="Découvrez Eva T'Assister">
     <link rel="icon" type="image/png" href="images/favicon.png">
     <title>À propos - Eva T'Assister</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -27,9 +28,105 @@
     </header>
 
     <main>
-        <h1>À propos</h1>
-        <p>Page en cours de construction</p>
+        <section class="hero">
+            <div class="container">
+                <img src="images/eva.jpg" alt="Eva, fondatrice d'Eva T'Assister" width="200" height="305" class="photo-profil">
+                <h1>Bienvenue chez Eva T'Assister !</h1>
+                <p>Derrière Eva T'Assister, il y a une volonté simple : rendre l'informatique plus accessible et
+                    accompagner chacun dans ses projets numériques.</p>
+
+                <p>Je m'appelle Eva et j'apprends à coder depuis 3&nbsp;ans. J'ai commencé avec des amis, en apprenant le langage Lua pour
+                    créer un serveur de jeu roleplay sur FiveM, et j'y ai découvert une véritable passion. Depuis, je ne
+                    cesse d'apprendre et de m'améliorer que ce soit sur l'informatique ou le développement.</p>
+
+                <p>Cette passion m'a amenée à concevoir de véritables plateformes de gestion (comptabilité, stocks,
+                    employés, rendez-vous) utilisées au quotidien par plusieurs serveurs de jeu et joueurs. Aujourd'hui, je mets ces
+                    compétences au service des particuliers et des professionnels, pour leur assistance informatique
+                    comme pour leurs sites internet.</p>
+            </div>
+        </section>
+
+
+        <!--MES VALEURS-->
+        <section class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Mes valeurs</h2>
+                </div>
+
+                <div class="services">
+
+                    <article class="service">
+                        <i data-lucide="ear" class="service-icon" aria-hidden="true"></i>
+                        <h3>Écoute</h3>
+                        <p>comprendre vos besoins avant de proposer une solution.</p>
+                    </article>
+
+                    <article class="service">
+                        <i data-lucide="users-collaboration" class="service-icon" aria-hidden="true"></i>
+                        <h3>Proximité</h3>
+                        <p>privilégier un accompagnement humain et accessible.</p>
+                    </article>
+
+                    <article class="service">
+                        <i data-lucide="eye" class="service-icon" aria-hidden="true"></i>
+                        <h3>Transparence</h3>
+                        <p>expliquer les interventions et annoncer les tarifs avant de commencer.</p>
+                    </article>
+
+                    <article class="service">
+                        <i data-lucide="puzzle" class="service-icon" aria-hidden="true"></i>
+                        <h3>Adaptabilité</h3>
+                        <p>proposer des solutions adaptées à votre situation et à votre budget.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!--DÉROULEMENT INTERVENTION-->
+        <section class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Ma façon de travailler</h2>
+                </div>
+
+                <p>Je privilégie une approche simple&nbsp;:</p>
+                <ol class="features">
+                    <li>Vous m'expliquez votre besoin.</li>
+                    <li>J'analyse votre situation.</li>
+                    <li>Je vous propose une solution adaptée et son tarif.</li>
+                    <li>Je réalise la prestation et vous accompagne.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!--DIAGNOSTIC ET DEVIS-->
+        <section class="quote-section">
+            <div class="container">
+                <h2>Un problème ou un projet&nbsp;?</h2>
+                <p>Faites le point sur votre besoin en quelques questions, ou contactez-moi directement pour en
+                    discuter.</p>
+                <a href="diagnostic.html" class="btn">Lancer un diagnostic</a>
+                <a href="contact.html" class="btn">Me contacter</a>
+            </div>
+        </section>
+
+        <!--MES TARIFS ET AVIS CLIENTS-->
+        <section class="quote-section">
+            <div class="container">
+                <h2>Pour plus d'informations</2>
+                    <a href="formules.html" class="btn">Retrouvez tous mes tarifs</a>
+                    <a href="avisclients.html" class="btn">Les avis de mes clients</a>
+            </div>
+        </section>
+
     </main>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+
     <footer>
         <p>&#169; 2026 Eva T'Assister. Tous droits réservés.</p>
     </footer>

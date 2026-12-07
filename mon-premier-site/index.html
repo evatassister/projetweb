@@ -1,17 +1,18 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width">
-    <meta name="description" content="Assistance informatique et développeuse web en freelance">
+    <meta name="description"
+        content="Eva T'Assister, assistance informatique à domicile et à distance et création de sites internet dans le Libournais : dépannage, installation, sites vitrines et maintenance.">
     <link rel="icon" type="image/png" href="images/favicon.png">
     <title>Accueil - Eva T'Assister</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <header>
-
         <nav class="menu">
             <ul>
                 <li>Accueil</li>
@@ -25,40 +26,92 @@
                 <li><a href="faq.html">FAQ</a></li>
             </ul>
         </nav>
-
     </header>
 
     <main>
 
-        <h1>Votre quotidien numérique, en toute simplicité</h1>
-        <img src="images/banniere.png" alt="Eva T'Assister, assistance informatique et développement web." width="600"
-            height="200">
-        <p>Besoin d'une assistance informatique ou d'un site internet à votre image&nbsp;? Eva T'Assister vous
-            accompagne avec des solutions adaptées à vos besoins.</p>
+        <section class="hero">
+            <div class="container">
 
-        <section>
-            <h2>Mes domaines d'expertise</h2>
-            <p>Des solutions simples, efficaces et sur mesure.</p>
+                <img src="images/banniere.png" alt="Eva T'Assister, assistance informatique et développement web"
+                    width="600" height="200">
 
-            <article>
-                <img src="images/icone-depannage.svg" alt="" width="120" height="120">
-                <h3>Assistance informatique</h3>
-                <p>Dépannage, installation et configuration de vos équipements.</p>
-                <a href="assistance.html" class="button">Découvrir l'assistance informatique</a>
-            </article>
+                <h1>Votre quotidien numérique, en toute simplicité</h1>
 
-            <article>
-                <img src="images/icone-developpement.svg" alt="" width="120" height="120">
-                <h3>Création et développement web</h3>
-                <p>Sites internet et solutions numériques personnalisées.</p>
-                <a href="developpement.html" class="button">Découvrir la création web</a>
-            </article>
-
+                <p>Besoin d'une assistance informatique ou d'un site internet à votre image&nbsp;? Je vous accompagne
+                    avec des solutions adaptées à vos besoins.</p>
+            </div>
         </section>
+
+        <!--DOMAINES D'EXPERTISE-->
+        <section class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Mes domaines d'expertise</h2>
+                    <p>Des solutions simples, efficaces et sur mesure.</p>
+                </div>
+
+                <div class="services">
+
+                    <article class="service">
+                        <img src="images/icone-depannage.svg" alt="" width="120" height="120">
+                        <h3>Assistance informatique</h3>
+                        <p>Dépannage, installation et configuration de vos équipements, à domicile ou à distance.</p>
+                        <a href="assistance.html" class="btn">Découvrir l'assistance informatique</a>
+                    </article>
+
+                    <article class="service">
+                        <img src="images/icone-developpement.svg" alt="" width="120" height="120">
+                        <h3>Création et développement web</h3>
+                        <p>Sites internet et solutions numériques personnalisées, de la création à la maintenance.</p>
+                        <a href="developpement.html" class="btn">Découvrir la création web</a>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!--ZONE D'INTERVENTION-->
+        <section class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Une assistance informatique au plus proche de vous</h2>
+                </div>
+
+                <ul class="features">
+                    <li>Intervention à domicile à Libourne, Saint-Médard-de-Guizières, Les Églisottes, Guîtres,
+                        Saint-Denis-de-Pile, Coutras et alentours.</li>
+                    <li>Assistance à distance lorsque la prestation le permet.</li>
+                    <li>Création et développement web, où que vous soyez.</li>
+                    <li>Devis gratuit.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!--DIAGNOSTIC ET DEVIS-->
+        <section class="quote-section">
+            <div class="container">
+                <h2>Un problème ou un projet&nbsp;?</h2>
+                <p>Faites le point sur votre besoin en quelques questions, ou contactez-moi directement pour en
+                    discuter.</p>
+                <a href="diagnostic.html" class="btn">Lancer un diagnostic</a>
+                <a href="contact.html" class="btn">Me contacter</a>
+            </div>
+        </section>
+
+        <!--MES TARIFS ET AVIS CLIENTS-->
+        <section class="quote-section">
+            <div class="container">
+                <h2>Pour plus d'informations</h2>
+                <a href="formules.html" class="btn">Retrouvez tous mes tarifs</a>
+                <a href="avisclients.html" class="btn">Les avis de mes clients</a>
+            </div>
+        </section>
+
     </main>
 
     <footer>
-        <p>&#169; 2026 Eva T'Assister. Tous droits réservés.</p>
+        <p>&copy; 2026 Eva T'Assister. Tous droits réservés.</p>
     </footer>
 
 </body>
