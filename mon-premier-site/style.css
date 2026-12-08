@@ -2,31 +2,47 @@
   box-sizing: border-box;
 }
 
-header {
-  background-color: rgb(30, 30, 51);
-  color: white;
-  padding: 8px;
+body {
   margin: 0;
-  line-height: 0;
-  font: 1em sans-serif;
+  padding: 0;
+  font: 1.1em "Lato", Arial, sans-serif;   /* Lato, sinon Arial, sinon une sans-serif */
+  line-height: 1.55;
+  background-color: rgb(0, 0, 21);
+  color: white;
 }
 
-html,
-body {
-  padding: 0;
-  background-color: rgb(0, 0, 21);
-  line-height: 1.55;
+header {
+  display: flex;
+  align-items: center;          /* logo et menu centrés verticalement */
+  justify-content: space-between; /* logo à gauche, menu à droite */
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 8px 20px;
+  background-color: rgb(30, 30, 51);
   color: white;
-  margin: auto;
-  font: 1.1em sans-serif;
+}
+
+.logo img {
+  display: block;               /* retire le petit espace sous l'image */
+  height: 48px;
+  width: auto;
+}
+
+.logo:focus-visible {
+  outline: 2px solid rgb(90, 160, 240);
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 main {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 20px;
+  padding-bottom: 20px;
 }
 
+.container {
+  max-width: 1100px;
+  margin: 0 auto;      /* centre le contenu */
+  padding: 0 20px;     /* garde un espace sur les côtés, surtout sur téléphone */
+}
 
 a {
   color: rgb(143, 143, 236);
@@ -35,58 +51,248 @@ a {
 .menu ul {
   list-style-type: none;
   padding: 0;
-  display: flex;
-  gap: 0;
   margin: 0;
-  transition: gap 0.6s;
-}
-
-.menu li {
-  width: 160px;
-  height: 50px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
 }
 
 .menu a {
-  text-decoration: none;
-  color: white;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: left;
+  display: block;
   padding: 0.5rem 0.75rem;
+  color: white;
+  text-decoration: none;
   border-radius: 4px;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+.menu a:hover,
+.menu a:focus-visible {
+  background-color: rgb(55, 55, 95);
+}
+
+.menu a[aria-current="page"] {
+  background-color: rgb(11, 92, 173);
+}
+
+h1, h2, h3 {
+  font-family: Didot, "Playfair Display", Georgia, serif;
+}
 
 footer {
   background-color: rgb(30, 30, 51);
   color: white;
   padding: 8px;
   margin: 0;
-  line-height: 0;
   font: 0.8em sans-serif;
 }
 
 .banniere-titre {
+  position: relative;
+  overflow: hidden;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-start;       /* en haut au lieu de centré verticalement */
+  justify-content: flex-start;   /* à gauche au lieu de centré horizontalement */
   width: 100%;
-  height: 500px;
-  padding: 24px;
+  min-height: 40vh;
+  padding-top: 5vh;              /* « un peu plus haut » : règle cette valeur à ton goût */
+  padding-bottom: 24px;
+  /* aligne le texte sur le bord gauche de tes sections (le .container) */
+  padding-left: max(20px, calc((100% - 1100px) / 2 + 20px));
+  padding-right: 20px;
   background-color: #1e293b;
-  /* Couleur de secours */
   background-image: var(--bg-banniere);
   background-size: cover;
   background-position: center;
-  background-repeat: no-repeat;
 }
 
-.banniere-titre h1 {
+.banniere-titre::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 21, 0.8), transparent 70%);
+}
+
+.banniere-video {
+  position: absolute;      /* 2. la vidéo sort du flux et se colle au cadre… */
+  inset: 0;                /*    …sur les 4 bords */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.banniere-contenu {
+  position: relative;
+  z-index: 1;                    /* le texte passe au-dessus du dégradé */
+  max-width: 650px;
+  text-align: left;
+}
+
+.banniere-contenu h1 {
   margin: 0;
   color: #ffffff;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
-  /* Améliore la lisibilité */
+}
+
+.banniere-contenu p {
+  margin: 32px 0 0;              /* « plus d'espace » : 24px au lieu de 12px */
+  font-size: 1.15em;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banniere-video {
+    display: none;
+  }
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background-color: rgb(10, 61, 112);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background-color: rgb(30, 120, 210);
+  transform: translateY(-2px);   /* le bouton se soulève un peu */
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.service {
+  background-color: rgb(30, 30, 51);
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid rgb(55, 55, 95);
+}
+
+.service-icon {
+  width: 48px;
+  height: 48px;
+  color: rgb(90, 160, 240);
+}
+
+/* ---------- FORMULAIRES ---------- */
+
+form {
+  color-scheme: dark;          /* listes déroulantes, cases, calendrier… en version sombre */
+}
+
+/* Les grands blocs : « 1. Votre appareil », « 2. Le problème »… */
+fieldset {
+  margin: 0 0 24px;
+  padding: 20px 24px;
+  background-color: rgb(20, 20, 40);
+  border: 1px solid rgb(55, 55, 95);
+  border-radius: 12px;
+}
+
+legend {
+  padding: 0 8px;
+  font-family: Didot, "Playfair Display", Georgia, serif;
+  font-size: 1.25em;
+}
+
+/* Les questions à l'intérieur d'un bloc : pas de deuxième cadre */
+fieldset fieldset {
+  margin: 16px 0;
+  padding: 0;
+  background: none;
+  border: none;
+}
+
+fieldset fieldset legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: 700;
+}
+
+/* Chaque label au-dessus de son champ */
+label {
+  display: block;
+  margin: 16px 0 6px;
+  font-weight: 700;
+}
+
+/* …sauf ceux des boutons radio et des cases à cocher, qui restent à côté */
+input[type="radio"] + label,
+input[type="checkbox"] + label {
+  display: inline-block;
+  margin: 0 18px 10px 6px;
+  font-weight: 400;
+}
+
+/* Les champs de saisie */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;               /* Lato, comme le reste du texte */
+  color: white;
+  background-color: rgb(0, 0, 21);
+  border: 1px solid rgb(80, 80, 130);
+  border-radius: 8px;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;            /* on peut l'agrandir en hauteur seulement */
+}
+
+::placeholder {
+  color: rgb(150, 150, 180);
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: rgb(11, 92, 173);   /* cases cochées en bleu */
+  vertical-align: middle;
+}
+
+/* Le champ où l'on écrit est bien visible, même au clavier */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid rgb(90, 160, 240);
+  outline-offset: 2px;
+}
+
+/* Bordure rouge sur un champ mal rempli, seulement après que la personne l'a touché */
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: #ff6b6b;
+}
+
+/* Tes encadrés d'astuce */
+.notice {
+  padding: 10px 14px;
+  background-color: rgba(11, 92, 173, 0.15);
+  border-left: 4px solid rgb(11, 92, 173);
+  border-radius: 4px;
+}
+
+/* Le bouton d'envoi reprend ton style .btn */
+button.btn {
+  margin-top: 12px;
+  font: inherit;
+  border: none;
+  cursor: pointer;
 }
