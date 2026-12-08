@@ -24,20 +24,18 @@
             <ul>
                 <li><a href="assistance.html" aria-current="page">Assistance</a></li>
                 <li><a href="developpement.html">Développement</a></li>
-                <li><a href="formules.html">Formules</a></li>
-                <li><a href="diagnostic.html">Diagnostic</a></li>
                 <li><a href="avisclients.html">Avis clients</a></li>
                 <li><a href="apropos.html">À propos</a></li>
                 <li><a href="contact.html">Contact</a></li>
-                <li><a href="faq.html">FAQ</a></li>
             </ul>
         </nav>
+        <a href="diagnostic.html" class="menu-cta">Diagnostic en ligne</a>
     </header>
 
     <main>
 
         <div class="banniere-titre" style="--bg-banniere: url('images/banniere7.webp');">
-            <video class="banniere-video" autoplay muted loop playsinline>
+            <video class="banniere-video" autoplay muted loop playsinline aria-hidden="true">
                 <source src="videos/banniere-assistance.mp4" type="video/mp4">
             </video>
             <div class="banniere-contenu">
@@ -130,11 +128,13 @@
             </div>
         </section>
 
-        <!--MODE D'INTERVENTION-->
-        <section class="section">
+        <!--MODE D'INTERVENTION ET TARIFS-->
+        <section class="section" id="tarifs">
             <div class="container">
                 <div class="section-title">
                     <h2>À domicile ou à distance&nbsp;?</h2>
+                    <p class="tarif-unique">Un tarif unique&nbsp;: <strong>20&nbsp;€/heure</strong>, à distance comme à
+                        domicile.</p>
                 </div>
 
                 <div class="services">
@@ -143,40 +143,106 @@
                         <i data-lucide="monitor-smartphone" class="service-icon" aria-hidden="true"></i>
                         <h3>À distance</h3>
                         <p>Pour certains problèmes logiciels ou paramétrages pouvant être réalisés via une connexion
-                            sécurisée,
-                            avec votre accord.</p>
+                            sécurisée, avec votre accord.</p>
                     </article>
 
                     <article class="service">
                         <i data-lucide="house" class="service-icon" aria-hidden="true"></i>
                         <h3>À domicile</h3>
                         <p>Pour les problèmes nécessitant une intervention physique, la configuration de matériel ou
-                            un
-                            accompagnement sur place.</p>
+                            un accompagnement sur place.</p>
                     </article>
                 </div>
+                <p class="notice">Le tarif est toujours annoncé avant de commencer&nbsp;: aucune intervention n'est
+                    réalisée sans votre accord.</p>
+
+                <!-- À ajouter une fois la micro-entreprise créée :
+                <p class="notice">Tarifs nets, TVA non applicable.</p> -->
             </div>
         </section>
 
-        <!--DEMANDE DE DIAGNOSTIC-->
-        <section class="quote-section">
+        <!--FAQ-->
+        <section class="section faq-category">
             <div class="container">
                 <div class="section-title">
-                    <h2>Un problème informatique&nbsp;?</h2>
+                    <h2>Vos questions</h2>
                 </div>
-                <p>Répondez au questionnaire et bénéficiez d'un accompagnement adapté à vos besoins</p>
-                <a href="diagnostic.html" class="btn">Lancer un diagnostic</a>
-            </div>
-        </section>
 
-        <!--MES TARIFS ET AVIS CLIENTS-->
-        <section class="quote-section">
-            <div class="container">
-                <div class="section-title">
-                    <h2>Pour plus d'informations</h2>
-                </div>
-                <a href="formules.html" class="btn">Retrouvez tous mes tarifs</a>
-                <a href="avisclients.html" class="btn">Les avis de mes clients</a>
+                <h3>Mes interventions</h3>
+
+                <details class="faq-item">
+                    <summary>Quels types de problèmes informatiques pouvez-vous résoudre&nbsp;?</summary>
+                    <div class="faq-answer">
+                        <p>Ordinateur lent, virus ou fenêtres publicitaires, problème de connexion Internet ou
+                            d'imprimante, installation d'un logiciel, configuration d'une boîte mail, sauvegarde de vos
+                            photos et documents… Si vous avez un doute, décrivez-moi votre problème grâce au
+                            <a href="diagnostic.html">questionnaire de diagnostic</a>.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>L'assistance à distance est-elle sécurisée&nbsp;?</summary>
+                    <div class="faq-answer">
+                        <p>Oui. Je ne peux me connecter à votre ordinateur qu'avec votre accord&nbsp;: c'est vous qui
+                            lancez la connexion, à l'aide d'un code temporaire valable pour une seule séance. Vous voyez
+                            en direct tout ce que je fais sur votre écran, et vous pouvez interrompre la connexion à
+                            tout moment. À la fin de l'intervention, je n'ai plus aucun accès à votre ordinateur.</p>
+                        <p>Je ne vous demanderai jamais vos mots de passe ni vos informations bancaires. Si quelqu'un
+                            vous contacte sans que vous l'ayez sollicité pour «&nbsp;réparer&nbsp;» votre ordinateur à
+                            distance, raccrochez&nbsp;: il s'agit très probablement d'une arnaque.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Faut-il s'y connaître en informatique pour l'assistance à distance&nbsp;?</summary>
+                    <div class="faq-answer">
+                        <p>Non. Je vous guide pas à pas, par téléphone, pour lancer la connexion. Cela prend en général
+                            moins de cinq minutes.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Jusqu'où vous déplacez-vous pour les interventions à domicile&nbsp;?</summary>
+                    <div class="faq-answer">
+                        <!-- À COMPLÉTER : ajoute ta zone exacte, par exemple « dans un rayon de 20 km autour de
+                             [ta ville] », et tes éventuels frais de déplacement. -->
+                        <p>J'interviens à domicile dans le Libournais. Lorsque le problème peut se régler à
+                            distance, je vous le propose&nbsp;: c'est plus rapide pour vous.</p>
+                    </div>
+                </details>
+
+                <h3>Conditions</h3>
+
+                <details class="faq-item">
+                    <summary>Comment annuler ou reporter une intervention&nbsp;?</summary>
+                    <div class="faq-answer">
+                        <p>Toute annulation ou demande de report doit être signalée au moins 24&nbsp;heures avant le
+                            rendez-vous prévu, afin de permettre une nouvelle organisation du planning.</p>
+                        <p>Merci de me contacter dès que possible pour convenir d'une nouvelle date.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Une garantie est-elle proposée après une intervention&nbsp;?</summary>
+                    <div class="faq-answer">
+                        <p>Chaque intervention fait l'objet de vérifications avant sa clôture. Si un dysfonctionnement
+                            directement lié à l'opération réalisée réapparaît, contactez-moi afin que je puisse
+                            examiner la situation.</p>
+                        <p>Je propose un suivi de 30&nbsp;jours après l'intervention pour les éventuels ajustements
+                            directement liés à la prestation effectuée. Cette prise en charge ne couvre pas les
+                            nouvelles pannes, les dommages extérieurs ou les problèmes sans lien avec l'intervention
+                            initiale.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Quels moyens de paiement acceptez-vous&nbsp;?</summary>
+                    <div class="faq-answer">
+                        <!-- À COMPLÉTER : remplace ce texte par tes moyens de paiement (virement, chèque…). -->
+                        <p>Les moyens de paiement acceptés seront prochainement précisés ici. Pour toute question à ce
+                            sujet, vous pouvez me contacter directement.</p>
+                    </div>
+                </details>
             </div>
         </section>
 

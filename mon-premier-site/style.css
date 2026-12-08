@@ -1,155 +1,303 @@
+/* ==========================================================================
+   EVA T'ASSISTER - FEUILLE DE STYLE COMMENTÉE
+   --------------------------------------------------------------------------
+   RAPPEL : une règle CSS = sélecteur { propriété: valeur; }
+     - le SÉLECTEUR dit QUI on met en forme
+     - la PROPRIÉTÉ dit QUOI on change
+     - la VALEUR dit COMMENT
+   Les commentaires commencent par « slash étoile » et finissent par
+   « étoile slash », comme ce bloc : le navigateur les ignore.
+   (On ne peut pas écrire ces deux signes collés DANS un commentaire,
+   sinon le commentaire s'arrête là.)
+
+   LES UNITÉS UTILISÉES DANS CE FICHIER
+     px  : pixels, une taille fixe
+     em  : par rapport à la taille du texte de l'élément (1.1em = 110 %)
+     rem : par rapport à la taille du texte de la page (la balise html)
+     %   : par rapport à l'élément parent
+     vh  : % de la hauteur de l'écran (40vh = 40 % de la hauteur)
+     fr  : une « part » de l'espace restant, dans une grille
+
+   LES COULEURS
+     rgb(rouge, vert, bleu) : chaque valeur de 0 à 255
+     rgba(r, v, b, opacité) : opacité de 0 (transparent) à 1 (opaque)
+     #ffffff                : la même chose en hexadécimal (#ffffff = blanc)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. LES BASES DE LA PAGE
+   ========================================================================== */
+
+/* « * » = le sélecteur UNIVERSEL : il vise TOUS les éléments de la page */
 * {
-  box-sizing: border-box;
+  box-sizing: border-box;   /* la largeur (width) INCLUT le padding et la bordure :
+                               une boîte de 300px fait vraiment 300px à l'écran */
 }
 
+/* body = tout ce qui s'affiche dans la page. Ses réglages de texte sont
+   HÉRITÉS par les éléments qu'il contient, sauf s'ils ont leur propre règle */
 body {
-  margin: 0;
-  padding: 0;
-  font: 1.1em "Lato", Arial, sans-serif;   /* Lato, sinon Arial, sinon une sans-serif */
-  line-height: 1.55;
-  background-color: rgb(0, 0, 21);
-  color: white;
+  margin: 0;                /* retire la marge blanche que le navigateur met autour de la page */
+  padding: 0;               /* aucun espace intérieur */
+  font: 1.1em "Lato", Arial, sans-serif;
+                            /* raccourci « font » : taille (110 %) puis liste de polices.
+                               Le navigateur prend la 1re disponible, de gauche à droite.
+                               ATTENTION : « font » remet line-height à zéro,
+                               il doit donc être écrit AVANT line-height */
+  line-height: 1.55;        /* hauteur d'une ligne = 1,55 fois la taille du texte (texte aéré) */
+  background-color: rgb(0, 0, 21);   /* couleur de fond : bleu nuit presque noir */
+  color: white;             /* couleur du texte */
 }
+
+
+/* ==========================================================================
+   2. LE HAUT DE PAGE (header) : logo, menu et bouton Diagnostic
+   ========================================================================== */
 
 header {
-  display: flex;
-  align-items: center;          /* logo et menu centrés verticalement */
-  justify-content: space-between; /* logo à gauche, menu à droite */
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 8px 20px;
-  background-color: rgb(30, 30, 51);
+  display: grid;            /* transforme le header en GRILLE : ses enfants (logo, nav, bouton)
+                               se placent dans des colonnes */
+  grid-template-columns: 1fr auto 1fr;
+                            /* 3 colonnes : 1 part | la taille du menu | 1 part.
+                               Les 2 côtés sont égaux, donc le menu est pile au centre */
+  align-items: center;      /* centre les éléments verticalement dans leur ligne */
+  gap: 12px;                /* espace entre les colonnes */
+  padding: 8px 20px;        /* espace intérieur : 8px en haut et en bas, 20px à gauche et à droite */
+  background-color: rgb(30, 30, 51);   /* fond gris-bleu, un peu plus clair que la page */
   color: white;
 }
 
-.logo img {
-  display: block;               /* retire le petit espace sous l'image */
-  height: 48px;
-  width: auto;
+/* .logo = le lien qui entoure l'image du logo (class="logo") */
+.logo {
+  justify-self: start;      /* dans SA colonne de la grille : collé à gauche */
 }
 
-.logo:focus-visible {
-  outline: 2px solid rgb(90, 160, 240);
-  outline-offset: 4px;
-  border-radius: 4px;
+/* « .logo img » = combinateur DESCENDANT (une espace) :
+   les images qui se trouvent DANS un élément .logo */
+.logo img {
+  display: block;           /* une image est « en ligne » par défaut, ce qui laisse un petit
+                               espace dessous. En bloc, cet espace disparaît */
+  height: 48px;             /* hauteur fixe du logo */
+  width: auto;              /* largeur calculée automatiquement pour garder les proportions */
 }
+
+/* :focus-visible = PSEUDO-CLASSE : l'élément est sélectionné AU CLAVIER (touche Tab) */
+.logo:focus-visible {
+  outline: 2px solid rgb(90, 160, 240);   /* contour bleu de 2px, pour voir où l'on est */
+  outline-offset: 4px;      /* le contour est décalé de 4px autour du logo */
+  border-radius: 4px;       /* coins arrondis du contour */
+}
+
+
+/* ==========================================================================
+   3. LA STRUCTURE DU CONTENU
+   ========================================================================== */
 
 main {
-  padding-bottom: 20px;
+  padding-bottom: 20px;     /* un peu d'espace avant le pied de page */
 }
 
+/* .container = la boîte qui entoure le contenu de chaque section */
 .container {
-  max-width: 1100px;
-  margin: 0 auto;      /* centre le contenu */
-  padding: 0 20px;     /* garde un espace sur les côtés, surtout sur téléphone */
+  max-width: 1100px;        /* largeur MAXIMUM : sur un grand écran, le texte ne s'étale pas */
+  margin: 0 auto;           /* 0 en haut et en bas, « auto » à gauche et à droite :
+                               les 2 marges se partagent l'espace, donc la boîte est CENTRÉE */
+  padding: 0 20px;          /* 20px de chaque côté : le texte ne colle pas au bord du téléphone */
 }
 
+/* « a » = sélecteur de BALISE : tous les liens de la page */
 a {
-  color: rgb(143, 143, 236);
+  color: rgb(143, 143, 236);   /* liens en bleu-violet clair, lisible sur fond sombre */
 }
 
+
+/* ==========================================================================
+   4. LE MENU DE NAVIGATION
+   ========================================================================== */
+
+/* la liste « ul » DANS l'élément .menu (le nav) */
 .menu ul {
-  list-style-type: none;
-  padding: 0;
+  list-style-type: none;    /* retire les puces (•) de la liste */
+  padding: 0;               /* retire le décalage à gauche que le navigateur met aux listes */
   margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px;
+  display: flex;            /* FLEXBOX : les éléments de la liste se placent en LIGNE */
+  flex-wrap: wrap;          /* s'il manque de place (téléphone), ils passent à la ligne */
+  justify-content: center;  /* les onglets sont centrés horizontalement */
+  gap: 4px;                 /* 4px d'espace entre chaque onglet */
 }
 
+/* les liens DANS le menu */
 .menu a {
-  display: block;
-  padding: 0.5rem 0.75rem;
-  color: white;
-  text-decoration: none;
-  border-radius: 4px;
+  display: block;           /* le lien devient une boîte : toute la zone colorée est cliquable */
+  padding: 0.5rem 0.75rem;  /* espace intérieur : la zone cliquable est plus grande */
+  color: white;             /* remplace le bleu-violet des liens par du blanc */
+  text-decoration: none;    /* retire le soulignement */
+  border-radius: 4px;       /* coins arrondis */
   transition: background-color 0.2s ease, color 0.2s ease;
+                            /* les changements de couleur se font en douceur, en 0,2 seconde */
 }
 
-.menu a:hover,
-.menu a:focus-visible {
-  background-color: rgb(55, 55, 95);
+/* plusieurs sélecteurs séparés par une virgule = une LISTE :
+   la règle s'applique à chacun d'eux */
+.menu a:hover,              /* :hover = la souris passe dessus */
+.menu a:focus-visible {     /* :focus-visible = sélectionné au clavier */
+  background-color: rgb(55, 55, 95);   /* fond plus clair au survol */
 }
 
+/* [aria-current="page"] = sélecteur d'ATTRIBUT :
+   le lien qui a cet attribut, c'est-à-dire la page où l'on se trouve */
 .menu a[aria-current="page"] {
-  background-color: rgb(11, 92, 173);
+  background-color: rgb(11, 92, 173);  /* fond bleu : on voit sur quelle page on est */
 }
+
+/* Le bouton Diagnostic, dans la 3e colonne du header, tout à droite */
+.menu-cta {
+  justify-self: end;        /* dans sa colonne de la grille : collé à droite */
+  padding: 0.5rem 1rem;     /* espace intérieur : forme de bouton */
+  color: white;
+  text-decoration: none;    /* pas de soulignement */
+  font-weight: 700;         /* texte en gras (400 = normal, 700 = gras) */
+  background-color: rgb(11, 92, 173);  /* fond bleu */
+  border: 1px solid rgb(90, 160, 240); /* bordure : épaisseur, style (solid = trait plein), couleur */
+  border-radius: 20px;      /* coins très arrondis : forme de « pilule » */
+  transition: background-color 0.2s ease;
+}
+
+.menu-cta:hover,
+.menu-cta:focus-visible,
+.menu-cta[aria-current="page"] {       /* survolé, au clavier, ou sur la page Diagnostic */
+  background-color: rgb(30, 120, 210); /* bleu plus clair */
+}
+
+/* @media = MEDIA QUERY : les règles à l'intérieur ne s'appliquent
+   QUE si la condition est vraie. Ici : écran de 1000px de large ou moins */
+@media (max-width: 1000px) {
+  header {
+    grid-template-columns: auto auto;  /* plus que 2 colonnes : le logo et le bouton */
+  }
+
+  .menu-cta {
+    grid-column: 2;         /* le bouton va dans la 2e colonne… */
+    grid-row: 1;            /* …de la 1re ligne, à côté du logo */
+  }
+
+  .menu {
+    grid-column: 1 / -1;    /* le menu s'étend de la 1re à la dernière colonne (toute la largeur) */
+    grid-row: 2;            /* sur la 2e ligne, sous le logo et le bouton */
+  }
+}
+
+
+/* ==========================================================================
+   5. LES TITRES ET LE PIED DE PAGE
+   ========================================================================== */
 
 h1, h2, h3 {
   font-family: Didot, "Playfair Display", Georgia, serif;
+                            /* police des titres : Didot (sur Mac), sinon Playfair Display
+                               (Google Fonts), sinon Georgia, sinon une police à empattements.
+                               Les noms avec des espaces s'écrivent entre guillemets */
 }
 
 footer {
   background-color: rgb(30, 30, 51);
   color: white;
-  padding: 8px;
+  padding: 8px;             /* une seule valeur = les 4 côtés */
   margin: 0;
-  font: 0.8em sans-serif;
+  font-size: 0.8em;         /* CORRIGÉ : avant « font: 0.8em sans-serif », qui remplaçait Lato
+                               par la police par défaut. font-size ne change que la taille */
 }
+
+
+/* ==========================================================================
+   6. LA BANNIÈRE (vidéo + titre + paragraphe en haut de chaque page)
+   ========================================================================== */
 
 .banniere-titre {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: flex-start;       /* en haut au lieu de centré verticalement */
-  justify-content: flex-start;   /* à gauche au lieu de centré horizontalement */
-  width: 100%;
-  min-height: 40vh;
-  padding-top: 5vh;              /* « un peu plus haut » : règle cette valeur à ton goût */
+  position: relative;       /* sert de REPÈRE aux éléments en position absolute qu'il contient
+                               (la vidéo et le dégradé se placent par rapport à lui) */
+  overflow: hidden;         /* ce qui dépasse de la bannière est coupé */
+  display: flex;            /* flexbox, pour placer le bloc de texte */
+  align-items: flex-start;  /* le texte en HAUT (axe vertical) */
+  justify-content: flex-start;   /* le texte à GAUCHE (axe horizontal) */
+  width: 100%;              /* toute la largeur de la page */
+  min-height: 40vh;         /* hauteur MINIMUM : 40 % de l'écran. Elle grandit si le texte est long */
+  padding-top: 5vh;         /* espace au-dessus du texte : 5 % de la hauteur de l'écran */
   padding-bottom: 24px;
-  /* aligne le texte sur le bord gauche de tes sections (le .container) */
   padding-left: max(20px, calc((100% - 1100px) / 2 + 20px));
+                            /* aligne le texte sur le bord gauche du .container :
+                               calc() fait un calcul, max() garde la plus grande des 2 valeurs
+                               (au moins 20px sur téléphone) */
   padding-right: 20px;
-  background-color: #1e293b;
+  background-color: #1e293b;          /* couleur de secours si l'image ne charge pas */
   background-image: var(--bg-banniere);
-  background-size: cover;
-  background-position: center;
+                            /* var() lit une VARIABLE CSS. Elle est définie dans le HTML de chaque
+                               page : style="--bg-banniere: url('images/…');" */
+  background-size: cover;   /* l'image de fond couvre toute la bannière, quitte à être recadrée */
+  background-position: center;        /* l'image est centrée */
 }
 
+/* ::after = PSEUDO-ÉLÉMENT : crée un élément invisible à la fin de la bannière.
+   Ici, il sert de voile sombre pour que le texte reste lisible */
 .banniere-titre::after {
-  content: "";
-  position: absolute;
-  inset: 0;
+  content: "";              /* OBLIGATOIRE pour qu'un ::after s'affiche (ici, sans texte) */
+  position: absolute;       /* sort du flux et se place par rapport à .banniere-titre */
+  inset: 0;                 /* collé aux 4 bords (raccourci de top, right, bottom, left: 0) */
   background: linear-gradient(90deg, rgba(0, 0, 21, 0.8), transparent 70%);
+                            /* DÉGRADÉ de gauche à droite (90deg) :
+                               bleu nuit à 80 % à gauche, transparent à partir de 70 % */
 }
 
 .banniere-video {
-  position: absolute;      /* 2. la vidéo sort du flux et se colle au cadre… */
-  inset: 0;                /*    …sur les 4 bords */
+  position: absolute;       /* la vidéo sort du flux et se place par rapport à la bannière… */
+  inset: 0;                 /* …collée aux 4 bords */
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: cover;        /* comme background-size: cover, mais pour une vidéo ou une image :
+                               elle remplit la zone sans être déformée */
 }
 
+/* le bloc qui contient le h1 et le p de la bannière */
 .banniere-contenu {
-  position: relative;
-  z-index: 1;                    /* le texte passe au-dessus du dégradé */
-  max-width: 650px;
-  text-align: left;
+  position: relative;       /* nécessaire pour que z-index fonctionne */
+  z-index: 1;               /* ordre d'empilement : plus le chiffre est grand, plus l'élément
+                               passe DEVANT. Le texte passe ainsi au-dessus du voile */
+  max-width: 650px;         /* le texte ne s'étale pas sur toute la largeur */
+  text-align: left;         /* texte aligné à gauche */
 }
 
 .banniere-contenu h1 {
-  margin: 0;
-  color: #ffffff;
+  margin: 0;                /* retire la marge par défaut des titres */
+  color: #ffffff;           /* blanc */
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+                            /* OMBRE du texte : décalage horizontal (0), vertical (2px),
+                               flou (8px), couleur (noir à 60 %) */
 }
 
 .banniere-contenu p {
-  margin: 32px 0 0;              /* « plus d'espace » : 24px au lieu de 12px */
-  font-size: 1.15em;
+  margin: 32px 0 0;         /* 3 valeurs = haut | gauche et droite | bas :
+                               32px d'espace entre le titre et le paragraphe */
+  font-size: 1.15em;        /* texte 15 % plus grand que le texte normal */
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
 }
 
+/* Les personnes qui ont réduit les animations dans les réglages de leur appareil */
 @media (prefers-reduced-motion: reduce) {
   .banniere-video {
-    display: none;
+    display: none;          /* cache la vidéo : l'image de fond s'affiche à la place */
   }
 }
 
+
+/* ==========================================================================
+   7. LES BOUTONS
+   ========================================================================== */
+
 .btn {
-  display: inline-block;
-  padding: 0.75rem 1.5rem;
+  display: inline-block;    /* reste sur la ligne (comme du texte) mais accepte padding et marges
+                               dans tous les sens (comme un bloc) */
+  padding: 0.75rem 1.5rem;  /* 2 valeurs = haut et bas | gauche et droite */
   background-color: rgb(10, 61, 112);
   color: white;
   text-decoration: none;
@@ -160,16 +308,34 @@ footer {
 .btn:hover,
 .btn:focus-visible {
   background-color: rgb(30, 120, 210);
-  transform: translateY(-2px);   /* le bouton se soulève un peu */
+  transform: translateY(-2px);   /* déplace le bouton de 2px vers le HAUT : il « se soulève » */
 }
 
+/* button.btn = un élément <button> QUI A AUSSI la classe btn (sans espace) */
+button.btn {
+  margin-top: 12px;
+  font: inherit;            /* inherit = HÉRITER du parent. Les boutons de formulaire
+                               n'héritent pas de la police par défaut : on la force */
+  border: none;             /* retire la bordure grise par défaut des boutons */
+  cursor: pointer;          /* le curseur devient une main au survol */
+}
+
+
+/* ==========================================================================
+   8. LES CARTES DE SERVICES
+   ========================================================================== */
+
 .services {
-  display: grid;
+  display: grid;            /* grille pour les cartes */
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 20px;
+                            /* autant de colonnes que possible (auto-fit), chacune entre
+                               250px minimum et 1 part de l'espace (1fr) : 3 cartes par ligne
+                               sur ordinateur, 2 sur tablette, 1 sur téléphone, automatiquement */
+  gap: 20px;                /* espace entre les cartes */
 }
 
 .service {
+  position: relative;       /* repère pour le badge « Formule conseillée » (position absolute) */
   background-color: rgb(30, 30, 51);
   padding: 24px;
   border-radius: 12px;
@@ -177,20 +343,91 @@ footer {
 }
 
 .service-icon {
-  width: 48px;
+  width: 48px;              /* taille des icônes Lucide */
   height: 48px;
+  color: rgb(90, 160, 240); /* les icônes Lucide prennent la couleur du texte (color) */
+}
+
+
+/* ==========================================================================
+   9. LES TARIFS
+   ========================================================================== */
+
+/* .service.featured (sans espace) = un élément qui a LES DEUX classes */
+.service.featured {
+  border: 2px solid rgb(11, 92, 173);  /* bordure bleue plus épaisse : la carte ressort */
+}
+
+/* Le badge « Formule conseillée » en haut de la carte */
+.popular {
+  position: absolute;       /* placé par rapport à la carte (.service est en relative) */
+  top: -14px;               /* remonte de 14px : le badge chevauche le bord du haut */
+  left: 24px;               /* à 24px du bord gauche */
+  padding: 4px 12px;
+  background-color: rgb(11, 92, 173);
+  color: white;
+  font-size: 0.8em;         /* texte plus petit */
+  font-weight: 700;
+  border-radius: 20px;      /* forme de pilule */
+}
+
+/* Le prix des formules */
+.price {
+  margin: 8px 0 12px;
+  font-family: Didot, "Playfair Display", Georgia, serif;   /* même police que les titres */
+  font-size: 1.8em;         /* prix bien visible */
+  font-weight: 700;
   color: rgb(90, 160, 240);
 }
 
-/* ---------- FORMULAIRES ---------- */
+/* « /mois » écrit plus petit à côté du prix (<small>) */
+.price small {
+  font-size: 0.5em;         /* moitié de la taille du prix */
+  font-weight: 400;         /* pas en gras */
+}
+
+/* Le prix des prestations à la carte */
+.service-price {
+  display: inline-block;    /* pour que la marge du haut fonctionne (un span est « en ligne ») */
+  margin-top: 8px;
+  font-weight: 700;
+  color: rgb(90, 160, 240);
+}
+
+/* Les listes de ce qui est inclus, dans une carte */
+.service .features {
+  padding-left: 20px;       /* décalage des puces */
+}
+
+.service .features li {
+  margin-bottom: 4px;       /* petit espace entre chaque ligne de la liste */
+}
+
+/* #tarifs = sélecteur d'ID : l'élément unique qui a id="tarifs" */
+#tarifs {
+  scroll-margin-top: 20px;  /* quand on arrive par un lien « #tarifs », la section s'arrête à
+                               20px du haut de l'écran au lieu de coller au bord */
+}
+
+/* le prix en gras (<strong>) dans la phrase « Un tarif unique » */
+.tarif-unique strong {
+  font-size: 1.3em;
+  color: rgb(90, 160, 240);
+}
+
+
+/* ==========================================================================
+   10. LES FORMULAIRES
+   ========================================================================== */
 
 form {
-  color-scheme: dark;          /* listes déroulantes, cases, calendrier… en version sombre */
+  color-scheme: dark;       /* le navigateur affiche ses éléments de formulaire (listes
+                               déroulantes, cases…) dans leur version sombre */
 }
 
 /* Les grands blocs : « 1. Votre appareil », « 2. Le problème »… */
 fieldset {
-  margin: 0 0 24px;
+  margin: 0 0 24px;         /* 24px d'espace sous chaque bloc */
   padding: 20px 24px;
   background-color: rgb(20, 20, 40);
   border: 1px solid rgb(55, 55, 95);
@@ -198,51 +435,53 @@ fieldset {
 }
 
 legend {
-  padding: 0 8px;
+  padding: 0 8px;           /* petit espace de chaque côté du titre, dans la bordure */
   font-family: Didot, "Playfair Display", Georgia, serif;
   font-size: 1.25em;
 }
 
-/* Les questions à l'intérieur d'un bloc : pas de deuxième cadre */
+/* « fieldset fieldset » = un fieldset placé DANS un autre fieldset :
+   les questions à l'intérieur d'un bloc n'ont pas de deuxième cadre */
 fieldset fieldset {
   margin: 16px 0;
   padding: 0;
-  background: none;
-  border: none;
+  background: none;         /* pas de fond */
+  border: none;             /* pas de bordure */
 }
 
 fieldset fieldset legend {
   padding: 0;
   margin-bottom: 8px;
-  font-family: inherit;
+  font-family: inherit;     /* reprend la police du parent (Lato) au lieu de celle des titres */
   font-size: 1em;
   font-weight: 700;
 }
 
 /* Chaque label au-dessus de son champ */
 label {
-  display: block;
-  margin: 16px 0 6px;
+  display: block;           /* en bloc : le label prend toute la ligne, le champ passe dessous */
+  margin: 16px 0 6px;       /* 16px au-dessus, 6px entre le label et son champ */
   font-weight: 700;
 }
 
-/* …sauf ceux des boutons radio et des cases à cocher, qui restent à côté */
+/* « input[type="radio"] + label » = attribut + VOISIN DIRECT (+) :
+   le label placé juste après un bouton radio ou une case à cocher */
 input[type="radio"] + label,
 input[type="checkbox"] + label {
-  display: inline-block;
-  margin: 0 18px 10px 6px;
-  font-weight: 400;
+  display: inline-block;    /* reste sur la même ligne que sa case */
+  margin: 0 18px 10px 6px;  /* 4 valeurs = haut | droite | bas | gauche (sens des aiguilles d'une montre) */
+  font-weight: 400;         /* pas en gras */
 }
 
-/* Les champs de saisie */
+/* Les champs de saisie (texte, e-mail, téléphone, listes, zones de texte) */
 input[type="text"],
 input[type="email"],
 input[type="tel"],
 select,
 textarea {
-  width: 100%;
-  padding: 10px 12px;
-  font: inherit;               /* Lato, comme le reste du texte */
+  width: 100%;              /* toute la largeur disponible */
+  padding: 10px 12px;       /* espace entre le bord et le texte tapé */
+  font: inherit;            /* même police que le reste de la page (Lato) */
   color: white;
   background-color: rgb(0, 0, 21);
   border: 1px solid rgb(80, 80, 130);
@@ -250,20 +489,21 @@ textarea {
 }
 
 textarea {
-  min-height: 120px;
-  resize: vertical;            /* on peut l'agrandir en hauteur seulement */
+  min-height: 120px;        /* hauteur minimum de la zone de texte */
+  resize: vertical;         /* on peut l'agrandir en hauteur seulement (pas en largeur) */
 }
 
+/* ::placeholder = PSEUDO-ÉLÉMENT : le texte d'exemple grisé dans un champ vide */
 ::placeholder {
   color: rgb(150, 150, 180);
 }
 
 input[type="radio"],
 input[type="checkbox"] {
-  width: 18px;
+  width: 18px;              /* cases un peu plus grandes, plus faciles à cocher */
   height: 18px;
-  accent-color: rgb(11, 92, 173);   /* cases cochées en bleu */
-  vertical-align: middle;
+  accent-color: rgb(11, 92, 173);   /* couleur de la case quand elle est cochée */
+  vertical-align: middle;   /* alignée au milieu du texte de son label */
 }
 
 /* Le champ où l'on écrit est bien visible, même au clavier */
@@ -274,25 +514,82 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* Bordure rouge sur un champ mal rempli, seulement après que la personne l'a touché */
+/* :user-invalid = PSEUDO-CLASSE : un champ mal rempli (e-mail incorrect…),
+   seulement APRÈS que la personne l'a touché (pas dès l'ouverture de la page) */
 input:user-invalid,
 select:user-invalid,
 textarea:user-invalid {
-  border-color: #ff6b6b;
+  border-color: #ff6b6b;    /* bordure rouge */
 }
 
-/* Tes encadrés d'astuce */
+/* Les encadrés d'astuce (class="notice") */
 .notice {
   padding: 10px 14px;
-  background-color: rgba(11, 92, 173, 0.15);
-  border-left: 4px solid rgb(11, 92, 173);
+  background-color: rgba(11, 92, 173, 0.15);   /* bleu très transparent (15 %) */
+  border-left: 4px solid rgb(11, 92, 173);     /* une bordure seulement à gauche */
   border-radius: 4px;
 }
 
-/* Le bouton d'envoi reprend ton style .btn */
-button.btn {
-  margin-top: 12px;
-  font: inherit;
-  border: none;
-  cursor: pointer;
+
+/* ==========================================================================
+   11. LA FAQ (les questions qui s'ouvrent au clic)
+   ========================================================================== */
+
+/* les sous-titres « Mes interventions », « Conditions »… dans une section FAQ */
+.faq-category h3 {
+  margin: 28px 0 12px;
+  color: rgb(90, 160, 240);
+}
+
+/* chaque question (<details class="faq-item">) */
+.faq-item {
+  margin-bottom: 10px;      /* espace entre les questions */
+  background-color: rgb(30, 30, 51);
+  border: 1px solid rgb(55, 55, 95);
+  border-radius: 10px;
+  overflow: hidden;         /* le fond de la question ne dépasse pas des coins arrondis */
+}
+
+/* la ligne de la question, sur laquelle on clique (<summary>) */
+.faq-item summary {
+  display: flex;            /* flexbox : la question à gauche, le « + » à droite */
+  justify-content: space-between;   /* le maximum d'espace entre les deux */
+  align-items: center;      /* centrés verticalement */
+  gap: 16px;
+  padding: 16px 20px;
+  font-weight: 700;
+  cursor: pointer;          /* curseur en forme de main : on voit que c'est cliquable */
+  list-style: none;         /* retire la petite flèche ▶ par défaut */
+}
+
+/* la même flèche, pour Safari (qui utilise un pseudo-élément à lui) */
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* notre propre signe « + », ajouté avec le pseudo-élément ::after */
+.faq-item summary::after {
+  content: "+";             /* le texte affiché */
+  font-size: 1.4em;
+  color: rgb(90, 160, 240);
+}
+
+/* [open] = sélecteur d'ATTRIBUT : le navigateur ajoute l'attribut « open »
+   à <details> quand la question est ouverte. Le « + » devient alors « − » */
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item summary:hover,
+.faq-item summary:focus-visible {
+  background-color: rgb(40, 40, 70);   /* fond plus clair au survol ou au clavier */
+}
+
+.faq-item[open] {
+  border-color: rgb(11, 92, 173);      /* bordure bleue quand la question est ouverte */
+}
+
+/* la réponse */
+.faq-answer {
+  padding: 0 20px 16px;     /* 3 valeurs = haut (0) | gauche et droite (20px) | bas (16px) */
 }

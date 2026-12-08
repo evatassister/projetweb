@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description"
-        content="Eva T'Assister crée, modernise et entretient votre site internet : sites vitrines, refontes, adaptation mobile, référencement et maintenance.">
+        content="Création de sites internet à partir de 450 €, maintenance à partir de 19 €/mois et prestations à la carte : Eva T'Assister crée, modernise et entretient votre site.">
     <link rel="icon" type="image/webp" href="images/favicon.webp">
     <title>Développement - Eva T'Assister</title>
     <link rel="stylesheet" href="style.css">
@@ -24,20 +24,18 @@
             <ul>
                 <li><a href="assistance.html">Assistance</a></li>
                 <li><a href="developpement.html" aria-current="page">Développement</a></li>
-                <li><a href="formules.html">Formules</a></li>
-                <li><a href="diagnostic.html">Diagnostic</a></li>
                 <li><a href="avisclients.html">Avis clients</a></li>
                 <li><a href="apropos.html">À propos</a></li>
                 <li><a href="contact.html">Contact</a></li>
-                <li><a href="faq.html">FAQ</a></li>
             </ul>
         </nav>
+        <a href="diagnostic.html" class="menu-cta">Diagnostic en ligne</a>
     </header>
 
     <main>
 
         <div class="banniere-titre" style="--bg-banniere: url('images/banniere7.webp');">
-            <video class="banniere-video" autoplay muted loop playsinline>
+            <video class="banniere-video" autoplay muted loop playsinline aria-hidden="true">
                 <source src="videos/banniere-dev.mp4" type="video/mp4">
             </video>
             <div class="banniere-contenu">
@@ -47,109 +45,196 @@
             </div>
         </div>
 
-        <!--PRESTATIONS-->
-        <section class="section">
+        <!-- 1. CRÉATION DE SITES : « Je n'ai pas de site » -->
+        <section class="section" id="tarifs">
             <div class="container">
                 <div class="section-title">
-                    <h2>Mes prestations</h2>
+                    <h2>Création de sites internet</h2>
+                    <p>Vous n'avez pas encore de site&nbsp;? Je crée une présence en ligne qui reflète votre identité,
+                        pour les professionnels, les indépendants et les associations. Choisissez la formule adaptée à
+                        votre projet.</p>
                 </div>
 
                 <div class="services">
 
                     <article class="service">
+                        <i data-lucide="layout-template" class="service-icon" aria-hidden="true"></i>
+                        <h3>Essentielle</h3>
+                        <div class="price">À partir de 450&nbsp;€</div>
+                        <p class="description">Idéal pour présenter simplement votre activité.</p>
+                        <ul class="features">
+                            <li>Site d'une seule page (one page) personnalisé</li>
+                            <li>Design adapté à votre identité</li>
+                            <li>Affichage mobile et ordinateur</li>
+                            <li>Formulaire de contact</li>
+                            <li>Mise en ligne</li>
+                        </ul>
+                    </article>
+
+                    <article class="service featured">
+                        <span class="popular">Formule conseillée</span>
                         <i data-lucide="globe" class="service-icon" aria-hidden="true"></i>
-                        <h3>Création de sites internet</h3>
-                        <p>Je conçois des sites internet personnalisés, modernes et adaptés à votre activité. Que vous
-                            soyez professionnel, indépendant ou association, je crée une présence en ligne qui reflète
-                            votre identité et répond à vos besoins.</p>
+                        <h3>Professionnelle</h3>
+                        <div class="price">À partir de 850&nbsp;€</div>
+                        <p class="description">Un site vitrine complet pour présenter votre entreprise, vos services
+                            et vos coordonnées.</p>
+                        <ul class="features">
+                            <li>Site vitrine jusqu'à 5 pages</li>
+                            <li>Design personnalisé</li>
+                            <li>Adaptation mobile et tablette</li>
+                            <li>Formulaire de contact</li>
+                            <li>Référencement naturel de base</li>
+                            <li>Mise en ligne et vérifications</li>
+                        </ul>
                     </article>
 
                     <article class="service">
-                        <i data-lucide="layout-template" class="service-icon" aria-hidden="true"></i>
-                        <h3>Création de sites vitrines</h3>
-                        <p>Présentez votre activité, vos services et vos coordonnées grâce à un site vitrine clair et
-                            professionnel. Une solution idéale pour gagner en visibilité et permettre à vos futurs
-                            clients de découvrir votre entreprise.</p>
+                        <i data-lucide="workflow" class="service-icon" aria-hidden="true"></i>
+                        <h3>Sur-mesure</h3>
+                        <div class="price">À partir de 1&nbsp;200&nbsp;€</div>
+                        <p class="description">Pour les projets nécessitant des fonctionnalités spécifiques.</p>
+                        <ul class="features">
+                            <li>Site entièrement personnalisé</li>
+                            <li>Pages adaptées à vos besoins</li>
+                            <li>Fonctionnalités spécifiques</li>
+                            <li>Formulaires avancés</li>
+                            <li>Référencement naturel de base</li>
+                            <li>Accompagnement à la mise en ligne</li>
+                        </ul>
                     </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. MAINTENANCE : « J'ai un site et je veux qu'il reste à jour » -->
+        <section class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Maintenance et suivi technique</h2>
+                    <p>Je veille au bon fonctionnement de votre site&nbsp;: mises à jour, sauvegardes, vérifications
+                        et sécurité, sans que vous ayez à vous en occuper.</p>
+                </div>
+
+                <div class="services">
+
+                    <article class="service">
+                        <i data-lucide="shield-check" class="service-icon" aria-hidden="true"></i>
+                        <h3>Maintenance essentielle</h3>
+                        <div class="price">19&nbsp;€<small>/mois</small></div>
+                        <ul class="features">
+                            <li>Vérification du fonctionnement</li>
+                            <li>Sauvegarde périodique</li>
+                            <li>Contrôle de sécurité</li>
+                        </ul>
+                    </article>
+
+                    <article class="service featured">
+                        <span class="popular">Le meilleur équilibre</span>
+                        <i data-lucide="refresh-cw" class="service-icon" aria-hidden="true"></i>
+                        <h3>Maintenance confort</h3>
+                        <div class="price">39&nbsp;€<small>/mois</small></div>
+                        <ul class="features">
+                            <li>Tout le contenu de l'offre Essentielle</li>
+                            <li>Mises à jour techniques</li>
+                            <li>Vérification des formulaires</li>
+                            <li>30&nbsp;minutes de modifications par mois</li>
+                        </ul>
+                    </article>
+
+                    <article class="service">
+                        <i data-lucide="life-buoy" class="service-icon" aria-hidden="true"></i>
+                        <h3>Maintenance premium</h3>
+                        <div class="price">69&nbsp;€<small>/mois</small></div>
+                        <ul class="features">
+                            <li>Tout le contenu de l'offre Confort</li>
+                            <li>Suivi technique renforcé</li>
+                            <li>Contrôles réguliers</li>
+                            <li>1&nbsp;heure de modifications par mois</li>
+                            <li>Assistance prioritaire</li>
+                        </ul>
+                    </article>
+
+                </div>
+                <p class="notice">Les modifications incluses correspondent au tarif d'intervention technique
+                    (40&nbsp;€/heure)&nbsp;: un abonnement devient avantageux dès que vous faites évoluer votre site
+                    régulièrement.</p>
+            </div>
+        </section>
+
+        <!-- 3. À LA CARTE : « J'ai un site et un besoin précis » -->
+        <section class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Prestations à la carte</h2>
+                    <p>Vous avez déjà un site&nbsp;? Des interventions ponctuelles pour répondre à un besoin précis.</p>
+                </div>
+
+                <div class="services">
 
                     <article class="service">
                         <i data-lucide="refresh-cw" class="service-icon" aria-hidden="true"></i>
-                        <h3>Refonte de sites internet</h3>
-                        <p>Votre site a besoin d'un nouveau souffle&nbsp;? Je peux moderniser son apparence, améliorer
-                            sa navigation et réorganiser son contenu pour lui donner une image plus actuelle et
-                            agréable à utiliser.</p>
+                        <h3>Refonte de site</h3>
+                        <p>Votre site a besoin d'un nouveau souffle&nbsp;? Je modernise son apparence, améliore sa
+                            navigation et réorganise son contenu.</p>
+                        <span class="service-price">À partir de 350&nbsp;€</span>
                     </article>
 
                     <article class="service">
                         <i data-lucide="palette" class="service-icon" aria-hidden="true"></i>
                         <h3>Design et personnalisation</h3>
-                        <p>Je réalise des interfaces personnalisées en accord avec votre identité visuelle&nbsp;:
-                            couleurs, typographies, mise en page et éléments graphiques. Chaque détail est pensé pour
-                            offrir une expérience cohérente et agréable.</p>
+                        <p>Adaptation de votre site à votre identité visuelle&nbsp;: couleurs, typographies, mise en
+                            page et éléments graphiques.</p>
+                        <span class="service-price">À partir de 100&nbsp;€</span>
                     </article>
 
                     <article class="service">
                         <i data-lucide="smartphone" class="service-icon" aria-hidden="true"></i>
-                        <h3>Adaptation mobile et responsive</h3>
-                        <p>Votre site doit être accessible partout&nbsp;! J'adapte son affichage aux ordinateurs,
-                            tablettes et smartphones afin de garantir une navigation confortable sur tous les écrans.
-                        </p>
+                        <h3>Adaptation mobile</h3>
+                        <p>Adaptation de votre site existant aux ordinateurs, tablettes et smartphones, pour une
+                            navigation confortable sur tous les écrans.</p>
+                        <span class="service-price">À partir de 80&nbsp;€</span>
                     </article>
 
                     <article class="service">
                         <i data-lucide="workflow" class="service-icon" aria-hidden="true"></i>
-                        <h3>Formulaires et fonctionnalités personnalisées</h3>
-                        <p>J'intègre des fonctionnalités adaptées à vos besoins&nbsp;: formulaires de contact,
-                            demandes de devis, espaces d'avis clients, galeries photos et autres outils permettant de
-                            rendre votre site plus interactif.</p>
+                        <h3>Formulaires et fonctionnalités</h3>
+                        <p>Ajout d'un formulaire de contact ou de devis, d'un espace d'avis clients, d'une galerie
+                            photos ou d'une fonctionnalité personnalisée.</p>
+                        <span class="service-price">À partir de 50&nbsp;€</span>
                     </article>
 
                     <article class="service">
                         <i data-lucide="search" class="service-icon" aria-hidden="true"></i>
-                        <h3>Optimisation et référencement naturel</h3>
-                        <p>J'améliore la structure et les performances de votre site pour faciliter sa compréhension
-                            par les moteurs de recherche. L'objectif est de renforcer sa visibilité et de permettre à
-                            vos visiteurs de vous trouver plus facilement.</p>
-                    </article>
-
-                    <article class="service">
-                        <i data-lucide="wrench" class="service-icon" aria-hidden="true"></i>
-                        <h3>Maintenance et suivi technique</h3>
-                        <p>Je veille au bon fonctionnement de votre site grâce à un suivi régulier&nbsp;: corrections,
-                            mises à jour, vérifications techniques et résolution des éventuels dysfonctionnements.</p>
-                    </article>
-
-                    <article class="service">
-                        <i data-lucide="plus-circle" class="service-icon" aria-hidden="true"></i>
-                        <h3>Modifications et évolutions</h3>
-                        <p>Votre activité évolue&nbsp;? Votre site peut évoluer avec elle&nbsp;! Je vous accompagne
-                            pour ajouter de nouvelles pages, modifier vos contenus, intégrer des fonctionnalités ou
-                            faire évoluer votre design.</p>
-                    </article>
-
-                    <article class="service">
-                        <i data-lucide="shield-check" class="service-icon" aria-hidden="true"></i>
-                        <h3>Sécurité et sauvegardes</h3>
-                        <p>Je peux mettre en place des mesures de protection et des sauvegardes adaptées afin de
-                            limiter les risques de perte de données et de contribuer à la sécurité de votre site.</p>
+                        <h3>Optimisation du référencement</h3>
+                        <p>Amélioration de la structure et du contenu de votre site pour que vos visiteurs vous
+                            trouvent plus facilement sur les moteurs de recherche.</p>
+                        <span class="service-price">À partir de 90&nbsp;€</span>
                     </article>
 
                     <article class="service">
                         <i data-lucide="server" class="service-icon" aria-hidden="true"></i>
-                        <h3>Hébergement et mise en ligne</h3>
-                        <p>Je vous accompagne dans les étapes techniques de mise en ligne de votre site&nbsp;:
-                            configuration de l'hébergement, connexion du nom de domaine et vérifications avant
+                        <h3>Mise en ligne d'un site existant</h3>
+                        <p>Configuration de l'hébergement, connexion du nom de domaine et vérifications avant
                             publication.</p>
+                        <span class="service-price">À partir de 50&nbsp;€</span>
                     </article>
 
                     <article class="service">
-                        <i data-lucide="life-buoy" class="service-icon" aria-hidden="true"></i>
-                        <h3>Assistance et dépannage web</h3>
-                        <p>Un problème sur votre site&nbsp;? Je vous aide à identifier les dysfonctionnements, corriger
-                            les erreurs et retrouver un site accessible et fonctionnel.</p>
+                        <i data-lucide="wrench" class="service-icon" aria-hidden="true"></i>
+                        <h3>Intervention technique</h3>
+                        <p>Modifications, ajout de pages, évolutions, correction d'erreurs ou dépannage de votre
+                            site.</p>
+                        <span class="service-price">40&nbsp;€/heure</span>
                     </article>
 
                 </div>
+
+                <p class="notice">Les tarifs des prestations à la carte sont indicatifs. Certaines interventions
+                    nécessitent un devis personnalisé.</p>
+
+                <!-- À ajouter une fois la micro-entreprise créée :
+                <p class="notice">Tarifs nets, TVA non applicable.</p> -->
             </div>
         </section>
 
@@ -207,6 +292,107 @@
             </div>
         </section>
 
+        <!--FAQ-->
+        <section class="section faq-category">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Vos questions</h2>
+                </div>
+
+                <h3>Votre projet</h3>
+
+                <details class="faq-item">
+                    <summary>Combien de temps faut-il pour créer un site internet&nbsp;?</summary>
+                    <div class="faq-answer">
+                        <p>Cela dépend de la formule choisie et de la rapidité avec laquelle vous me transmettez vos
+                            textes et vos photos. Je vous donne toujours un délai précis avant de commencer.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Je n'ai ni textes ni photos, est-ce un problème&nbsp;?</summary>
+                    <div class="faq-answer">
+                        <p>Pas du tout. Nous en parlons ensemble au départ et je vous aide à préparer le contenu de
+                            votre site.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Pourrai-je modifier mon site moi-même&nbsp;?</summary>
+                    <div class="faq-answer">
+                        <p>Pour les petites modifications, vous pouvez choisir une formule de maintenance&nbsp;: je
+                            m'en occupe pour vous. Si vous préférez être autonome, parlons-en avant la création du
+                            site.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Pourrai-je faire évoluer mon site après sa création&nbsp;?</summary>
+                    <div class="faq-answer">
+                        <p>Oui. Il est possible de demander des modifications, l'ajout de pages ou de nouvelles
+                            fonctionnalités. Ces évolutions peuvent faire l'objet d'un devis complémentaire selon la
+                            demande.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>L'hébergement et le nom de domaine sont-ils inclus&nbsp;?</summary>
+                    <div class="faq-answer">
+                        <p>Les frais d'hébergement et de nom de domaine ne sont pas automatiquement inclus dans le prix
+                            de création du site. Ils dépendent du fournisseur et de l'offre retenue.</p>
+                        <p>Je peux vous accompagner dans le choix, l'achat et la configuration de ces services. Les
+                            frais d'abonnement et de renouvellement restent à la charge du client, sauf mention
+                            contraire dans le devis.</p>
+                    </div>
+                </details>
+
+                <h3>Tarifs et conditions</h3>
+
+                <details class="faq-item">
+                    <summary>Le devis est-il gratuit&nbsp;?</summary>
+                    <div class="faq-answer">
+                        <p>Oui. La demande de devis est gratuite et sans engagement.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Puis-je demander une prestation personnalisée&nbsp;?</summary>
+                    <div class="faq-answer">
+                        <p>Bien sûr&nbsp;! Si votre besoin ne correspond pas exactement aux prestations présentées,
+                            contactez-moi afin d'étudier ensemble une solution adaptée.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>La maintenance est-elle obligatoire&nbsp;?</summary>
+                    <div class="faq-answer">
+                        <p>Non, elle est facultative. Elle vous permet de garder un site à jour et sécurisé sans vous
+                            en soucier, à partir de 19&nbsp;€ par mois.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Que se passe-t-il si un problème apparaît après la mise en ligne&nbsp;?</summary>
+                    <div class="faq-answer">
+                        <!-- À DÉCIDER : si tu t'engages sur une durée de garantie (par exemple 30 jours de
+                             corrections gratuites), ajoute-la ici. -->
+                        <p>Avant la mise en ligne, le site est vérifié avec vous, page par page. Si un
+                            dysfonctionnement lié à mon travail apparaît ensuite, contactez-moi&nbsp;: j'examine la
+                            situation et je vous propose une solution.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Quels moyens de paiement acceptez-vous&nbsp;?</summary>
+                    <div class="faq-answer">
+                        <!-- À COMPLÉTER : remplace ce texte par tes moyens de paiement (virement, chèque…). -->
+                        <p>Les moyens de paiement acceptés seront prochainement précisés ici. Pour toute question à ce
+                            sujet, vous pouvez me contacter directement.</p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
         <!--DEMANDE DE DEVIS-->
         <section class="quote-section">
             <div class="container">
@@ -218,16 +404,6 @@
             </div>
         </section>
 
-        <!--MES TARIFS ET AVIS CLIENTS-->
-        <section class="quote-section">
-            <div class="container">
-                <div class="section-title">
-                    <h2>Pour plus d'informations</h2>
-                </div>
-                <a href="formules.html" class="btn">Retrouvez tous mes tarifs</a>
-                <a href="avisclients.html" class="btn">Les avis de mes clients</a>
-            </div>
-        </section>
 
     </main>
 
