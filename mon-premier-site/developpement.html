@@ -27,7 +27,7 @@
 
         <nav class="menu" aria-label="Menu principal">
             <ul>
-                <li><a href="index.html">Acceuil</a></li>
+                <li><a href="index.html">Accueil</a></li>
                 <li><a href="assistance.html">Assistance</a></li>
                 <li><a href="developpement.html" aria-current="page">Développement</a></li>
                 <li><a href="avisclients.html">Avis clients</a></li>
@@ -44,6 +44,7 @@
 
         <div class="banniere-titre" style="--bg-banniere: url('images/banniere2.webp');">
             <div class="banniere-contenu">
+                <p class="surtitre">Créations de sites</p>
                 <h1>Un site web à votre image, un accompagnement dans la durée</h1>
                 <p>Je conçois, personnalise et assure la maintenance de sites web adaptés à votre activité et à vos
                     objectifs.</p>
@@ -53,13 +54,6 @@
         <!-- 1. CRÉATION DE SITES : « Je n'ai pas de site » -->
         <section class="section" id="tarifs">
             <div class="container">
-
-                <div class="section-title">
-                    <h2>Création de sites internet</h2>
-                    <p>Vous n'avez pas encore de site&nbsp;? Je crée une présence en ligne qui reflète votre identité,
-                        pour les professionnels, les indépendants et les associations. Choisissez la formule adaptée à
-                        votre projet.</p>
-                </div>
 
                 <div class="services">
 
@@ -186,7 +180,7 @@
                     <p>Vous avez déjà un site&nbsp;? Des interventions ponctuelles pour répondre à un besoin précis.</p>
                 </div>
 
-                <div class="services">
+                <div class="services services-compact">
 
                     <article class="service">
                         <i data-lucide="refresh-cw" class="service-icon" aria-hidden="true"></i>
@@ -262,7 +256,7 @@
                     <h2>Comment se déroule votre projet web&nbsp;?</h2>
                 </div>
 
-                <ol class="features">
+                <ol class="features" role="list">
                     <li><strong>Prise de contact&nbsp;: </strong>Vous me présentez votre activité, vos idées et vos
                         besoins via le <a href="contact.html">formulaire de contact</a>.</li>
                     <li><strong>Analyse et définition du projet&nbsp;: </strong>Nous échangeons sur vos attentes afin
@@ -312,103 +306,111 @@
 
         <!--FAQ-->
         <section class="section faq-category">
-            <div class="container">
+            <div class="container faq-layout">
 
-                <div class="section-title">
+                <!-- Colonne de gauche : l'introduction -->
+                <div class="faq-intro">
+                    <p class="surtitre">Questions fréquentes</p>
                     <h2>Vos questions</h2>
+                    <p>Les réponses aux questions que l'on me pose le plus souvent avant de lancer un projet. Une
+                        autre question&nbsp;? N'hésitez pas à me contacter.</p>
+                    <a href="contact.html" class="btn">Me poser une question</a>
                 </div>
 
-                <h3>Votre projet</h3>
+                <!-- Colonne de droite : les questions -->
+                <div class="faq-liste">
+                    <h3>Votre projet</h3>
 
-                <details class="faq-item">
-                    <summary>Combien de temps faut-il pour créer un site internet&nbsp;?</summary>
-                    <div class="faq-answer">
-                        <p>Cela dépend de la formule choisie et de la rapidité avec laquelle vous me transmettez vos
-                            textes et vos photos. Je vous donne toujours un délai précis avant de commencer.</p>
-                    </div>
-                </details>
+                    <details class="faq-item">
+                        <summary>Combien de temps faut-il pour créer un site internet&nbsp;?</summary>
+                        <div class="faq-answer">
+                            <p>Cela dépend de la formule choisie et de la rapidité avec laquelle vous me transmettez vos
+                                textes et vos photos. Je vous donne toujours un délai précis avant de commencer.</p>
+                        </div>
+                    </details>
 
-                <details class="faq-item">
-                    <summary>Je n'ai ni textes ni photos, est-ce un problème&nbsp;?</summary>
-                    <div class="faq-answer">
-                        <p>Pas du tout. Nous en parlons ensemble au départ et je vous aide à préparer le contenu de
-                            votre site.</p>
-                    </div>
-                </details>
+                    <details class="faq-item">
+                        <summary>Je n'ai ni textes ni photos, est-ce un problème&nbsp;?</summary>
+                        <div class="faq-answer">
+                            <p>Pas du tout. Nous en parlons ensemble au départ et je vous aide à préparer le contenu de
+                                votre site.</p>
+                        </div>
+                    </details>
 
-                <details class="faq-item">
-                    <summary>Pourrai-je modifier mon site moi-même&nbsp;?</summary>
-                    <div class="faq-answer">
-                        <p>Pour les petites modifications, vous pouvez choisir une formule de maintenance&nbsp;: je
-                            m'en occupe pour vous. Si vous préférez être autonome, parlons-en avant la création du
-                            site.</p>
-                    </div>
-                </details>
+                    <details class="faq-item">
+                        <summary>Pourrai-je modifier mon site moi-même&nbsp;?</summary>
+                        <div class="faq-answer">
+                            <p>Pour les petites modifications, vous pouvez choisir une formule de maintenance&nbsp;: je
+                                m'en occupe pour vous. Si vous préférez être autonome, parlons-en avant la création du
+                                site.</p>
+                        </div>
+                    </details>
 
-                <details class="faq-item">
-                    <summary>Pourrai-je faire évoluer mon site après sa création&nbsp;?</summary>
-                    <div class="faq-answer">
-                        <p>Oui. Il est possible de demander des modifications, l'ajout de pages ou de nouvelles
-                            fonctionnalités. Ces évolutions peuvent faire l'objet d'un devis complémentaire selon la
-                            demande.</p>
-                    </div>
-                </details>
+                    <details class="faq-item">
+                        <summary>Pourrai-je faire évoluer mon site après sa création&nbsp;?</summary>
+                        <div class="faq-answer">
+                            <p>Oui. Il est possible de demander des modifications, l'ajout de pages ou de nouvelles
+                                fonctionnalités. Ces évolutions peuvent faire l'objet d'un devis complémentaire selon la
+                                demande.</p>
+                        </div>
+                    </details>
 
-                <details class="faq-item">
-                    <summary>L'hébergement et le nom de do<main id="contenu">e sont-ils inclus&nbsp;?</summary>
-                    <div class="faq-answer">
-                        <p>Les frais d'hébergement et de nom de domaine ne sont pas automatiquement inclus dans le prix
-                            de création du site. Ils dépendent du fournisseur et de l'offre retenue.</p>
+                    <details class="faq-item">
+                        <summary>L'hébergement et le nom de domaine sont-ils inclus&nbsp;?</summary>
+                        <div class="faq-answer">
+                            <p>Les frais d'hébergement et de nom de domaine ne sont pas automatiquement inclus dans le prix
+                                de création du site. Ils dépendent du fournisseur et de l'offre retenue.</p>
                             <p>Je peux vous accompagner dans le choix, l'achat et la configuration de ces services. Les
                                 frais d'abonnement et de renouvellement restent à la charge du client, sauf mention
                                 contraire dans le devis.</p>
-                    </div>
-                </details>
+                        </div>
+                    </details>
 
-                <h3>Tarifs et conditions</h3>
+                    <h3>Tarifs et conditions</h3>
 
-                <details class="faq-item">
-                    <summary>Le devis est-il gratuit&nbsp;?</summary>
-                    <div class="faq-answer">
-                        <p>Oui. La demande de devis est gratuite et sans engagement.</p>
-                    </div>
-                </details>
+                    <details class="faq-item">
+                        <summary>Le devis est-il gratuit&nbsp;?</summary>
+                        <div class="faq-answer">
+                            <p>Oui. La demande de devis est gratuite et sans engagement.</p>
+                        </div>
+                    </details>
 
-                <details class="faq-item">
-                    <summary>Puis-je demander une prestation personnalisée&nbsp;?</summary>
-                    <div class="faq-answer">
-                        <p>Bien sûr&nbsp;! Si votre besoin ne correspond pas exactement aux prestations présentées,
-                            contactez-moi afin d'étudier ensemble une solution adaptée.</p>
-                    </div>
-                </details>
+                    <details class="faq-item">
+                        <summary>Puis-je demander une prestation personnalisée&nbsp;?</summary>
+                        <div class="faq-answer">
+                            <p>Bien sûr&nbsp;! Si votre besoin ne correspond pas exactement aux prestations présentées,
+                                contactez-moi afin d'étudier ensemble une solution adaptée.</p>
+                        </div>
+                    </details>
 
-                <details class="faq-item">
-                    <summary>La maintenance est-elle obligatoire&nbsp;?</summary>
-                    <div class="faq-answer">
-                        <p>Non, elle est facultative. Elle vous permet de garder un site à jour et sécurisé sans vous
-                            en soucier, à partir de 19&nbsp;€ par mois.</p>
-                    </div>
-                </details>
+                    <details class="faq-item">
+                        <summary>La maintenance est-elle obligatoire&nbsp;?</summary>
+                        <div class="faq-answer">
+                            <p>Non, elle est facultative. Elle vous permet de garder un site à jour et sécurisé sans vous
+                                en soucier, à partir de 19&nbsp;€ par mois.</p>
+                        </div>
+                    </details>
 
-                <details class="faq-item">
-                    <summary>Que se passe-t-il si un problème apparaît après la mise en ligne&nbsp;?</summary>
-                    <div class="faq-answer">
-                        <!-- À DÉCIDER : si tu t'engages sur une durée de garantie (par exemple 30 jours de
-                             corrections gratuites), ajoute-la ici. -->
-                        <p>Avant la mise en ligne, le site est vérifié avec vous, page par page. Si un
-                            dysfonctionnement lié à mon travail apparaît ensuite, contactez-moi&nbsp;: j'examine la
-                            situation et je vous propose une solution.</p>
-                    </div>
-                </details>
+                    <details class="faq-item">
+                        <summary>Que se passe-t-il si un problème apparaît après la mise en ligne&nbsp;?</summary>
+                        <div class="faq-answer">
+                            <!-- À DÉCIDER : si tu t'engages sur une durée de garantie (par exemple 30 jours de
+                                 corrections gratuites), ajoute-la ici. -->
+                            <p>Avant la mise en ligne, le site est vérifié avec vous, page par page. Si un
+                                dysfonctionnement lié à mon travail apparaît ensuite, contactez-moi&nbsp;: j'examine la
+                                situation et je vous propose une solution.</p>
+                        </div>
+                    </details>
 
-                <details class="faq-item">
-                    <summary>Quels moyens de paiement acceptez-vous&nbsp;?</summary>
-                    <div class="faq-answer">
-                        <!-- À COMPLÉTER : remplace ce texte par tes moyens de paiement (virement, chèque…). -->
-                        <p>Les moyens de paiement acceptés seront prochainement précisés ici. Pour toute question à ce
-                            sujet, vous pouvez me contacter directement.</p>
-                    </div>
-                </details>
+                    <details class="faq-item">
+                        <summary>Quels moyens de paiement acceptez-vous&nbsp;?</summary>
+                        <div class="faq-answer">
+                            <!-- À COMPLÉTER : remplace ce texte par tes moyens de paiement (virement, chèque…). -->
+                            <p>Les moyens de paiement acceptés seront prochainement précisés ici. Pour toute question à ce
+                                sujet, vous pouvez me contacter directement.</p>
+                        </div>
+                    </details>
+                </div>
             </div>
         </section>
 

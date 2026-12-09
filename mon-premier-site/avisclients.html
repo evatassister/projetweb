@@ -27,7 +27,7 @@
 
         <nav class="menu" aria-label="Menu principal">
             <ul>
-                <li><a href="index.html">Acceuil</a></li>
+                <li><a href="index.html">Accueil</a></li>
                 <li><a href="assistance.html">Assistance</a></li>
                 <li><a href="developpement.html">Développement</a></li>
                 <li><a href="avisclients.html" aria-current="page">Avis clients</a></li>
@@ -44,6 +44,7 @@
 
         <div class="banniere-titre" style="--bg-banniere: url('images/banniere2.webp');">
             <div class="banniere-contenu">
+                <p class="surtitre">Partagez votre expérience</p>
                 <h1>Votre expérience est précieuse&nbsp;!</h1>
                 <p> Partagez à votre tour votre expérience avec Eva T'Assister. Chaque avis contribue à améliorer mes
                     services.</p>
@@ -53,10 +54,6 @@
         <section class="formulaire">
             <div class="container">
 
-                <div class="section-title">
-                    <h2>Partagez votre expérience</h2>
-                </div>
-
                 <p>Les champs marqués d'un * sont obligatoires.</p>
 
                 <form action="..." method="post">
@@ -64,7 +61,8 @@
 
                     <p>
                         <label for="name">Prénom&#42;&nbsp;:</label>
-                        <input type="text" name="name" id="name" placeholder="Votre prénom" autocomplete="given-name" required>
+                        <input type="text" name="name" id="name" placeholder="Votre prénom" autocomplete="given-name"
+                            required>
                     </p>
 
 
@@ -91,20 +89,29 @@
                     <fieldset class="notation">
                         <legend>Votre note&#42;</legend>
 
-                        <input type="radio" id="note5" name="note" value="5" required>
-                        <label for="note5" title="5 étoiles">★<span class="visuellement-cache">5 étoiles</span></label>
+                        <div class="etoiles">
+                            <input type="radio" id="note5" name="note" value="5" required>
+                            <label for="note5" title="5 étoiles">★<span class="visuellement-cache">5
+                                    étoiles</span></label>
 
-                        <input type="radio" id="note4" name="note" value="4">
-                        <label for="note4" title="4 étoiles">★<span class="visuellement-cache">4 étoiles</span></label>
+                            <input type="radio" id="note4" name="note" value="4">
+                            <label for="note4" title="4 étoiles">★<span class="visuellement-cache">4
+                                    étoiles</span></label>
 
-                        <input type="radio" id="note3" name="note" value="3">
-                        <label for="note3" title="3 étoiles">★<span class="visuellement-cache">3 étoiles</span></label>
+                            <input type="radio" id="note3" name="note" value="3">
+                            <label for="note3" title="3 étoiles">★<span class="visuellement-cache">3
+                                    étoiles</span></label>
 
-                        <input type="radio" id="note2" name="note" value="2">
-                        <label for="note2" title="2 étoiles">★<span class="visuellement-cache">2 étoiles</span></label>
+                            <input type="radio" id="note2" name="note" value="2">
+                            <label for="note2" title="2 étoiles">★<span class="visuellement-cache">2
+                                    étoiles</span></label>
 
-                        <input type="radio" id="note1" name="note" value="1">
-                        <label for="note1" title="1 étoile">★<span class="visuellement-cache">1 étoile</span></label>
+                            <input type="radio" id="note1" name="note" value="1">
+                            <label for="note1" title="1 étoile">★<span class="visuellement-cache">1
+                                    étoile</span></label>
+                        </div>
+
+                        <p class="aide-note">1 étoile = pas satisfait · 5 étoiles = très satisfait</p>
                     </fieldset>
 
                     <p>
