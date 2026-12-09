@@ -261,17 +261,6 @@ h3 {
                                Les noms avec des espaces s'écrivent entre guillemets */
 }
 
-footer {
-  background-color: rgb(30, 30, 51);
-  color: white;
-  padding: 8px;
-  /* une seule valeur = les 4 côtés */
-  margin: 0;
-  font-size: 0.8em;
-  /* CORRIGÉ : avant « font: 0.8em sans-serif », qui remplaçait Lato
-                               par la police par défaut. font-size ne change que la taille */
-}
-
 
 /* ==========================================================================
    6. LA BANNIÈRE (vidéo + titre + paragraphe en haut de chaque page)
@@ -1064,4 +1053,192 @@ ol.features strong {
     position: static; 
     align-items: center;                   /* plus de colonne « collante » */
   }
+}
+
+
+/* ==========================================================================
+   12. LE PIED DE PAGE (footer)
+   ========================================================================== */
+
+footer {
+  margin-top: clamp(48px, 8vw, 96px);      /* espace entre le contenu et le footer */
+  padding-top: clamp(40px, 6vw, 64px);
+  background-color: rgb(20, 20, 40);
+  border-top: 1px solid rgb(55, 55, 95);   /* un trait fin pour séparer du contenu */
+  color: rgb(190, 190, 215);               /* texte un peu adouci */
+  font-size: 0.9em;
+}
+
+/* les 4 colonnes : la 1re (la marque) un peu plus large */
+.footer-grille {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: 40px;
+}
+
+/* les titres des colonnes : petits, en majuscules espacées, comme le sur-titre */
+.footer-titre {
+  margin: 0 0 14px;
+  font-family: inherit;                    /* Lato au lieu de la police des titres */
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgb(90, 160, 240);
+}
+
+footer p {
+  margin: 0 0 10px;
+  line-height: 1.6;
+}
+
+footer ul {
+  list-style: none;                        /* pas de puces */
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+footer a {
+  color: rgb(190, 190, 215);
+  text-decoration: none;
+}
+
+footer a:hover,
+footer a:focus-visible {
+  color: white;
+  text-decoration: underline;              /* le soulignement revient au survol */
+}
+
+.footer-marque .logo {
+  display: inline-block;
+  margin-bottom: 14px;
+}
+
+/* la barre du bas : copyright à gauche, liens légaux à droite */
+.footer-bas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  border-top: 1px solid rgb(55, 55, 95);
+  font-size: 0.85em;
+}
+
+.footer-bas p {
+  margin: 0;
+}
+
+.footer-bas ul {
+  display: flex;
+  gap: 20px;
+}
+
+/* Tablette : 2 colonnes */
+@media (max-width: 900px) {
+  .footer-grille {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Téléphone : 1 colonne */
+@media (max-width: 560px) {
+  .footer-grille {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .footer-bas {
+    flex-direction: column;
+  }
+}
+
+
+/* ==========================================================================
+   13. LES PAGES LÉGALES (mentions légales, politique de confidentialité)
+   ========================================================================== */
+
+/* une colonne de texte étroite et centrée : plus facile à lire */
+.page-legale {
+  max-width: 820px;
+}
+
+.page-legale h2 {
+  margin: 40px 0 12px;
+  padding-bottom: 8px;
+  font-size: 1.4em;
+  border-bottom: 1px solid rgb(55, 55, 95);  /* un trait fin sous chaque titre */
+}
+
+.page-legale p,
+.page-legale li {
+  line-height: 1.7;
+  color: rgb(210, 210, 230);
+}
+
+.page-legale ul {
+  padding-left: 20px;
+}
+
+.page-legale li {
+  margin-bottom: 6px;
+}
+
+/* la date de mise à jour, discrète */
+.maj {
+  font-size: 0.85em;
+  font-style: italic;
+}
+
+
+/* ==========================================================================
+   14. LA LARGEUR DES FORMULAIRES (contact, avis clients, diagnostic)
+   ========================================================================== */
+
+/* « .formulaire .container » = le .container placé DANS la section .formulaire.
+   Ce sélecteur est plus précis que « .container » seul (2 classes contre 1) :
+   il gagne, mais SEULEMENT pour les formulaires. Les autres sections gardent 1 320 px */
+.formulaire .container {
+  max-width: 980px;       /* 800 px de contenu + 2 × 20 px de marges (le padding de .container) */
+}
+
+/* Ville et Code postal côte à côte */
+.form-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  /* 2 colonnes : la ville prend 2 parts, le code postal 1 part
+     (un code postal n'a que 5 chiffres, pas besoin d'un grand champ) */
+  gap: 20px;              /* espace entre les deux champs */
+}
+
+/* Dans une GRILLE, les marges ne fusionnent pas (contrairement aux blocs normaux) :
+   la marge du haut du label s'ajoutait à celle du paragraphe d'au-dessus.
+   On la retire pour garder le même espace qu'entre les autres champs */
+.form-row label {
+  margin-top: 0;
+}
+
+form > button[type="submit"] {
+  display: block;
+  margin-top: 24px;
+}
+
+/* Sur téléphone : pas assez de place, on remet les champs l'un sous l'autre */
+@media (max-width: 560px) {
+  .form-row {
+    grid-template-columns: 1fr;   /* 1 seule colonne */
+    gap: 16px;                    /* espace entre Ville et Code postal */
+  }
+}
+
+fieldset:has(> input[type="radio"]),
+fieldset:has(> input[type="checkbox"]) {
+  display: grid;
+  grid-template-columns: repeat(3, auto 1fr);
+  align-items: center;
+  gap: 12px 8px;
 }
