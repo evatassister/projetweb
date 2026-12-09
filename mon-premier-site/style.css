@@ -32,9 +32,6 @@
 /* « * » = le sélecteur UNIVERSEL : il vise TOUS les éléments de la page */
 * {
   box-sizing: border-box;
-  transition: none !important;
-  /* la largeur (width) INCLUT le padding et la bordure :
-                               une boîte de 300px fait vraiment 300px à l'écran */
 }
 
 :focus-visible {
@@ -373,7 +370,15 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .banniere-video {
     display: none;
-    /* cache la vidéo : l'image de fond s'affiche à la place */
+  }
+
+  * {
+    transition: none !important;
+  }
+
+  .btn:hover,
+  .btn:focus-visible {
+    transform: none;
   }
 }
 
@@ -398,7 +403,7 @@ footer {
 .btn:hover,
 .btn:focus-visible {
   background-color: rgb(30, 120, 210);
-  transform: none;
+  transform: translateY(-2px);
   /* déplace le bouton de 2px vers le HAUT : il « se soulève » */
 }
 
@@ -699,7 +704,7 @@ textarea:user-invalid {
   padding: 16px 20px;
   font-weight: 700;
   cursor: pointer;
-  /* curseur en forme de main : on voit que c'est cliquable */
+  /* curseur en forme de main: on voit que c'est cliquable */
   list-style: none;
   /* retire la petite flèche ▶ par défaut */
 }

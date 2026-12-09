@@ -21,8 +21,10 @@
     <a href="#contenu" class="lien-evitement">Aller au contenu</a>
 
     <header>
+
         <a href="index.html" class="logo"><img src="images/logo.webp" alt="Eva T'Assister, retour à l'accueil"
                 width="48" height="48"></a>
+
         <nav class="menu" aria-label="Menu principal">
             <ul>
                 <li><a href="assistance.html">Assistance</a></li>
@@ -32,10 +34,12 @@
                 <li><a href="contact.html">Contact</a></li>
             </ul>
         </nav>
+
         <a href="diagnostic.html" class="menu-cta">Diagnostic en ligne</a>
+
     </header>
 
-    <main>
+    <main id="contenu">
 
         <div class="banniere-titre" style="--bg-banniere: url('images/banniere2.webp');">
             <div class="banniere-contenu">
@@ -47,6 +51,7 @@
 
         <section class="formulaire">
             <div class="container">
+
                 <div class="section-title">
                     <h2>Partagez votre expérience</h2>
                 </div>
@@ -58,7 +63,7 @@
 
                     <p>
                         <label for="name">Prénom&#42;&nbsp;:</label>
-                        <input type="text" name="name" id="name" placeholder="Votre prénom" required>
+                        <input type="text" name="name" id="name" placeholder="Votre prénom" autocomplete="given-name" required>
                     </p>
 
 
@@ -71,7 +76,8 @@
                         <option value="creationsite">Création de site internet</option>
                         <option value="developpement">Développement web</option>
                         <option value="refonte">Refonte de site internet</option>
-                        <option value="maintenance">Maintenance informatique ou web</option>
+                        <option value="<main id=" contenu">tenance"><main id="contenu">tenance informatique ou web
+                        </option>
                         <option value="autre">Autre demande</option>
                     </select>
 
@@ -116,9 +122,11 @@
         <!--rajouter une automatisation des publications d'avis site et google-->
 
     </main>
+
     <footer>
         <p>&copy; 2026 Eva T'Assister. Tous droits réservés.</p>
     </footer>
+
 </body>
 
 </html>

@@ -22,8 +22,10 @@
     <a href="#contenu" class="lien-evitement">Aller au contenu</a>
 
     <header>
+
         <a href="index.html" class="logo"><img src="images/logo.webp" alt="Eva T'Assister, retour à l'accueil"
                 width="48" height="48"></a>
+
         <nav class="menu" aria-label="Menu principal">
             <ul>
                 <li><a href="assistance.html">Assistance</a></li>
@@ -33,30 +35,36 @@
                 <li><a href="contact.html" aria-current="page">Contact</a></li>
             </ul>
         </nav>
+
         <a href="diagnostic.html" class="menu-cta">Diagnostic en ligne</a>
+
     </header>
 
-    <main>
+    <main id="contenu">
 
         <div class="banniere-titre" style="--bg-banniere: url('images/banniere2.webp');">
+
             <div class="banniere-contenu">
                 <h1>Un projet, une question ou un problème informatique&nbsp;?</h1>
                 <p>Ne restez pas sans solution. Échangeons ensemble pour trouver la réponse adaptée à vos besoins.</p>
             </div>
+
         </div>
 
         <section class="formulaire">
             <div class="container">
+
                 <div class="section-title">
                     <h2>Formulaire de contact</h2>
                 </div>
+
                 <p>Les champs marqués d'un * sont obligatoires.</p>
                 <form action="contact_requests" method="POST">
                     <h3>Informations personnelles</h3>
 
                     <p>
                         <label for="name">Nom et prénom&#42;&nbsp;:</label>
-                        <input type="text" name="name" id="name" placeholder="Votre nom et prénom" required>
+                        <input type="text" name="name" id="name" autocomplete="name" placeholder="Votre nom et prénom" required>
                     </p>
 
                     <p>
@@ -68,7 +76,7 @@
                     <p>
                         <label for="phone">Numéro de téléphone&#42;&nbsp;:</label>
                         <input type="tel" name="phone" id="phone" placeholder="ex.&nbsp;: 06 20 32 58 69"
-                            pattern="0[1-9]( ?[0-9]{2}){4}" required>
+                            pattern="0[1-9]( ?[0-9]{2}){4}" autocomplete="tel" required>
                     </p>
 
                     <div class="form-row">
@@ -96,7 +104,8 @@
                             <option value="creationsite">Création de site internet</option>
                             <option value="developpement">Développement web</option>
                             <option value="refonte">Refonte de site internet</option>
-                            <option value="maintenance">Maintenance informatique ou web</option>
+                            <option value="<main id=" contenu">tenance"><main id="contenu">tenance informatique ou web
+                            </option>
                             <option value="autre">Autre demande</option>
                         </select>
                     </div>
@@ -143,7 +152,7 @@
                     <p>
                         <button type="submit" class="btn">Envoyer ma demande</button>
                     </p>
-                   <!-- <p>Ce formulaire est protégé par reCAPTCHA. Les règles de confidentialité et les conditions
+                    <!-- <p>Ce formulaire est protégé par reCAPTCHA. Les règles de confidentialité et les conditions
                         d’utilisation de Google s’appliquent.</p>-->
                 </form>
             </div>
@@ -152,6 +161,7 @@
 
         <section class="section">
             <div class="container">
+
                 <div class="section-title">
                     <h2>Votre demande en 4 étapes</h2>
                 </div>
@@ -171,6 +181,7 @@
 
         <section class="section">
             <div class="container">
+
                 <div class="section-title">
                     <h2>Une assistance informatique au plus proche de vous</h2>
                 </div>
@@ -183,9 +194,11 @@
                     <li>Devis gratuit.</li>
                 </ul>
 
-                <iframe src="https://www.google.com/maps/embed?pb=…"
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d22551.626372584313!2d-0.1212416!3d45.0461696!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sfr!2sfr!4v1796812036739!5m2!1sfr!2sfr"
                     title="Carte de la zone d'intervention autour de Libourne" width="600" height="450" class="carte"
                     loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
             </div>
         </section>
     </main>
