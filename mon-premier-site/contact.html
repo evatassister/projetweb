@@ -49,147 +49,185 @@
                 <p class="surtitre">Formulaire de contact</p>
                 <h1>Un projet, une question ou un problème informatique&nbsp;?</h1>
                 <p>Ne restez pas sans solution. Échangeons ensemble pour trouver la réponse adaptée à vos besoins.</p>
+                <!-- L'icône est un petit dessin SVG écrit directement dans le HTML (icône « message-circle » de Lucide) -->
+                <p class="banniere-note">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                    </svg>
+                    Je suis à votre écoute
+                </p>
             </div>
 
         </div>
 
         <section class="formulaire">
-            <div class="container">
+            <!-- 2 colonnes : le formulaire à gauche, les informations à droite -->
+            <div class="container contact-grille">
 
-                <p>Les champs marqués d'un * sont obligatoires.</p>
-                <form action="contact_requests" method="POST">
-                    <h3>Informations personnelles</h3>
+                <!-- COLONNE DE GAUCHE : le formulaire, dans une carte -->
+                <div class="contact-carte">
+                    <p class="note-obligatoire">Les champs marqués d'un * sont obligatoires.</p>
+                    <form action="contact_requests" method="POST">
+                        <h2 class="contact-titre">Informations personnelles</h2>
 
-                    <p>
-                        <label for="name">Nom et prénom&#42;&nbsp;:</label>
-                        <input type="text" name="name" id="name" autocomplete="name" placeholder="Votre nom et prénom" required>
-                    </p>
+                        <p>
+                            <label for="name">Nom et prénom&#42;&nbsp;:</label>
+                            <input type="text" name="name" id="name" autocomplete="name" placeholder="Votre nom et prénom" required>
+                        </p>
 
-                    <p>
-                        <label for="email">Adresse e-mail&#42;&nbsp;:</label>
-                        <input type="email" id="email" name="email" placeholder="exemple@email.com" autocomplete="email"
-                            required>
-                    </p>
+                        <p>
+                            <label for="email">Adresse e-mail&#42;&nbsp;:</label>
+                            <input type="email" id="email" name="email" placeholder="exemple@email.com" autocomplete="email"
+                                required>
+                        </p>
 
-                    <p>
-                        <label for="phone">Numéro de téléphone&#42;&nbsp;:</label>
-                        <input type="tel" name="phone" id="phone" placeholder="ex.&nbsp;: 06 20 32 58 69"
-                            pattern="0[1-9]( ?[0-9]{2}){4}" autocomplete="tel" required>
-                    </p>
+                        <p>
+                            <label for="phone">Numéro de téléphone&#42;&nbsp;:</label>
+                            <input type="tel" name="phone" id="phone" placeholder="ex.&nbsp;: 06 20 32 58 69"
+                                pattern="0[1-9]( ?[0-9]{2}){4}" autocomplete="tel" required>
+                        </p>
 
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="ville">Ville&#42;&nbsp;:</label>
-                            <input type="text" name="ville" id="ville" placeholder="Votre ville"
-                                autocomplete="address-level2" required>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="ville">Ville&#42;&nbsp;:</label>
+                                <input type="text" name="ville" id="ville" placeholder="Votre ville"
+                                    autocomplete="address-level2" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="code-postal">Code postal&#42;&nbsp;:</label>
+                                <input type="text" name="code-postal" id="code-postal" placeholder="ex.&nbsp;: 33630"
+                                    pattern="[0-9]{5}" inputmode="numeric" autocomplete="postal-code" required>
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <label for="code-postal">Code postal&#42;&nbsp;:</label>
-                            <input type="text" name="code-postal" id="code-postal" placeholder="ex.&nbsp;: 33630"
-                                pattern="[0-9]{5}" inputmode="numeric" autocomplete="postal-code" required>
+
+                        <h2 class="contact-titre">Votre demande</h2>
+
+                        <div>
+                            <label for="prestation">Type de prestation&#42;&nbsp;:</label>
+                            <select name="prestation" id="prestation" required>
+                                <option value="">Veuillez choisir une option</option>
+                                <option value="assistance">Assistance informatique</option>
+                                <option value="depannage">Dépannage informatique</option>
+                                <option value="installation">Installation et configuration</option>
+                                <option value="creationsite">Création de site internet</option>
+                                <option value="developpement">Développement web</option>
+                                <option value="refonte">Refonte de site internet</option>
+                                <option value="maintenance">Maintenance informatique ou web</option>
+                                <option value="autre">Autre demande</option>
+                            </select>
                         </div>
-                    </div>
 
-                    <h3>Votre demande</h3>
+                        <div>
+                            <label for="demande">Objet de votre demande&#42;&nbsp;:</label>
+                            <select name="demande" id="demande" required>
+                                <option value="">Veuillez choisir une option</option>
+                                <option value="renseignement">Demande de renseignement</option>
+                                <option value="devis">Demande de devis</option>
+                                <option value="intervention">Demande d'intervention</option>
+                                <option value="autre">Autre demande</option>
+                            </select>
+                        </div>
 
-                    <div>
-                        <label for="prestation">Type de prestation&#42;&nbsp;:</label>
-                        <select name="prestation" id="prestation" required>
-                            <option value="">Veuillez choisir une option</option>
-                            <option value="assistance">Assistance informatique</option>
-                            <option value="depannage">Dépannage informatique</option>
-                            <option value="installation">Installation et configuration</option>
-                            <option value="creationsite">Création de site internet</option>
-                            <option value="developpement">Développement web</option>
-                            <option value="refonte">Refonte de site internet</option>
-                            <option value="maintenance">Maintenance informatique ou web</option>
-                            <option value="autre">Autre demande</option>
-                        </select>
-                    </div>
+                        <p>
+                            <label for="message">Votre message&#42;&nbsp;:</label>
+                            <textarea id="message" name="message" placeholder="Écrivez votre message ici..."
+                                required></textarea>
+                        </p>
 
-                    <div>
-                        <label for="demande">Objet de votre demande&#42;&nbsp;:</label>
-                        <select name="demande" id="demande" required>
-                            <option value="">Veuillez choisir une option</option>
-                            <option value="renseignement">Demande de renseignement</option>
-                            <option value="devis">Demande de devis</option>
-                            <option value="intervention">Demande d'intervention</option>
-                            <option value="autre">Autre demande</option>
-                        </select>
-                    </div>
+                        <fieldset>
+                            <legend>Quelles sont vos disponibilités&#42;&nbsp;?</legend>
 
-                    <p>
-                        <label for="message">Votre message&#42;&nbsp;:</label>
-                        <textarea id="message" name="message" placeholder="Écrivez votre message ici..."
-                            required></textarea>
-                    </p>
+                            <input type="radio" id="matin" name="dispo" value="matin" required>
+                            <label for="matin">Matin</label>
 
-                    <fieldset>
-                        <legend>Quelles sont vos disponibilités&#42;&nbsp;?</legend>
+                            <input type="radio" id="apresmidi" name="dispo" value="apresmidi">
+                            <label for="apresmidi">Après-midi</label>
 
-                        <input type="radio" id="matin" name="dispo" value="matin" required>
-                        <label for="matin">Matin</label>
+                            <input type="radio" id="soir" name="dispo" value="soir">
+                            <label for="soir">Soir</label>
 
-                        <input type="radio" id="apresmidi" name="dispo" value="apresmidi">
-                        <label for="apresmidi">Après-midi</label>
+                            <input type="radio" id="indifferent" name="dispo" value="indifferent">
+                            <label for="indifferent">Peu importe</label>
+                        </fieldset>
 
-                        <input type="radio" id="soir" name="dispo" value="soir">
-                        <label for="soir">Soir</label>
+                        <div>
+                            <input type="checkbox" id="consentement" name="consentement" required>
+                            <label for="consentement">En envoyant ce formulaire, j’accepte que Eva me recontacte. Mes
+                                données ne sont transmises à aucun tiers et servent uniquement à me répondre. </label>
+                        </div>
 
-                        <input type="radio" id="indifferent" name="dispo" value="indifferent">
-                        <label for="indifferent">Peu importe</label>
-                    </fieldset>
-
-                    <div>
-                        <input type="checkbox" id="consentement" name="consentement" required>
-                        <label for="consentement">En envoyant ce formulaire, j’accepte que Eva me recontacte. Mes
-                            données ne sont transmises à aucun tiers et servent uniquement à me répondre. </label>
-                    </div>
-
-                    <p>
-                        <button type="submit" class="btn">Envoyer ma demande</button>
-                    </p>
-                    <!-- <p>Ce formulaire est protégé par reCAPTCHA. Les règles de confidentialité et les conditions
-                        d’utilisation de Google s’appliquent.</p>-->
-                </form>
-            </div>
-        </section>
-
-
-        <section class="section">
-            <div class="container">
-                <div class="section-title">
-                    <h2>Et ensuite&nbsp;?</h2>
-                </div>
-                <ol class="features">
-                    <li>Je lis votre demande. Et vous réponds avec mes questions sous 24h.</li>
-                    <li>Nous en discutons en visio ou téléphone pour bien comprendre vos objectifs ou vos problèmes.</li>
-                    <li>Vous recevrez un devis, détaillé point par point avec un tarif clair</li>
-                    <li>Je réalise la prestation et vous accompagne pour la suite.</li>
-                </ol>
-            </div>
-        </section>
-
-        <section class="section">
-            <div class="container">
-
-                <div class="section-title">
-                    <h2>Une assistance informatique au plus proche de vous</h2>
+                        <p>
+                            <button type="submit" class="btn">Envoyer ma demande</button>
+                        </p>
+                        <!-- <p>Ce formulaire est protégé par reCAPTCHA. Les règles de confidentialité et les conditions
+                            d’utilisation de Google s’appliquent.</p>-->
+                    </form>
                 </div>
 
-                <ul class="features">
-                    <li>Libourne, Saint-Médard-de-Guizières, Les Églisottes, Guîtres, Saint-Denis-de-Pile, Coutras.</li>
-                    <li>Intervention à domicile.</li>
-                    <li>Possibilité d'assistance à distance lorsque la prestation le permet.</li>
-                    <li>Création et développement web accessibles indépendamment de la localisation.</li>
-                    <li>Devis gratuit.</li>
-                </ul>
+                <!-- COLONNE DE DROITE : la suite et la zone d'intervention -->
+                <aside class="contact-cote">
 
-                <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d22551.626372584313!2d-0.1212416!3d45.0461696!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sfr!2sfr!4v1796812036739!5m2!1sfr!2sfr"
-                    title="Carte de la zone d'intervention autour de Libourne" width="600" height="450" class="carte"
-                    loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    <div class="contact-carte">
+                        <h2 class="contact-titre">Et ensuite&nbsp;?</h2>
+                        <ol class="etapes-mini" role="list">
+                            <li><strong>Lecture</strong>Je lis votre demande et vous réponds avec mes questions sous 24&nbsp;h.</li>
+                            <li><strong>Échange</strong>Nous en discutons en visio ou par téléphone pour bien comprendre vos objectifs ou vos problèmes.</li>
+                            <li><strong>Devis</strong>Vous recevez un devis détaillé point par point, avec un tarif clair.</li>
+                            <li><strong>Réalisation</strong>Je réalise la prestation et vous accompagne pour la suite.</li>
+                        </ol>
+                    </div>
 
+                    <!-- ME CONTACTER DIRECTEMENT
+                         À COMPLÉTER : remplace chaque texte entre crochets ET l'adresse du lien (href).
+                         - e-mail    : href="mailto:ton@adresse.fr"
+                         - téléphone : href="tel:+33612345678" (indicatif +33, sans le 0 du début, sans espaces)
+                         - Discord   : href="https://discord.com/users/TON_IDENTIFIANT" (ou ton lien d'invitation)
+                         Une ligne ne te sert pas ? Supprime tout son <li>…</li>. -->
+                    <div class="contact-carte contact-direct">
+                        <h2 class="contact-titre">Me contacter directement</h2>
+                        <p>Vous préférez me joindre sans passer par le formulaire&nbsp;?</p>
+                        <ul class="contact-liens" role="list">
+                            <li>
+                                <a href="mailto:[À COMPLÉTER]">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+                                    <span><span class="contact-type">E-mail</span>[À COMPLÉTER&nbsp;: adresse e-mail]</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="tel:[À COMPLÉTER]">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+                                    <span><span class="contact-type">Téléphone</span>[À COMPLÉTER&nbsp;: numéro]</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="[À COMPLÉTER]" target="_blank" rel="noopener">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+                                    <span><span class="contact-type">Discord</span>[À COMPLÉTER&nbsp;: pseudo]<span class="visuellement-cache"> (nouvel onglet)</span></span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="contact-carte">
+                        <h2 class="contact-titre">Zone d'intervention</h2>
+                        <!-- Une image à la place de la carte Google Maps : pas de cookies, et la page se charge plus vite -->
+                        <img src="images/zone-intervention.svg" class="zone-image" width="400" height="300"
+                            alt="Carte de la zone d'intervention : Libourne, Saint-Denis-de-Pile, Guîtres, Coutras, Saint-Médard-de-Guizières et Les Églisottes">
+                        <ul class="zone-liste">
+                            <li>Libourne, Saint-Médard-de-Guizières, Les Églisottes, Guîtres, Saint-Denis-de-Pile, Coutras.</li>
+                            <li>Intervention à domicile.</li>
+                            <li>Possibilité d'assistance à distance lorsque la prestation le permet.</li>
+                        </ul>
+                        <!-- Le lien ouvre Google Maps seulement si le visiteur clique : aucun cookie avant -->
+                        <a href="https://www.google.com/maps/place/Libourne" class="zone-lien" target="_blank"
+                            rel="noopener">Voir la zone sur Google Maps<span class="visuellement-cache"> (nouvel onglet)</span></a>
+                    </div>
+
+                </aside>
             </div>
         </section>
     </main>

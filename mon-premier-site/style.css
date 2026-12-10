@@ -87,25 +87,57 @@
    1. LES BASES DE LA PAGE (s'appliquent à toutes les pages)
    ========================================================================== */
 
+/* ---------- Les ESPACES du site, réglés à un seul endroit ---------- */
+/* :root = la racine de la page (la balise html). Les VARIABLES CSS se créent
+   avec deux tirets (--nom) et se lisent avec var(--nom), partout dans le fichier.
+   Pour changer un espace sur TOUT le site, on change une seule ligne ici.
+
+   L'échelle d'espaces, du plus grand au plus petit :
+     section : entre deux sections de la page (et avant le footer)
+     titre   : entre le titre d'une section et son contenu
+     bloc    : avant un sous-titre, à l'intérieur d'une section
+     grille  : entre les cartes
+     texte   : entre un titre et son paragraphe, et entre deux paragraphes */
+:root {
+  --espace-section: clamp(56px, 8vw, 96px);
+  /* 56px sur téléphone → 96px sur grand écran */
+  --espace-titre: clamp(32px, 4vw, 48px);
+  --espace-bloc: clamp(32px, 4vw, 48px);
+  --espace-grille: 24px;
+  --espace-grille-petit: 16px;
+  /* cartes compactes */
+  --espace-texte: 16px;
+  --taille-h2: clamp(1.8em, 3vw, 2.4em);
+  /* la taille de TOUS les titres de section */
+  --largeur-contenu: 1280px;
+  /* largeur du contenu dans .container (sans ses marges) */
+}
+
 /* « * » = le sélecteur UNIVERSEL : il vise TOUS les éléments de la page */
 * {
-  box-sizing: border-box;       /* la largeur (width) INCLUT le padding et la bordure.
+  box-sizing: border-box;
+  /* la largeur (width) INCLUT le padding et la bordure.
                                    Sans ça, width: 100% + padding = ça déborde */
 }
 
 /* body = tout ce qui s'affiche dans la page. Ses réglages de texte sont
    HÉRITÉS par les éléments qu'il contient, sauf s'ils ont leur propre règle */
 body {
-  margin: 0;                    /* retire la marge blanche que le navigateur met autour de la page */
-  padding: 0;                   /* aucun espace intérieur */
+  margin: 0;
+  /* retire la marge blanche que le navigateur met autour de la page */
+  padding: 0;
+  /* aucun espace intérieur */
   font: 1.1em "Lato", Arial, sans-serif;
-                                /* raccourci « font » : taille (110 %) puis liste de polices.
+  /* raccourci « font » : taille (110 %) puis liste de polices.
                                    Le navigateur prend la 1re disponible, de gauche à droite.
                                    ATTENTION : « font » remet line-height à sa valeur
                                    par défaut, il doit donc être écrit AVANT line-height */
-  line-height: 1.55;            /* hauteur d'une ligne = 1,55 fois la taille du texte (texte aéré) */
-  background-color: rgb(0, 0, 21);  /* fond : bleu nuit presque noir */
-  color: white;                 /* couleur du texte, héritée par toute la page */
+  line-height: 1.55;
+  /* hauteur d'une ligne = 1,55 fois la taille du texte (texte aéré) */
+  background-color: rgb(0, 0, 21);
+  /* fond : bleu nuit presque noir */
+  color: white;
+  /* couleur du texte, héritée par toute la page */
 }
 
 /* Les titres de la page */
@@ -113,27 +145,31 @@ h1,
 h2,
 h3 {
   font-family: Didot, "Playfair Display", Georgia, serif;
-                                /* police des titres : Didot (sur Mac), sinon Playfair Display
+  /* police des titres : Didot (sur Mac), sinon Playfair Display
                                    (Google Fonts), sinon Georgia, sinon une police à empattements.
                                    Les noms avec des espaces s'écrivent entre guillemets */
 }
 
 /* « a » = sélecteur de BALISE : tous les liens de la page */
 a {
-  color: rgb(143, 143, 236);    /* liens en bleu-violet clair, lisible sur fond sombre */
+  color: rgb(143, 143, 236);
+  /* liens en bleu-violet clair, lisible sur fond sombre */
 }
 
 /* :focus-visible = PSEUDO-CLASSE : l'élément est sélectionné AU CLAVIER (touche Tab).
    Sans sélecteur devant, elle vise TOUS les éléments : on voit toujours où l'on est */
 :focus-visible {
-  outline: 2px solid rgb(90, 160, 240);  /* contour : épaisseur, style (solid = trait plein), couleur.
+  outline: 2px solid rgb(90, 160, 240);
+  /* contour : épaisseur, style (solid = trait plein), couleur.
                                             Un outline ne prend pas de place : rien ne bouge */
-  outline-offset: 2px;          /* le contour est décalé de 2px autour de l'élément */
+  outline-offset: 2px;
+  /* le contour est décalé de 2px autour de l'élément */
 }
 
 /* main = le contenu principal, entre le header et le footer */
 main {
-  padding-bottom: 20px;         /* un peu d'espace avant le pied de page */
+  padding-bottom: 20px;
+  /* un peu d'espace avant le pied de page */
 }
 
 
@@ -143,37 +179,71 @@ main {
 
 /* .container = la boîte qui entoure le contenu de chaque section */
 .container {
-  max-width: 1320px;            /* largeur MAXIMUM : 1 280 px de contenu + 2 × 20 px de marges.
+  max-width: 1320px;
+  /* largeur MAXIMUM : 1 280 px de contenu + 2 × 20 px de marges.
                                    Sur un petit écran, elle prend simplement toute la place */
-  margin: 0 auto;               /* 2 valeurs = haut et bas (0) | gauche et droite (auto).
+  margin: 0 auto;
+  /* 2 valeurs = haut et bas (0) | gauche et droite (auto).
                                    « auto » à gauche et à droite = la boîte est CENTRÉE */
-  padding: 0 20px;              /* espace sur les côtés, pour que le texte ne colle pas au bord du téléphone */
+  padding: 0 20px;
+  /* espace sur les côtés, pour que le texte ne colle pas au bord du téléphone */
 }
 
 /* « .container > p » = combinateur ENFANT DIRECT (>) : les p placés directement
    dans un .container (pas ceux qui sont dans une carte à l'intérieur).
    Une ligne de texte trop longue fatigue l'œil : on limite sa largeur */
 .section-title p,
-.container > p,
-.container > ol,
-.container > ul,
+.container>p,
+.container>ol,
+.container>ul,
 .faq-answer p {
-  max-width: 125ch;             /* environ 125 caractères par ligne au maximum */
+  max-width: 125ch;
+  /* environ 125 caractères par ligne au maximum */
+}
+
+/* ---------- Le dernier élément d'un bloc ne garde pas de marge en dessous ---------- */
+/* :last-child = le DERNIER enfant de son parent. Sa marge du bas s'ajoutait à l'espace
+   de la section suivante (16px de plus ici, 20px là…) : les espaces n'étaient plus égaux.
+   Sans elle, l'espace entre deux sections vient UNIQUEMENT de --espace-section */
+.container > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- L'espace entre les sections ---------- */
+/* C'est la SECTION qui porte l'espace au-dessus d'elle, et rien d'autre :
+   les titres n'ont plus de marge du haut. Ainsi, toutes les sections sont
+   séparées par le même espace, qu'elles commencent par un titre, des cartes
+   ou un formulaire. */
+.section,
+.formulaire,
+.quote-section {
+  padding-top: var(--espace-section);
 }
 
 /* Le bloc qui contient le h2 (et parfois un p) en haut de chaque section */
 .section-title {
-  text-align: center;           /* texte centré */
-  margin-top: clamp(48px, 8vw, 100px);    /* espace au-dessus : 8 % de la largeur de l'écran,
-                                             jamais moins de 48px ni plus de 100px */
-  margin-bottom: clamp(32px, 6vw, 80px);  /* espace en dessous, sur le même principe */
-  font-size: larger;            /* un cran plus grand que le texte du parent */
+  text-align: center;
+  /* texte centré */
+  margin: 0 0 var(--espace-titre);
+  /* rien au-dessus (la section s'en charge), l'espace « titre » en dessous */
+}
+
+.section-title h2 {
+  margin: 0;
+  /* retire la marge par défaut des titres */
+  font-size: var(--taille-h2);
+  /* la même taille pour tous les titres de section */
+  line-height: 1.2;
+  /* lignes serrées pour un grand titre */
 }
 
 /* Le paragraphe sous le titre de section */
 .section-title p {
-  margin: 24px auto 0;          /* 3 valeurs = haut (24px) | gauche et droite (auto) | bas (0).
-                                   « auto » centre le paragraphe, qui a une largeur limitée (125ch) */
+  margin: var(--espace-texte) auto 0;
+  /* 3 valeurs = haut | gauche et droite (auto) | bas (0).
+                                          « auto » centre le paragraphe, qui a une largeur limitée (125ch) */
+  color: rgb(190, 190, 215);
+  /* texte adouci, comme sous les autres titres */
 }
 
 
@@ -184,31 +254,45 @@ main {
 /* Le lien « Aller au contenu » : le 1er élément atteint avec la touche Tab.
    Il permet de sauter le menu, sans le parcourir à chaque page */
 .lien-evitement {
-  position: absolute;           /* sort du flux : il ne pousse pas le reste de la page */
-  top: -100px;                  /* caché au-dessus de la page */
-  left: 16px;                   /* à 16px du bord gauche */
-  z-index: 10;                  /* passe DEVANT tout le reste quand il apparaît */
-  padding: 0.75rem 1rem;        /* 2 valeurs = haut et bas | gauche et droite */
-  background-color: rgb(11, 92, 173);  /* fond bleu */
-  color: white;                 /* remplace la couleur des liens */
-  border-radius: 0 0 8px 8px;   /* 4 valeurs = haut-gauche | haut-droite | bas-droite | bas-gauche :
+  position: absolute;
+  /* sort du flux : il ne pousse pas le reste de la page */
+  top: -100px;
+  /* caché au-dessus de la page */
+  left: 16px;
+  /* à 16px du bord gauche */
+  z-index: 10;
+  /* passe DEVANT tout le reste quand il apparaît */
+  padding: 0.75rem 1rem;
+  /* 2 valeurs = haut et bas | gauche et droite */
+  background-color: rgb(11, 92, 173);
+  /* fond bleu */
+  color: white;
+  /* remplace la couleur des liens */
+  border-radius: 0 0 8px 8px;
+  /* 4 valeurs = haut-gauche | haut-droite | bas-droite | bas-gauche :
                                    seuls les coins du BAS sont arrondis */
 }
 
 /* :focus = l'élément est sélectionné (ici avec la touche Tab) */
 .lien-evitement:focus {
-  top: 0;                       /* il descend et apparaît en haut de l'écran */
+  top: 0;
+  /* il descend et apparaît en haut de l'écran */
 }
 
 /* Texte lu par les lecteurs d'écran, mais invisible à l'écran.
    On ne met PAS « display: none », sinon le lecteur d'écran ne le lirait pas non plus */
 .visuellement-cache {
-  position: absolute;           /* sort du flux : il ne prend pas de place */
-  width: 1px;                   /* réduit à 1 pixel… */
+  position: absolute;
+  /* sort du flux : il ne prend pas de place */
+  width: 1px;
+  /* réduit à 1 pixel… */
   height: 1px;
-  overflow: hidden;             /* …et ce qui dépasse est caché */
-  clip-path: inset(50%);        /* découpe l'élément jusqu'à ce qu'il ne reste rien de visible */
-  white-space: nowrap;          /* le texte reste sur une seule ligne (sinon certains lecteurs
+  overflow: hidden;
+  /* …et ce qui dépasse est caché */
+  clip-path: inset(50%);
+  /* découpe l'élément jusqu'à ce qu'il ne reste rien de visible */
+  white-space: nowrap;
+  /* le texte reste sur une seule ligne (sinon certains lecteurs
                                    d'écran collent les mots entre eux) */
 }
 
@@ -218,15 +302,20 @@ main {
    ========================================================================== */
 
 header {
-  display: grid;                /* transforme le header en GRILLE : ses enfants (logo, nav, bouton)
+  display: grid;
+  /* transforme le header en GRILLE : ses enfants (logo, nav, bouton)
                                    se placent dans des colonnes */
   grid-template-columns: 1fr auto 1fr;
-                                /* 3 colonnes : 1 part | la taille du menu | 1 part.
+  /* 3 colonnes : 1 part | la taille du menu | 1 part.
                                    Les 2 côtés sont égaux, donc le menu est pile au centre */
-  align-items: center;          /* centre les éléments verticalement dans leur ligne */
-  gap: 12px;                    /* espace entre les colonnes */
-  padding: 8px 20px;            /* 8px en haut et en bas, 20px à gauche et à droite */
-  background-color: rgb(30, 30, 51);  /* fond gris-bleu, un peu plus clair que la page */
+  align-items: center;
+  /* centre les éléments verticalement dans leur ligne */
+  gap: 12px;
+  /* espace entre les colonnes */
+  padding: 8px 20px;
+  /* 8px en haut et en bas, 20px à gauche et à droite */
+  background-color: rgb(30, 30, 51);
+  /* fond gris-bleu, un peu plus clair que la page */
   color: white;
 }
 
@@ -234,46 +323,65 @@ header {
 
 /* .logo = le lien qui entoure l'image du logo (class="logo") */
 .logo {
-  justify-self: start;          /* dans SA colonne de la grille : collé à gauche */
+  justify-self: start;
+  /* dans SA colonne de la grille : collé à gauche */
 }
 
 /* « .logo img » = combinateur DESCENDANT (une espace) :
    les images qui se trouvent DANS un élément .logo */
 .logo img {
-  display: block;               /* une image est « en ligne » par défaut, ce qui laisse un petit
+  display: block;
+  /* une image est « en ligne » par défaut, ce qui laisse un petit
                                    espace dessous. En bloc, cet espace disparaît */
-  height: 48px;                 /* hauteur fixe du logo */
-  width: auto;                  /* largeur calculée automatiquement pour garder les proportions */
+  height: 48px;
+  /* hauteur fixe du logo */
+  width: auto;
+  /* largeur calculée automatiquement pour garder les proportions */
 }
 
 .logo:focus-visible {
-  outline: 2px solid rgb(90, 160, 240);  /* contour bleu de 2px, au clavier */
-  outline-offset: 4px;          /* un peu plus décalé que les autres éléments */
-  border-radius: 4px;           /* coins arrondis du contour */
+  outline: 2px solid rgb(90, 160, 240);
+  /* contour bleu de 2px, au clavier */
+  outline-offset: 4px;
+  /* un peu plus décalé que les autres éléments */
+  border-radius: 4px;
+  /* coins arrondis du contour */
 }
 
 /* ---------- Le menu ---------- */
 
 /* la liste « ul » DANS l'élément .menu (le nav) */
 .menu ul {
-  list-style-type: none;        /* retire les puces (•) de la liste */
-  padding: 0;                   /* retire le décalage à gauche que le navigateur met aux listes */
-  margin: 0;                    /* retire les marges par défaut */
-  display: flex;                /* FLEXBOX : les éléments de la liste se placent en LIGNE */
-  flex-wrap: wrap;              /* s'il manque de place (téléphone), ils passent à la ligne */
-  justify-content: center;      /* les onglets sont centrés horizontalement */
-  gap: 4px;                     /* 4px d'espace entre chaque onglet */
+  list-style-type: none;
+  /* retire les puces (•) de la liste */
+  padding: 0;
+  /* retire le décalage à gauche que le navigateur met aux listes */
+  margin: 0;
+  /* retire les marges par défaut */
+  display: flex;
+  /* FLEXBOX : les éléments de la liste se placent en LIGNE */
+  flex-wrap: wrap;
+  /* s'il manque de place (téléphone), ils passent à la ligne */
+  justify-content: center;
+  /* les onglets sont centrés horizontalement */
+  gap: 4px;
+  /* 4px d'espace entre chaque onglet */
 }
 
 /* les liens DANS le menu */
 .menu a {
-  display: block;               /* le lien devient une boîte : toute la zone colorée est cliquable */
-  padding: 0.5rem 0.75rem;      /* espace intérieur : la zone cliquable est plus grande */
-  color: white;                 /* remplace le bleu-violet des liens par du blanc */
-  text-decoration: none;        /* retire le soulignement */
-  border-radius: 4px;           /* coins arrondis */
+  display: block;
+  /* le lien devient une boîte : toute la zone colorée est cliquable */
+  padding: 0.5rem 0.75rem;
+  /* espace intérieur : la zone cliquable est plus grande */
+  color: white;
+  /* remplace le bleu-violet des liens par du blanc */
+  text-decoration: none;
+  /* retire le soulignement */
+  border-radius: 4px;
+  /* coins arrondis */
   transition: background-color 0.2s ease, color 0.2s ease;
-                                /* les changements de couleur se font en douceur, en 0,2 seconde */
+  /* les changements de couleur se font en douceur, en 0,2 seconde */
 }
 
 /* plusieurs sélecteurs séparés par une virgule = une LISTE :
@@ -281,34 +389,45 @@ header {
    :hover = la souris passe dessus ; :focus-visible = sélectionné au clavier */
 .menu a:hover,
 .menu a:focus-visible {
-  background-color: rgb(55, 55, 95);  /* fond plus clair au survol */
+  background-color: rgb(55, 55, 95);
+  /* fond plus clair au survol */
 }
 
 /* [aria-current="page"] = sélecteur d'ATTRIBUT :
    le lien qui a cet attribut, c'est-à-dire la page où l'on se trouve */
 .menu a[aria-current="page"] {
-  background-color: rgb(11, 92, 173);  /* fond bleu : on voit sur quelle page on est */
+  background-color: rgb(11, 92, 173);
+  /* fond bleu : on voit sur quelle page on est */
 }
 
 /* ---------- Le bouton Diagnostic (3e colonne du header, tout à droite) ---------- */
 
 .menu-cta {
-  justify-self: end;            /* dans sa colonne de la grille : collé à droite */
-  padding: 0.5rem 1rem;         /* espace intérieur : forme de bouton */
+  justify-self: end;
+  /* dans sa colonne de la grille : collé à droite */
+  padding: 0.5rem 1rem;
+  /* espace intérieur : forme de bouton */
   color: white;
-  text-decoration: none;        /* pas de soulignement */
-  font-weight: 700;             /* texte en gras (400 = normal, 700 = gras) */
-  background-color: rgb(11, 92, 173);  /* fond bleu */
-  border: 1px solid rgb(90, 160, 240); /* bordure : épaisseur, style, couleur */
-  border-radius: 20px;          /* coins très arrondis : forme de « pilule » */
-  transition: background-color 0.2s ease;  /* changement de couleur en douceur */
+  text-decoration: none;
+  /* pas de soulignement */
+  font-weight: 700;
+  /* texte en gras (400 = normal, 700 = gras) */
+  background-color: rgb(11, 92, 173);
+  /* fond bleu */
+  border: 1px solid rgb(90, 160, 240);
+  /* bordure : épaisseur, style, couleur */
+  border-radius: 20px;
+  /* coins très arrondis : forme de « pilule » */
+  transition: background-color 0.2s ease;
+  /* changement de couleur en douceur */
 }
 
 /* survolé, au clavier, ou quand on est sur la page Diagnostic */
 .menu-cta:hover,
 .menu-cta:focus-visible,
 .menu-cta[aria-current="page"] {
-  background-color: rgb(25, 105, 190);  /* bleu plus clair */
+  background-color: rgb(25, 105, 190);
+  /* bleu plus clair */
 }
 
 /* ---------- Le header sur tablette et téléphone ---------- */
@@ -317,18 +436,23 @@ header {
    QUE si la condition est vraie. Ici : écran de 1000px de large ou moins */
 @media (max-width: 1000px) {
   header {
-    grid-template-columns: auto auto;  /* plus que 2 colonnes : le logo et le bouton */
+    grid-template-columns: auto auto;
+    /* plus que 2 colonnes : le logo et le bouton */
   }
 
   .menu-cta {
-    grid-column: 2;             /* le bouton va dans la 2e colonne… */
-    grid-row: 1;                /* …de la 1re ligne, à côté du logo */
+    grid-column: 2;
+    /* le bouton va dans la 2e colonne… */
+    grid-row: 1;
+    /* …de la 1re ligne, à côté du logo */
   }
 
   .menu {
-    grid-column: 1 / -1;        /* le menu s'étend de la 1re à la dernière colonne (-1) :
+    grid-column: 1 / -1;
+    /* le menu s'étend de la 1re à la dernière colonne (-1) :
                                    toute la largeur */
-    grid-row: 2;                /* sur la 2e ligne, sous le logo et le bouton */
+    grid-row: 2;
+    /* sur la 2e ligne, sous le logo et le bouton */
   }
 }
 
@@ -338,70 +462,121 @@ header {
    ========================================================================== */
 
 .banniere-titre {
-  position: relative;           /* sert de REPÈRE aux éléments en position absolute qu'il contient
+  position: relative;
+  /* sert de REPÈRE aux éléments en position absolute qu'il contient
                                    (la vidéo et le voile se placent par rapport à lui) */
-  overflow: hidden;             /* ce qui dépasse de la bannière est coupé */
-  display: flex;                /* flexbox, pour placer le bloc de texte */
-  align-items: center;          /* le texte centré verticalement */
-  justify-content: center;      /* le texte centré horizontalement */
-  width: 100%;                  /* toute la largeur de la page */
-  min-height: 40vh;             /* hauteur MINIMUM : 40 % de l'écran. Elle grandit si le texte est long */
-  padding-top: 24px;            /* espace au-dessus du texte */
-  padding-bottom: 24px;         /* espace en dessous */
-  padding-left: clamp(20px, 5vw, 80px);   /* espace à gauche : entre 20px et 80px selon l'écran */
-  padding-right: clamp(20px, 5vw, 80px);  /* idem à droite */
-  background-color: #1e293b;    /* couleur de secours si l'image ne charge pas */
+  overflow: hidden;
+  /* ce qui dépasse de la bannière est coupé */
+  display: flex;
+  /* flexbox, pour placer le bloc de texte */
+  align-items: center;
+  /* le texte centré verticalement */
+  justify-content: flex-start;
+  /* le texte à GAUCHE */
+  width: 100%;
+  /* toute la largeur de la page */
+  min-height: 40vh;
+  /* hauteur MINIMUM : 40 % de l'écran. Elle grandit si le texte est long */
+  padding-top: var(--espace-titre);
+  /* espace au-dessus du texte */
+  padding-bottom: var(--espace-titre);
+  /* espace en dessous */
+  padding-left: max(20px, calc((100% - var(--largeur-contenu)) / 2));
+  /* max() prend la PLUS GRANDE des deux valeurs :
+                                   sur grand écran, l'espace qui reste de chaque côté d'un .container
+                                   (100 % moins 1 280px, divisé par 2) : le texte de la bannière
+                                   commence pile au même endroit que le contenu des sections.
+                                   Sur petit écran, au moins 20px, comme .container */
+  padding-right: max(20px, calc((100% - var(--largeur-contenu)) / 2));
+  /* idem à droite */
+  background-color: #1e293b;
+  /* couleur de secours si l'image ne charge pas */
   background-image: var(--bg-banniere);
-                                /* var() lit une VARIABLE CSS. Elle est définie dans le HTML de chaque
+  /* var() lit une VARIABLE CSS. Elle est définie dans le HTML de chaque
                                    page : style="--bg-banniere: url('images/…');" */
-  background-size: cover;       /* l'image de fond couvre toute la bannière, quitte à être recadrée */
-  background-position: center;  /* l'image est centrée */
+  background-size: cover;
+  /* l'image de fond couvre toute la bannière, quitte à être recadrée */
+  background-position: center;
+  /* l'image est centrée */
 }
 
 /* ::after = PSEUDO-ÉLÉMENT : crée un élément invisible à la fin de la bannière.
    Ici, il sert de voile sombre pour que le texte reste lisible */
 .banniere-titre::after {
-  content: "";                  /* OBLIGATOIRE pour qu'un ::after s'affiche (ici, sans texte) */
-  position: absolute;           /* sort du flux et se place par rapport à .banniere-titre */
-  inset: 0;                     /* collé aux 4 bords (raccourci de top, right, bottom, left: 0) */
+  content: "";
+  /* OBLIGATOIRE pour qu'un ::after s'affiche (ici, sans texte) */
+  position: absolute;
+  /* sort du flux et se place par rapport à .banniere-titre */
+  inset: 0;
+  /* collé aux 4 bords (raccourci de top, right, bottom, left: 0) */
   background: linear-gradient(90deg, rgba(0, 0, 21, 0.5), transparent 70%);
-                                /* DÉGRADÉ de gauche à droite (90deg) :
+  /* DÉGRADÉ de gauche à droite (90deg) :
                                    bleu nuit à 50 % à gauche, transparent à partir de 70 % */
 }
 
 /* la vidéo de fond (page d'accueil) */
 .banniere-video {
-  position: absolute;           /* la vidéo sort du flux et se place par rapport à la bannière… */
-  inset: 0;                     /* …collée aux 4 bords */
+  position: absolute;
+  /* la vidéo sort du flux et se place par rapport à la bannière… */
+  inset: 0;
+  /* …collée aux 4 bords */
   width: 100%;
   height: 100%;
-  object-fit: cover;            /* comme background-size: cover, mais pour une vidéo ou une image :
+  object-fit: cover;
+  /* comme background-size: cover, mais pour une vidéo ou une image :
                                    elle remplit la zone sans être déformée */
 }
 
 /* le bloc qui contient le h1 et le p de la bannière */
 .banniere-contenu {
-  position: relative;           /* nécessaire pour que z-index fonctionne */
-  z-index: 1;                   /* ordre d'empilement : plus le chiffre est grand, plus l'élément
+  position: relative;
+  /* nécessaire pour que z-index fonctionne */
+  z-index: 1;
+  /* ordre d'empilement : plus le chiffre est grand, plus l'élément
                                    passe DEVANT. Le texte passe ainsi au-dessus du voile */
-  max-width: 800px;             /* le texte ne s'étale pas sur toute la largeur */
-  text-align: center;           /* texte centré */
+  max-width: 800px;
+  /* le texte ne s'étale pas sur toute la largeur */
+  text-align: left;
+  /* texte aligné à gauche */
 }
 
 .banniere-contenu h1 {
-  margin: 0;                    /* retire la marge par défaut des titres */
-  color: #ffffff;               /* blanc */
+  margin: 0;
+  /* retire la marge par défaut des titres */
+  color: #ffffff;
+  /* blanc */
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
-                                /* OMBRE du texte : décalage horizontal (0), vertical (2px),
+  /* OMBRE du texte : décalage horizontal (0), vertical (2px),
                                    flou (8px), couleur (noir à 60 %) */
-  font-size: xx-large;          /* titre très grand (mot-clé : xx-large = environ 2em) */
+  font-size: xx-large;
+  /* titre très grand (mot-clé : xx-large = environ 2em) */
+}
+
+/* la 2e ligne du titre (« Un projet web ? ») : sur sa propre ligne, en bleu clair */
+.banniere-contenu h1 span {
+  display: block;               /* un span est « en ligne » : en bloc, il passe à la ligne */
+  margin-top: 8px;              /* petit espace entre les 2 lignes du titre */
+  color: rgb(90, 160, 240);     /* bleu clair, comme le sur-titre */
 }
 
 .banniere-contenu p {
-  margin: 32px 0 0;             /* 3 valeurs = haut | gauche et droite | bas :
-                                   32px d'espace entre le titre et le paragraphe */
-  font-size: 1.15em;            /* texte 15 % plus grand que le texte normal */
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);  /* ombre plus marquée : lisible sur l'image */
+  margin: var(--espace-texte) 0 0;
+  /* 3 valeurs = haut | gauche et droite | bas :
+                                       l'espace « texte » entre le titre et le paragraphe */
+  font-size: 1.15em;
+  /* texte 15 % plus grand que le texte normal */
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+  /* ombre plus marquée : lisible sur l'image */
+}
+
+/* La petite mention « Je suis à votre écoute » sous le texte (page Contact) */
+.banniere-contenu .banniere-note {
+  display: inline-flex;         /* l'icône et le texte côte à côte, et la boîte garde la taille de son contenu */
+  align-items: center;          /* icône et texte centrés verticalement */
+  gap: 8px;                     /* 8px entre l'icône et le texte */
+  margin: 24px 0 0;             /* 24px au-dessus ; « .banniere-contenu p » est moins précis (1 classe + 1 balise) */
+  font-size: 0.9em;             /* plus petit que le paragraphe */
+  color: rgb(90, 160, 240);     /* bleu clair */
 }
 
 /* ---------- Variante : bannière avec photo (page À propos) ---------- */
@@ -410,41 +585,39 @@ header {
    écrite APRÈS, change seulement la mise en page */
 
 .banniere-profil {
-  display: grid;                /* GRILLE de 2 colonnes… */
-  grid-template-columns: auto 1fr;  /* …la photo (sa propre largeur) | le texte (le reste) */
-  align-items: center;          /* photo et texte centrés verticalement l'un par rapport à l'autre */
-  gap: clamp(24px, 4vw, 56px);  /* espace entre la photo et le texte, adapté à l'écran */
-  max-width: 1000px;            /* un peu plus large que les autres bannières (800px) : la photo prend de la place */
-  text-align: left;             /* texte aligné à gauche, collé à la photo */
+  display: grid;
+  /* GRILLE de 2 colonnes… */
+  grid-template-columns: auto 1fr;
+  /* …la photo (sa propre largeur) | le texte (le reste) */
+  align-items: center;
+  /* photo et texte centrés verticalement l'un par rapport à l'autre */
+  gap: clamp(24px, 4vw, 56px);
+  /* espace entre la photo et le texte, adapté à l'écran */
+  max-width: 1000px;
+  /* un peu plus large que les autres bannières (800px) : la photo prend de la place */
+  text-align: left;
+  /* texte aligné à gauche, collé à la photo */
 }
 
 .photo-profil {
-  display: block;               /* supprime le petit espace sous l'image (élément « en ligne ») */
-  width: clamp(140px, 18vw, 240px);  /* entre 140px (téléphone) et 240px (ordinateur) */
-  height: auto;                 /* hauteur calculée pour garder les proportions */
+  display: block;
+  /* supprime le petit espace sous l'image (élément « en ligne ») */
+  width: clamp(140px, 18vw, 240px);
+  /* entre 140px (téléphone) et 240px (ordinateur) */
+  height: auto;
+  /* hauteur calculée pour garder les proportions */
   filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.5));
-                                /* OMBRE qui suit la FORME de l'image (ici le rond),
+  /* OMBRE qui suit la FORME de l'image (ici le rond),
                                    alors que box-shadow suivrait le carré */
 }
 
-/* Le sur-titre : collé à gauche au lieu d'être centré.
-   « .banniere-contenu p » (partie 5, plus haut) lui donnait 32px au-dessus et 0 en dessous :
-   « .banniere-profil .surtitre » a 2 classes, il est plus précis et gagne */
-.banniere-profil .surtitre {
-  justify-content: flex-start;  /* trait + texte au début de la ligne (à gauche) */
-  margin: 0 0 12px;             /* 0 au-dessus, 12px en dessous, comme ailleurs */
-}
-
-/* Téléphone : la photo au-dessus du texte, tout centré */
+/* Téléphone : la photo au-dessus du texte, tout à gauche */
 @media (max-width: 700px) {
   .banniere-profil {
-    grid-template-columns: 1fr; /* 1 seule colonne : photo, puis texte */
-    justify-items: center;      /* chaque élément centré dans sa colonne */
-    text-align: center;         /* texte centré */
-  }
-
-  .banniere-profil .surtitre {
-    justify-content: center;    /* le sur-titre centré lui aussi */
+    grid-template-columns: 1fr;
+    /* 1 seule colonne : photo, puis texte */
+    justify-items: start;
+    /* chaque élément collé à gauche, comme les autres bannières */
   }
 }
 
@@ -452,24 +625,48 @@ header {
 /* Utilisé dans les bannières et au-dessus des titres de FAQ */
 
 .surtitre {
-  display: flex;                /* flexbox : le trait (::before) et le texte côte à côte */
-  align-items: center;          /* le trait centré verticalement par rapport au texte */
-  justify-content: left;      /* le tout centré horizontalement */
-  gap: 12px;                    /* espace entre le trait et le texte */
-  margin: 0 0 12px;             /* seulement 12px en dessous */
-  font-size: 0.8em;             /* petit texte */
-  font-weight: 700;             /* en gras */
-  letter-spacing: 0.15em;       /* lettres espacées */
-  text-transform: uppercase;    /* en majuscules, sans changer le HTML */
-  color: rgb(90, 160, 240);     /* bleu clair */
+  display: flex;
+  /* flexbox : le trait (::before) et le texte côte à côte */
+  align-items: center;
+  /* le trait centré verticalement par rapport au texte */
+  justify-content: center;
+  /* le tout centré horizontalement (FAQ) ; à gauche dans les bannières, voir plus bas */
+  gap: 12px;
+  /* espace entre le trait et le texte */
+  margin: 0 0 12px;
+  /* seulement 12px en dessous */
+  font-size: 0.8em;
+  /* petit texte */
+  font-weight: 700;
+  /* en gras */
+  letter-spacing: 0.15em;
+  /* lettres espacées */
+  text-transform: uppercase;
+  /* en majuscules, sans changer le HTML */
+  color: rgb(90, 160, 240);
+  /* bleu clair */
+}
+
+/* Le sur-titre DANS une bannière : à gauche, comme le reste du texte.
+   « .banniere-contenu p » (plus haut) lui donnait aussi une marge du haut :
+   « .banniere-contenu .surtitre » a 2 classes, il est plus précis et gagne */
+.banniere-contenu .surtitre {
+  justify-content: flex-start;
+  /* trait + texte au début de la ligne */
+  margin: 0 0 12px;
+  /* 0 au-dessus, 12px en dessous */
 }
 
 /* le petit trait devant le sur-titre */
 .surtitre::before {
-  content: "";                  /* obligatoire, même vide */
-  width: 32px;                  /* un trait de 32px de long… */
-  height: 1px;                  /* …et 1px d'épaisseur */
-  background-color: currentColor;  /* currentColor = la couleur du texte (le même bleu) */
+  content: "";
+  /* obligatoire, même vide */
+  width: 32px;
+  /* un trait de 32px de long… */
+  height: 1px;
+  /* …et 1px d'épaisseur */
+  background-color: currentColor;
+  /* currentColor = la couleur du texte (le même bleu) */
 }
 
 
@@ -478,30 +675,41 @@ header {
    ========================================================================== */
 
 .btn {
-  display: inline-block;        /* reste sur la ligne (comme du texte) mais accepte padding et marges
+  display: inline-block;
+  /* reste sur la ligne (comme du texte) mais accepte padding et marges
                                    dans tous les sens (comme un bloc) */
-  padding: 0.75rem 1.5rem;      /* 2 valeurs = haut et bas | gauche et droite */
-  background-color: rgb(10, 61, 112);  /* bleu foncé */
+  padding: 0.75rem 1.5rem;
+  /* 2 valeurs = haut et bas | gauche et droite */
+  background-color: rgb(10, 61, 112);
+  /* bleu foncé */
   color: white;
-  text-decoration: none;        /* un lien avec la classe .btn n'est pas souligné */
-  border-radius: 8px;           /* coins arrondis */
+  text-decoration: none;
+  /* un lien avec la classe .btn n'est pas souligné */
+  border-radius: 8px;
+  /* coins arrondis */
   transition: transform 0.2s ease, background-color 0.2s ease;
-                                /* le mouvement et la couleur changent en douceur */
+  /* le mouvement et la couleur changent en douceur */
 }
 
 .btn:hover,
 .btn:focus-visible {
-  background-color: rgb(30, 120, 210);  /* bleu plus clair */
-  transform: translateY(-2px);  /* déplace le bouton de 2px vers le HAUT : il « se soulève » */
+  background-color: rgb(30, 120, 210);
+  /* bleu plus clair */
+  transform: translateY(-2px);
+  /* déplace le bouton de 2px vers le HAUT : il « se soulève » */
 }
 
 /* button.btn = un élément <button> QUI A AUSSI la classe btn (sans espace) */
 button.btn {
-  margin-top: 12px;             /* un peu d'espace au-dessus */
-  font: inherit;                /* inherit = HÉRITER du parent. Les boutons de formulaire
+  margin-top: 12px;
+  /* un peu d'espace au-dessus */
+  font: inherit;
+  /* inherit = HÉRITER du parent. Les boutons de formulaire
                                    n'héritent pas de la police par défaut : on la force */
-  border: none;                 /* retire la bordure grise par défaut des boutons */
-  cursor: pointer;              /* le curseur devient une main au survol */
+  border: none;
+  /* retire la bordure grise par défaut des boutons */
+  cursor: pointer;
+  /* le curseur devient une main au survol */
 }
 
 
@@ -512,28 +720,37 @@ button.btn {
 /* ---------- La grille de cartes (règle de base) ---------- */
 
 .services {
-  display: grid;                /* grille pour les cartes */
+  display: grid;
+  /* grille pour les cartes */
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-                                /* autant de colonnes que possible (auto-fit), chacune entre
+  /* autant de colonnes que possible (auto-fit), chacune entre
                                    250px minimum et 1 part de l'espace (1fr) : 3 cartes par ligne
                                    sur ordinateur, 2 sur tablette, 1 sur téléphone, automatiquement */
-  gap: 20px;                    /* espace entre les cartes */
+  gap: var(--espace-grille);
+  /* espace entre les cartes */
 }
 
 /* une carte */
 .service {
-  position: relative;           /* repère pour le badge « Formule conseillée » (position absolute) */
-  background-color: rgb(30, 30, 51);  /* fond un peu plus clair que la page */
-  padding: 24px;                /* espace intérieur sur les 4 côtés */
-  border-radius: 12px;          /* coins arrondis */
-  border: 1px solid rgb(55, 55, 95);  /* bordure fine */
+  position: relative;
+  /* repère pour le badge « Formule conseillée » (position absolute) */
+  background-color: rgb(30, 30, 51);
+  /* fond un peu plus clair que la page */
+  padding: 24px;
+  /* espace intérieur sur les 4 côtés */
+  border-radius: 12px;
+  /* coins arrondis */
+  border: 1px solid rgb(55, 55, 95);
+  /* bordure fine */
 }
 
 /* les icônes Lucide en haut des cartes */
 .service-icon {
-  width: 48px;                  /* taille des icônes */
+  width: 48px;
+  /* taille des icônes */
   height: 48px;
-  color: rgb(90, 160, 240);     /* les icônes Lucide prennent la couleur du texte (color) */
+  color: rgb(90, 160, 240);
+  /* les icônes Lucide prennent la couleur du texte (color) */
 }
 
 /* ---------- Variante : cartes compactes (prestations à la carte) ---------- */
@@ -541,65 +758,114 @@ button.btn {
    Cette règle est écrite APRÈS .services : à précision égale, elle gagne */
 
 .services-compact {
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-                                /* 200px minimum au lieu de 250px : 5 cartes par ligne */
-  gap: 14px;                    /* cartes plus serrées */
+  display: flex;
+  /* flex au lieu de grid : une grille ne sait pas centrer la dernière ligne */
+  flex-wrap: wrap;
+  /* passage à la ligne quand la ligne est pleine */
+  justify-content: center;
+  /* chaque ligne centrée, y compris la dernière */
+  gap: var(--espace-grille-petit);
+  /* cartes plus serrées */
 }
 
 .services-compact .service {
-  display: flex;                /* flexbox… */
-  flex-direction: column;       /* …en COLONNE : les éléments de la carte, l'un sous l'autre */
-  padding: 16px;                /* au lieu de 24px */
+  flex: 0 1 calc((100% - 3 * var(--espace-grille-petit)) / 4);
+  display: flex;
+  /* flexbox… */
+  flex-direction: column;
+  /* …en COLONNE : les éléments de la carte, l'un sous l'autre */
+  padding: 16px;
+  /* au lieu de 24px */
 }
 
 .services-compact .service-icon {
-  width: 32px;                  /* au lieu de 48px */
+  width: 32px;
+  /* au lieu de 48px */
   height: 32px;
 }
 
 .services-compact h3 {
-  margin: 10px 0 6px;           /* 10px au-dessus, 6px en dessous */
-  font-size: 1.05em;            /* titre plus petit que dans les grandes cartes */
+  margin: 10px 0 6px;
+  /* 10px au-dessus, 6px en dessous */
+  font-size: 1.05em;
+  /* titre plus petit que dans les grandes cartes */
 }
 
 .services-compact p {
-  margin: 0 0 10px;             /* seulement 10px en dessous */
-  font-size: 0.9em;             /* texte un peu plus petit */
-  line-height: 1.45;            /* lignes un peu plus serrées */
+  margin: 0 0 10px;
+  /* seulement 10px en dessous */
+  font-size: 0.9em;
+  /* texte un peu plus petit */
+  line-height: 1.45;
+  /* lignes un peu plus serrées */
 }
 
 /* le prix collé en bas de chaque carte, à la même hauteur partout */
 .services-compact .service-price {
-  margin-top: auto;             /* dans une colonne flex, « auto » prend TOUT l'espace libre
+  margin-top: auto;
+  /* dans une colonne flex, « auto » prend TOUT l'espace libre
                                    au-dessus : le prix est poussé tout en bas */
+}
+
+/* Tablette : 3 cartes par ligne */
+@media (max-width: 1000px) {
+  .services-compact .service {
+    flex-basis: calc((100% - 2 * var(--espace-grille-petit)) / 3);
+  }
+}
+
+/* Téléphone : 2 cartes par ligne */
+@media (max-width: 650px) {
+  .services-compact .service {
+    flex-basis: calc((100% - var(--espace-grille-petit)) / 2);
+  }
+}
+
+/* Petit téléphone : 1 carte par ligne */
+@media (max-width: 420px) {
+  .services-compact .service {
+    flex-basis: 100%;
+  }
 }
 
 /* ---------- Variante : cartes centrées (3 en haut, 2 centrées en bas) ---------- */
 
 .services-centre {
-  display: flex;                /* flex au lieu de grid : une grille ne sait pas centrer la dernière ligne */
-  flex-wrap: wrap;              /* passage à la ligne quand la ligne est pleine */
-  justify-content: center;      /* chaque ligne est centrée, y compris la dernière */
-  gap: 28px;                    /* espace entre les cartes */
+  display: flex;
+  /* flex au lieu de grid : une grille ne sait pas centrer la dernière ligne */
+  flex-wrap: wrap;
+  /* passage à la ligne quand la ligne est pleine */
+  justify-content: center;
+  /* chaque ligne est centrée, y compris la dernière */
+  gap: var(--espace-grille);
+  /* espace entre les cartes */
 }
 
 .services-centre .service {
-  flex: 1 1 300px;              /* raccourci flex : peut grandir (1) | peut rétrécir (1) |
-                                   largeur de départ (300px) */
-  max-width: calc((100% - 40px) / 3);  /* mais jamais plus d'1/3 de la ligne (moins les espaces) */
+  flex: 1 1 calc((100% - 2 * var(--espace-grille)) / 3);
+  /* raccourci flex : peut grandir (1) | peut rétrécir (1) |
+                                   largeur de départ : 1/3 de la ligne moins les 2 espaces.
+                                   Avec 300px, 4 cartes tenaient sur une ligne de 1 280px */
+  max-width: calc((100% - 2 * var(--espace-grille)) / 3);
+  /* mais jamais plus d'1/3 de la ligne, moins les 2 espaces entre 3 cartes */
 }
 
 /* Tablette : 2 cartes par ligne */
 @media (max-width: 1000px) {
   .services-centre .service {
-    max-width: calc((100% - 20px) / 2);  /* la moitié de la ligne */
+    flex-basis: calc((100% - var(--espace-grille)) / 2);
+    /* largeur de départ : la moitié de la ligne… */
+    max-width: calc((100% - var(--espace-grille)) / 2);
+    /* …et jamais plus, moins 1 espace */
   }
 }
 
 /* Téléphone : 1 carte par ligne */
 @media (max-width: 650px) {
   .services-centre .service {
-    max-width: 100%;            /* toute la largeur */
+    flex-basis: 100%;
+    /* toute la largeur… */
+    max-width: 100%;
   }
 }
 
@@ -610,55 +876,78 @@ button.btn {
 
 /* #tarifs = sélecteur d'ID : l'élément unique qui a id="tarifs" */
 #tarifs {
-  scroll-margin-top: 20px;      /* quand on arrive par un lien « #tarifs », la section s'arrête à
+  scroll-margin-top: 20px;
+  /* quand on arrive par un lien « #tarifs », la section s'arrête à
                                    20px du haut de l'écran au lieu de coller au bord */
 }
 
 /* .service.featured (sans espace) = un élément qui a LES DEUX classes */
 .service.featured {
-  border: 2px solid rgb(11, 92, 173);  /* bordure bleue plus épaisse : la carte ressort */
+  border: 2px solid rgb(11, 92, 173);
+  /* bordure bleue plus épaisse : la carte ressort */
 }
 
 /* Le badge « Formule conseillée » en haut de la carte */
 .popular {
-  position: absolute;           /* placé par rapport à la carte (.service est en relative) */
-  top: -14px;                   /* remonte de 14px : le badge chevauche le bord du haut */
-  left: 24px;                   /* à 24px du bord gauche */
-  padding: 4px 12px;            /* espace intérieur */
-  background-color: rgb(11, 92, 173);  /* fond bleu */
+  position: absolute;
+  /* placé par rapport à la carte (.service est en relative) */
+  top: -14px;
+  /* remonte de 14px : le badge chevauche le bord du haut */
+  left: 24px;
+  /* à 24px du bord gauche */
+  padding: 4px 12px;
+  /* espace intérieur */
+  background-color: rgb(11, 92, 173);
+  /* fond bleu */
   color: white;
-  font-size: 0.8em;             /* texte plus petit */
-  font-weight: 700;             /* en gras */
-  border-radius: 20px;          /* forme de pilule */
+  font-size: 0.8em;
+  /* texte plus petit */
+  font-weight: 700;
+  /* en gras */
+  border-radius: 20px;
+  /* forme de pilule */
 }
 
 /* Le prix des formules */
 .price {
-  margin: 8px 0 12px;           /* 8px au-dessus, 12px en dessous */
-  font-family: Didot, "Playfair Display", Georgia, serif;  /* même police que les titres */
-  font-size: 1.8em;             /* prix bien visible */
-  font-weight: 700;             /* en gras */
-  color: rgb(90, 160, 240);     /* bleu clair */
+  margin: 8px 0 12px;
+  /* 8px au-dessus, 12px en dessous */
+  font-family: Didot, "Playfair Display", Georgia, serif;
+  /* même police que les titres */
+  font-size: 1.8em;
+  /* prix bien visible */
+  font-weight: 700;
+  /* en gras */
+  color: rgb(90, 160, 240);
+  /* bleu clair */
 }
 
 /* « /mois » écrit plus petit à côté du prix (<small>) */
 .price small {
-  font-size: 0.5em;             /* moitié de la taille du prix */
-  font-weight: 400;             /* pas en gras */
+  font-size: 0.5em;
+  /* moitié de la taille du prix */
+  font-weight: 400;
+  /* pas en gras */
 }
 
 /* Le prix des prestations à la carte */
 .service-price {
-  display: inline-block;        /* pour que la marge du haut fonctionne (un span est « en ligne ») */
-  margin-top: 8px;              /* espace au-dessus */
-  font-weight: 700;             /* en gras */
-  color: rgb(90, 160, 240);     /* bleu clair */
+  display: inline-block;
+  /* pour que la marge du haut fonctionne (un span est « en ligne ») */
+  margin-top: 8px;
+  /* espace au-dessus */
+  font-weight: 700;
+  /* en gras */
+  color: rgb(90, 160, 240);
+  /* bleu clair */
 }
 
 /* le prix en gras (<strong>) dans la phrase « Un tarif unique » (page Assistance) */
 .tarif-unique strong {
-  font-size: 1.3em;             /* 30 % plus grand */
-  color: rgb(90, 160, 240);     /* bleu clair */
+  font-size: 1.3em;
+  /* 30 % plus grand */
+  color: rgb(90, 160, 240);
+  /* bleu clair */
 }
 
 
@@ -669,11 +958,13 @@ button.btn {
 /* ---------- Les listes « ce qui est inclus », dans une carte ---------- */
 
 .service .features {
-  padding-left: 20px;           /* décalage des puces */
+  padding-left: 20px;
+  /* décalage des puces */
 }
 
 .service .features li {
-  margin-bottom: 4px;           /* petit espace entre chaque ligne de la liste */
+  margin-bottom: 4px;
+  /* petit espace entre chaque ligne de la liste */
 }
 
 /* ---------- Les étapes numérotées (ol.features) ---------- */
@@ -682,127 +973,188 @@ button.btn {
    donc c'est sa largeur (820px) qui gagne */
 
 ol.features {
-  list-style: none;             /* retire les « 1. 2. 3. » du navigateur */
-  counter-reset: etape;         /* crée un COMPTEUR nommé « etape », qui part de 0 */
-  max-width: 820px;             /* la liste ne s'étale pas sur toute la largeur */
-  margin: 0 auto;               /* la liste centrée dans la page */
-  padding: 0;                   /* retire le décalage à gauche des listes */
-  display: grid;                /* grille d'une seule colonne : sert à utiliser « gap » */
-  gap: 16px;                    /* espace entre les étapes */
-  font-size: 1.1em;             /* texte plus gros */
+  list-style: none;
+  /* retire les « 1. 2. 3. » du navigateur */
+  counter-reset: etape;
+  /* crée un COMPTEUR nommé « etape », qui part de 0 */
+  max-width: 1200px;
+  /* la liste ne s'étale pas sur toute la largeur */
+  margin: 0 auto;
+  /* la liste centrée dans la page */
+  padding: 0;
+  /* retire le décalage à gauche des listes */
+  display: grid;
+  /* grille d'une seule colonne : sert à utiliser « gap » */
+  gap: 16px;
+  /* espace entre les étapes */
+  font-size: 1.1em;
+  /* texte plus gros */
 }
 
 /* chaque étape */
 ol.features li {
-  counter-increment: etape;     /* chaque étape ajoute 1 au compteur */
-  position: relative;           /* repère pour placer la pastille */
-  padding: 18px 20px 18px 76px; /* 4 valeurs = haut | droite | bas | gauche :
+  counter-increment: etape;
+  /* chaque étape ajoute 1 au compteur */
+  position: relative;
+  /* repère pour placer la pastille */
+  padding: 18px 20px 18px 76px;
+  /* 4 valeurs = haut | droite | bas | gauche :
                                    76px à gauche pour laisser la place à la pastille */
-  background-color: rgb(30, 30, 51);  /* même fond que les cartes */
-  border: 1px solid rgb(55, 55, 95);  /* bordure fine */
-  border-radius: 12px;          /* coins arrondis */
-  line-height: 1.6;             /* lignes un peu plus aérées */
+  background-color: rgb(30, 30, 51);
+  /* même fond que les cartes */
+  border: 1px solid rgb(55, 55, 95);
+  /* bordure fine */
+  border-radius: 12px;
+  /* coins arrondis */
+  line-height: 1.6;
+  /* lignes un peu plus aérées */
 }
 
 /* la pastille ronde avec le numéro */
 ol.features li::before {
-  content: counter(etape);      /* affiche la valeur du compteur : 1, 2, 3… */
-  position: absolute;           /* placée par rapport au li (en relative) */
-  left: 20px;                   /* à 20px du bord gauche */
-  top: 18px;                    /* à 18px du haut */
-  width: 38px;                  /* un carré de 38px… */
+  content: counter(etape);
+  /* affiche la valeur du compteur : 1, 2, 3… */
+  position: absolute;
+  /* placée par rapport au li (en relative) */
+  left: 20px;
+  /* à 20px du bord gauche */
+  top: 18px;
+  /* à 18px du haut */
+  width: 38px;
+  /* un carré de 38px… */
   height: 38px;
-  display: flex;                /* flexbox pour centrer le chiffre */
-  align-items: center;          /* chiffre centré verticalement… */
-  justify-content: center;      /* …et horizontalement dans le rond */
-  border-radius: 50%;           /* …arrondi à 50 % : un cercle parfait */
-  background-color: rgb(11, 92, 173);  /* fond bleu */
+  display: flex;
+  /* flexbox pour centrer le chiffre */
+  align-items: center;
+  /* chiffre centré verticalement… */
+  justify-content: center;
+  /* …et horizontalement dans le rond */
+  border-radius: 50%;
+  /* …arrondi à 50 % : un cercle parfait */
+  background-color: rgb(11, 92, 173);
+  /* fond bleu */
   color: white;
-  font-family: Didot, "Playfair Display", Georgia, serif;  /* chiffre dans la police des titres */
-  font-weight: 700;             /* en gras */
+  font-family: Didot, "Playfair Display", Georgia, serif;
+  /* chiffre dans la police des titres */
+  font-weight: 700;
+  /* en gras */
 }
 
 /* le titre de l'étape (« Prise de contact ») sur sa propre ligne, en bleu */
 ol.features strong {
-  display: block;               /* un strong est « en ligne » : en bloc, il prend toute la ligne */
-  margin-bottom: 4px;           /* petit espace avant le texte */
-  color: rgb(90, 160, 240);     /* bleu clair */
+  display: block;
+  /* un strong est « en ligne » : en bloc, il prend toute la ligne */
+  margin-bottom: 4px;
+  /* petit espace avant le texte */
+  color: rgb(90, 160, 240);
+  /* bleu clair */
 }
 
 /* ---------- Les étapes sur une ligne (page À propos, « Ma façon de travailler ») ---------- */
 
 /* L'en-tête : le titre à gauche, la phrase à droite */
 .travail-entete {
-  display: flex;                /* titre et phrase côte à côte */
-  justify-content: space-between;  /* le maximum d'espace entre les deux : un à chaque bout */
-  align-items: flex-end;        /* alignés par le BAS : la phrase se cale sur la base du titre */
-  flex-wrap: wrap;              /* sur petit écran, la phrase passe sous le titre */
-  gap: 24px 48px;               /* 24px entre les lignes, 48px entre le titre et la phrase */
-  margin: clamp(48px, 8vw, 100px) 0 clamp(40px, 5vw, 64px);
-                                /* 3 valeurs = haut | gauche et droite | bas, adaptés à l'écran */
+  display: flex;
+  /* titre et phrase côte à côte */
+  justify-content: space-between;
+  /* le maximum d'espace entre les deux : un à chaque bout */
+  align-items: flex-end;
+  /* alignés par le BAS : la phrase se cale sur la base du titre */
+  flex-wrap: wrap;
+  /* sur petit écran, la phrase passe sous le titre */
+  gap: 24px 48px;
+  /* 24px entre les lignes, 48px entre le titre et la phrase */
+  margin: 0 0 var(--espace-titre);
+  /* rien au-dessus (la section s'en charge), l'espace « titre » en dessous */
 }
 
 .travail-entete h2 {
-  margin: 0;                    /* retire la marge par défaut des titres */
-  font-size: clamp(2em, 5vw, 3.4em);  /* très grand titre, plus petit sur téléphone */
-  line-height: 1.1;             /* lignes serrées pour un grand titre */
+  margin: 0;
+  /* retire la marge par défaut des titres */
+  font-size: clamp(2em, 5vw, 3.4em);
+  /* très grand titre, plus petit sur téléphone */
+  line-height: 1.1;
+  /* lignes serrées pour un grand titre */
 }
 
 .travail-entete p {
   margin: 0;
-  max-width: 42ch;              /* une phrase courte, sur 2 ou 3 lignes */
-  color: rgb(190, 190, 215);    /* texte adouci */
+  max-width: 42ch;
+  /* une phrase courte, sur 2 ou 3 lignes */
+  color: rgb(190, 190, 215);
+  /* texte adouci */
 }
 
 /* La liste : 4 colonnes égales */
 .etapes-ligne {
-  list-style: none;             /* retire les « 1. 2. 3. » du navigateur */
-  counter-reset: etape-ligne;   /* crée un COMPTEUR qui part de 0 */
+  list-style: none;
+  /* retire les « 1. 2. 3. » du navigateur */
+  counter-reset: etape-ligne;
+  /* crée un COMPTEUR qui part de 0 */
   margin: 0;
-  padding: 0;                   /* retire le décalage à gauche des listes */
+  padding: 0;
+  /* retire le décalage à gauche des listes */
   display: grid;
-  grid-template-columns: repeat(4, 1fr);  /* 4 colonnes de même largeur */
-  gap: 32px;                    /* espace entre les étapes */
+  grid-template-columns: repeat(4, 1fr);
+  /* 4 colonnes de même largeur */
+  gap: 32px;
+  /* espace entre les étapes */
 }
 
 /* chaque étape */
 .etapes-ligne li {
-  counter-increment: etape-ligne;  /* +1 au compteur à chaque étape */
-  position: relative;           /* repère pour placer le rond et le trait (en absolute) */
-  padding-top: 92px;            /* laisse la place au rond (64px) au-dessus du titre */
+  counter-increment: etape-ligne;
+  /* +1 au compteur à chaque étape */
+  position: relative;
+  /* repère pour placer le rond et le trait (en absolute) */
+  padding-top: 92px;
+  /* laisse la place au rond (64px) au-dessus du titre */
 }
 
 /* le rond avec le numéro */
 .etapes-ligne li::before {
   content: counter(etape-ligne, decimal-leading-zero);
-                                /* decimal-leading-zero = avec un zéro devant : 01, 02, 03… */
+  /* decimal-leading-zero = avec un zéro devant : 01, 02, 03… */
   position: absolute;
   top: 0;
   left: 0;
-  z-index: 1;                   /* le rond passe DEVANT le trait */
+  z-index: 1;
+  /* le rond passe DEVANT le trait */
   width: 64px;
   height: 64px;
-  display: flex;                /* flexbox pour centrer le numéro… */
-  align-items: center;          /* …verticalement… */
-  justify-content: center;      /* …et horizontalement */
-  border-radius: 50%;           /* un cercle */
-  background-color: rgb(11, 92, 173);  /* bleu principal */
+  display: flex;
+  /* flexbox pour centrer le numéro… */
+  align-items: center;
+  /* …verticalement… */
+  justify-content: center;
+  /* …et horizontalement */
+  border-radius: 50%;
+  /* un cercle */
+  background-color: rgb(11, 92, 173);
+  /* bleu principal */
   color: white;
-  font-family: Didot, "Playfair Display", Georgia, serif;  /* police des titres */
+  font-family: Didot, "Playfair Display", Georgia, serif;
+  /* police des titres */
   font-size: 1.4em;
   font-weight: 700;
 }
 
 /* le trait qui relie un rond au suivant */
 .etapes-ligne li::after {
-  content: "";                  /* obligatoire, même vide */
+  content: "";
+  /* obligatoire, même vide */
   position: absolute;
-  top: 32px;                    /* à mi-hauteur du rond (64px / 2) */
-  left: 64px;                   /* commence juste après le rond… */
-  right: -32px;                 /* …et dépasse de 32px à droite : il traverse le « gap »
+  top: 32px;
+  /* à mi-hauteur du rond (64px / 2) */
+  left: 64px;
+  /* commence juste après le rond… */
+  right: -32px;
+  /* …et dépasse de 32px à droite : il traverse le « gap »
                                    jusqu'au rond suivant */
-  height: 2px;                  /* un trait de 2px d'épaisseur */
-  background-color: rgb(55, 55, 95);  /* même couleur que les bordures du site */
+  height: 2px;
+  /* un trait de 2px d'épaisseur */
+  background-color: rgb(55, 55, 95);
+  /* même couleur que les bordures du site */
 }
 
 /* :last-child = la DERNIÈRE étape : son trait s'arrête au bord, sans dépasser */
@@ -811,40 +1163,54 @@ ol.features strong {
 }
 
 .etapes-ligne h3 {
-  margin: 0 0 10px;             /* 10px sous le titre */
+  margin: 0 0 10px;
+  /* 10px sous le titre */
   font-size: 1.3em;
-  color: rgb(90, 160, 240);     /* bleu clair, comme les autres sous-titres */
+  color: rgb(90, 160, 240);
+  /* bleu clair, comme les autres sous-titres */
 }
 
 .etapes-ligne p {
   margin: 0;
-  color: rgb(190, 190, 215);    /* texte adouci */
+  color: rgb(190, 190, 215);
+  /* texte adouci */
   line-height: 1.6;
 }
 
 /* Tablette et téléphone : les étapes l'une sous l'autre, avec un trait VERTICAL */
 @media (max-width: 800px) {
   .etapes-ligne {
-    grid-template-columns: 1fr; /* 1 seule colonne */
+    grid-template-columns: 1fr;
+    /* 1 seule colonne */
   }
 
   .etapes-ligne li {
-    padding-top: 0;             /* le rond n'est plus au-dessus… */
-    padding-left: 88px;         /* …mais à GAUCHE du texte */
-    min-height: 64px;           /* au moins la hauteur du rond */
+    padding-top: 0;
+    /* le rond n'est plus au-dessus… */
+    padding-left: 88px;
+    /* …mais à GAUCHE du texte */
+    min-height: 64px;
+    /* au moins la hauteur du rond */
   }
 
   .etapes-ligne li::after {
-    top: 64px;                  /* part du bas du rond… */
-    bottom: -32px;              /* …et descend jusqu'au rond suivant (à travers le gap) */
-    left: 31px;                 /* au milieu du rond : (64px - 2px) / 2 */
-    right: auto;                /* on annule le « right » de la version ordinateur */
-    width: 2px;                 /* trait vertical de 2px */
-    height: auto;               /* sa hauteur vient de top et bottom */
+    top: 64px;
+    /* part du bas du rond… */
+    bottom: -32px;
+    /* …et descend jusqu'au rond suivant (à travers le gap) */
+    left: 31px;
+    /* au milieu du rond : (64px - 2px) / 2 */
+    right: auto;
+    /* on annule le « right » de la version ordinateur */
+    width: 2px;
+    /* trait vertical de 2px */
+    height: auto;
+    /* sa hauteur vient de top et bottom */
   }
 
   .etapes-ligne li:last-child::after {
-    display: none;              /* pas de trait après la dernière étape */
+    display: none;
+    /* pas de trait après la dernière étape */
   }
 }
 
@@ -853,14 +1219,16 @@ ol.features strong {
    est écrite APRÈS .container (partie 2) : sa largeur gagne */
 
 .parcours {
-  text-align: center; 
-  margin-top: 50px;          /* centre le TEXTE (titres et paragraphes héritent de la règle) */
+  text-align: center;
+  /* centre le TEXTE (titres et paragraphes héritent de la règle) */
 }
 
 .parcours h2 {
-  margin: 50px 0 16px;          /* 48px au-dessus : chaque partie respire ; 16px en dessous */
+  margin: var(--espace-bloc) 0 var(--espace-texte);
+  /* l'espace « bloc » au-dessus, « texte » en dessous */
   font-size: 1.5em;
-  color: rgb(90, 160, 240);     /* bleu clair, comme les autres sous-titres */
+  color: rgb(90, 160, 240);
+  /* bleu clair, comme les autres sous-titres */
 }
 
 /* :first-child = le 1er titre : pas d'espace au-dessus, la section en a déjà */
@@ -869,7 +1237,8 @@ ol.features strong {
 }
 
 .parcours p {
-  margin: 10px auto 16px;          /* 3 valeurs = haut (0) | gauche et droite (auto) | bas (16px).
+  margin: 0 auto var(--espace-texte);
+  /* 3 valeurs = haut (0) | gauche et droite (auto) | bas (16px).
                                    « auto » centre la BOÎTE du paragraphe, limitée à 125ch
                                    par « .container > p » (partie 2) */
   line-height: 1.7;
@@ -882,78 +1251,106 @@ ol.features strong {
 /* class="container valeurs" : .valeurs est écrite APRÈS .container (partie 2),
    à précision égale c'est sa largeur qui gagne */
 .valeurs {
-  max-width: 980px;             /* un bloc plus étroit que le reste de la page : 940 px + 2 × 20 px */
+  max-width: 980px;
+  /* un bloc plus étroit que le reste de la page : 940 px + 2 × 20 px */
 }
 
 /* L'en-tête : titre, phrase, puis un trait fin en dessous */
 .valeurs-entete {
-  margin-top: clamp(48px, 8vw, 100px);  /* même espace au-dessus que les autres titres de section */
-  padding-bottom: 24px;         /* espace entre la phrase et le trait */
-  border-bottom: 1px solid rgb(55, 55, 95);  /* le trait de séparation */
-  text-align: center;           /* tout centré */
+  padding-bottom: 24px;
+  /* espace entre la phrase et le trait (rien au-dessus : la section s'en charge) */
+  border-bottom: 1px solid rgb(55, 55, 95);
+  /* le trait de séparation */
+  text-align: center;
+  /* tout centré */
 }
 
 .valeurs-entete h2 {
   margin: 0;
-  font-size: 2em;
+  /* aucune marge : l'espace au-dessus vient de la section (--espace-section) */
+  font-size: var(--taille-h2);
+  /* même taille que les autres titres de section */
 }
 
 /* la petite barre bleue SOUS le titre, dessinée avec ::after (pas de HTML en plus) */
 .valeurs-entete h2::after {
-  content: "";                  /* obligatoire, même vide */
-  display: block;               /* en bloc : elle passe SOUS le texte du titre */
-  width: 72px;                  /* une barre de 72px de long… */
-  height: 3px;                  /* …et 3px d'épaisseur */
-  margin: 12px auto 0;          /* 12px sous le titre ; « auto » à gauche et à droite = centrée */
-  border-radius: 2px;           /* bouts arrondis */
-  background-color: rgb(90, 160, 240);  /* bleu clair */
+  content: "";
+  /* obligatoire, même vide */
+  display: block;
+  /* en bloc : elle passe SOUS le texte du titre */
+  width: 72px;
+  /* une barre de 72px de long… */
+  height: 3px;
+  /* …et 3px d'épaisseur */
+  margin: 12px auto 0;
+  /* 12px sous le titre ; « auto » à gauche et à droite = centrée */
+  border-radius: 2px;
+  /* bouts arrondis */
+  background-color: rgb(90, 160, 240);
+  /* bleu clair */
 }
 
 .valeurs-entete p {
-  margin: 16px 0 0;             /* 16px au-dessus */
-  color: rgb(190, 190, 215);    /* texte adouci */
-  font-size: 0.9em;
+  margin: var(--espace-texte) 0 0;
+  /* l'espace « texte » au-dessus */
+  color: rgb(190, 190, 215);
+  /* texte adouci */
 }
 
 /* La grille : 2 colonnes égales */
 .valeurs-grille {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);  /* 2 colonnes de même largeur → 2 lignes pour 4 cartes */
-  gap: 12px;                    /* espace entre les cartes */
-  margin-top: 24px;             /* espace sous le trait */
+  grid-template-columns: repeat(2, 1fr);
+  /* 2 colonnes de même largeur → 2 lignes pour 4 cartes */
+  gap: var(--espace-grille-petit);
+  /* espace entre les cartes */
+  margin-top: var(--espace-titre);
+  /* espace sous le trait : l'espace « titre » */
 }
 
 /* une carte */
 .valeur {
-  padding: 14px 18px;           /* petite carte : peu d'espace intérieur */
-  background-color: rgb(30, 30, 51);  /* même fond que les autres cartes */
-  border-radius: 10px;          /* coins arrondis */
+  padding: 14px 18px;
+  /* petite carte : peu d'espace intérieur */
+  background-color: rgb(30, 30, 51);
+  /* même fond que les autres cartes */
+  border-radius: 10px;
+  /* coins arrondis */
 }
 
 /* le titre de la carte, avec son icône sur la même ligne */
 .valeur h3 {
-  display: flex;                /* l'icône et le texte côte à côte… */
-  align-items: center;          /* …centrés verticalement… */
-  gap: 10px;                    /* …avec 10px entre les deux */
-  margin: 0 0 6px;              /* 6px sous le titre */
-  font-family: inherit;         /* Lato (police du texte) au lieu de la police des titres, comme le modèle */
+  display: flex;
+  /* l'icône et le texte côte à côte… */
+  align-items: center;
+  /* …centrés verticalement… */
+  gap: 10px;
+  /* …avec 10px entre les deux */
+  margin: 0 0 6px;
+  /* 6px sous le titre */
+  font-family: inherit;
+  /* Lato (police du texte) au lieu de la police des titres, comme le modèle */
   font-size: 1.05em;
   font-weight: 700;
 }
 
 /* l'icône Lucide : une fois chargée, elle devient un <svg> */
 .valeur h3 svg {
-  flex-shrink: 0;               /* ne rétrécit jamais, même si le titre est long */
+  flex-shrink: 0;
+  /* ne rétrécit jamais, même si le titre est long */
   width: 22px;
   height: 22px;
-  color: rgb(90, 160, 240);     /* bleu clair (l'icône prend la couleur du texte) */
+  color: rgb(90, 160, 240);
+  /* bleu clair (l'icône prend la couleur du texte) */
 }
 
 .valeur p {
   margin: 0;
-  font-size: 0.9em;             /* texte plus petit */
+  font-size: 0.9em;
+  /* texte plus petit */
   line-height: 1.5;
-  color: rgb(190, 190, 215);    /* texte adouci */
+  color: rgb(190, 190, 215);
+  /* texte adouci */
 }
 
 /* Téléphone : 1 carte par ligne */
@@ -962,13 +1359,59 @@ ol.features strong {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- L'encadré d'appel à l'action (class="quote-section") ---------- */
+/* « Un problème ou un projet ? » : un encadré centré, avec ses boutons */
+
+.quote-section .container {
+  max-width: 860px;
+  /* encadré plus étroit que la page */
+  width: calc(100% - 40px);
+  /* sur téléphone : 20px de marge de chaque côté */
+  padding: var(--espace-titre) clamp(20px, 5vw, 56px);
+  /* espace intérieur : haut et bas | côtés */
+  background-color: rgb(30, 30, 51);
+  /* même fond que les cartes */
+  border: 1px solid rgb(55, 55, 95);
+  border-radius: 16px;
+  text-align: center;
+  /* tout centré */
+}
+
+.quote-section h2,
+.quote-section .section-title {
+  margin: 0;
+  /* l'espace est géré par le paragraphe en dessous */
+}
+
+.quote-section h2 {
+  font-size: var(--taille-h2);
+  line-height: 1.2;
+}
+
+.quote-section p {
+  margin: var(--espace-texte) auto 24px;
+  /* « texte » au-dessus, 24px avant les boutons ; centré */
+  color: rgb(190, 190, 215);
+  /* texte adouci */
+}
+
+/* les boutons : un petit espace entre eux, et s'ils passent à la ligne */
+.quote-section .btn {
+  margin: 6px;
+}
+
 /* ---------- Les encadrés d'astuce (class="notice") ---------- */
 
 .notice {
-  padding: 10px 14px;           /* espace intérieur */
-  background-color: rgba(11, 92, 173, 0.15);  /* bleu très transparent (15 %) */
-  border-left: 4px solid rgb(11, 92, 173);    /* une bordure seulement à gauche */
-  border-radius: 4px;           /* coins légèrement arrondis */
+  padding: 10px 14px;
+  /* espace intérieur */
+  background-color: rgba(11, 92, 173, 0.15);
+  /* bleu très transparent (15 %) */
+  border-left: 4px solid rgb(11, 92, 173);
+  /* une bordure seulement à gauche */
+  border-radius: 4px;
+  /* coins légèrement arrondis */
 }
 
 
@@ -983,46 +1426,62 @@ ol.features strong {
 
 /* la section qui contient la FAQ */
 .faq-category {
-  padding-top: clamp(48px, 8vw, 50px);  /* espace au-dessus de la FAQ */
+  /* plus de padding-top ici : la FAQ est une .section, elle a déjà l'espace « section » */
 }
 
 /* les sous-titres « Mes interventions », « Conditions »… */
 .faq-category h3 {
-  margin: 28px 0 12px;          /* 28px au-dessus, 12px en dessous */
-  color: rgb(90, 160, 240);     /* bleu clair */
+  margin: 28px 0 12px;
+  /* 28px au-dessus, 12px en dessous */
+  color: rgb(90, 160, 240);
+  /* bleu clair */
 }
 
 /* chaque question */
 .faq-item {
-  margin-bottom: 10px;          /* espace entre les questions */
+  margin-bottom: 10px;
+  /* espace entre les questions */
   background-color: rgb(30, 30, 51);
   border: 1px solid rgb(55, 55, 95);
   border-radius: 10px;
-  overflow: hidden;             /* le fond de la question ne dépasse pas des coins arrondis */
+  overflow: hidden;
+  /* le fond de la question ne dépasse pas des coins arrondis */
 }
 
 /* la ligne de la question, sur laquelle on clique (<summary>) */
 .faq-item summary {
-  display: flex;                /* flexbox : la question à gauche, le signe à droite */
-  justify-content: space-between;  /* le maximum d'espace entre les deux */
-  align-items: center;          /* centrés verticalement */
-  gap: 16px;                    /* au moins 16px entre la question et le signe */
-  padding: 16px 20px;           /* espace intérieur */
-  font-weight: 700;             /* en gras */
-  cursor: pointer;              /* curseur en forme de main : on voit que c'est cliquable */
-  list-style: none;             /* retire la petite flèche ▶ par défaut */
+  display: flex;
+  /* flexbox : la question à gauche, le signe à droite */
+  justify-content: space-between;
+  /* le maximum d'espace entre les deux */
+  align-items: center;
+  /* centrés verticalement */
+  gap: 16px;
+  /* au moins 16px entre la question et le signe */
+  padding: 16px 20px;
+  /* espace intérieur */
+  font-weight: 700;
+  /* en gras */
+  cursor: pointer;
+  /* curseur en forme de main : on voit que c'est cliquable */
+  list-style: none;
+  /* retire la petite flèche ▶ par défaut */
 }
 
 /* la même flèche, pour Safari (qui utilise un pseudo-élément à lui) */
 .faq-item summary::-webkit-details-marker {
-  display: none;                /* cachée */
+  display: none;
+  /* cachée */
 }
 
 /* notre propre signe « + », ajouté avec le pseudo-élément ::after */
 .faq-item summary::after {
-  content: "+";                 /* le texte affiché */
-  font-size: 1.4em;             /* plus grand */
-  color: rgb(90, 160, 240);     /* bleu clair */
+  content: "+";
+  /* le texte affiché */
+  font-size: 1.4em;
+  /* plus grand */
+  color: rgb(90, 160, 240);
+  /* bleu clair */
 }
 
 /* [open] = sélecteur d'ATTRIBUT : le navigateur ajoute l'attribut « open »
@@ -1033,16 +1492,19 @@ ol.features strong {
 
 .faq-item summary:hover,
 .faq-item summary:focus-visible {
-  background-color: rgb(40, 40, 70);  /* fond plus clair au survol ou au clavier */
+  background-color: rgb(40, 40, 70);
+  /* fond plus clair au survol ou au clavier */
 }
 
 .faq-item[open] {
-  border-color: rgb(11, 92, 173);  /* bordure bleue quand la question est ouverte */
+  border-color: rgb(11, 92, 173);
+  /* bordure bleue quand la question est ouverte */
 }
 
 /* la réponse */
 .faq-answer {
-  padding: 0 20px 16px;         /* 3 valeurs = haut (0) | gauche et droite (20px) | bas (16px) */
+  padding: 0 20px 16px;
+  /* 3 valeurs = haut (0) | gauche et droite (20px) | bas (16px) */
 }
 
 /* ---------- La FAQ en deux colonnes (pages Assistance et Développement) ---------- */
@@ -1050,42 +1512,58 @@ ol.features strong {
    elles sont plus précises que les règles de base et les REMPLACENT */
 
 .faq-layout {
-  display: grid;                /* grille… */
-  grid-template-columns: 1fr 1.6fr;   /* …de 2 colonnes : la gauche plus étroite que la droite */
-  gap: clamp(32px, 6vw, 96px);  /* espace entre les colonnes, adapté à l'écran */
+  display: grid;
+  /* grille… */
+  grid-template-columns: 1fr 1.6fr;
+  /* …de 2 colonnes : la gauche plus étroite que la droite */
+  gap: clamp(32px, 6vw, 96px);
+  /* espace entre les colonnes, adapté à l'écran */
 }
 
 /* La colonne de gauche reste visible pendant qu'on fait défiler les questions */
 .faq-intro {
-  position: sticky;             /* « collante » : elle défile normalement, puis s'arrête… */
-  top: 24px;                    /* …à 24px du haut de l'écran, tant que sa section est visible */
-  text-align: center;           /* texte centré */
+  position: sticky;
+  /* « collante » : elle défile normalement, puis s'arrête… */
+  top: 24px;
+  /* …à 24px du haut de l'écran, tant que sa section est visible */
+  text-align: center;
+  /* texte centré */
 }
 
 .faq-intro h2 {
-  margin: 0 0 16px;             /* seulement 16px en dessous */
-  font-size: clamp(1.8em, 3vw, 2.4em);  /* taille adaptée à l'écran */
-  line-height: 1.2;             /* lignes serrées pour un grand titre */
+  margin: 0 0 16px;
+  /* seulement 16px en dessous */
+  font-size: var(--taille-h2);
+  /* même taille que les autres titres de section */
+  line-height: 1.2;
+  /* lignes serrées pour un grand titre */
 }
 
 /* :not() = PSEUDO-CLASSE de NÉGATION : les p de .faq-intro SAUF le sur-titre */
 .faq-intro p:not(.surtitre) {
-  margin: 0 0 24px;             /* 24px en dessous */
-  color: rgb(190, 190, 215);    /* texte adouci */
+  margin: 0 0 24px;
+  /* 24px en dessous */
+  color: rgb(190, 190, 215);
+  /* texte adouci */
 }
 
 /* Les questions : des lignes au lieu de cartes */
 .faq-liste .faq-item {
-  margin: 0;                    /* les lignes se touchent */
-  background: none;             /* pas de fond */
-  border: none;                 /* on retire les 4 bordures… */
-  border-bottom: 1px solid rgb(55, 55, 95);  /* …puis on remet seulement celle du bas */
-  border-radius: 0;             /* pas de coins arrondis */
+  margin: 0;
+  /* les lignes se touchent */
+  background: none;
+  /* pas de fond */
+  border: none;
+  /* on retire les 4 bordures… */
+  border-bottom: 1px solid rgb(55, 55, 95);
+  /* …puis on remet seulement celle du bas */
+  border-radius: 0;
+  /* pas de coins arrondis */
 }
 
 /* « h3 + .faq-item » = VOISIN DIRECT (+) : la 1re question juste après un sous-titre.
    On lui ajoute un trait au-dessus, pour fermer le groupe */
-.faq-liste h3 + .faq-item {
+.faq-liste h3+.faq-item {
   border-top: 1px solid rgb(55, 55, 95);
 }
 
@@ -1096,46 +1574,62 @@ ol.features strong {
 }
 
 .faq-liste .faq-item summary {
-  padding: 20px 0;              /* espace en haut et en bas seulement */
-  font-weight: 400;             /* pas en gras */
+  padding: 20px 0;
+  /* espace en haut et en bas seulement */
+  font-weight: 400;
+  /* pas en gras */
 }
 
 .faq-liste .faq-item summary:hover,
 .faq-liste .faq-item summary:focus-visible {
-  background: none;             /* pas de fond au survol… */
-  color: rgb(90, 160, 240);     /* …c'est la question qui se colore */
+  background: none;
+  /* pas de fond au survol… */
+  color: rgb(90, 160, 240);
+  /* …c'est la question qui se colore */
 }
 
 /* La flèche (chevron) à la place du « + » */
 .faq-liste .faq-item summary::after {
-  content: "";                  /* pas de texte : la flèche est dessinée avec des bordures */
-  flex-shrink: 0;               /* la flèche ne rétrécit jamais, même si la question est longue */
-  width: 8px;                   /* un petit carré de 8px… */
+  content: "";
+  /* pas de texte : la flèche est dessinée avec des bordures */
+  flex-shrink: 0;
+  /* la flèche ne rétrécit jamais, même si la question est longue */
+  width: 8px;
+  /* un petit carré de 8px… */
   height: 8px;
-  border-right: 2px solid rgb(90, 160, 240);   /* …dont on n'affiche que 2 côtés… */
+  border-right: 2px solid rgb(90, 160, 240);
+  /* …dont on n'affiche que 2 côtés… */
   border-bottom: 2px solid rgb(90, 160, 240);
-  transform: rotate(45deg);     /* …tourné de 45° : un coin = une flèche vers le bas */
-  transition: transform 0.2s ease;  /* la rotation se fait en douceur */
+  transform: rotate(45deg);
+  /* …tourné de 45° : un coin = une flèche vers le bas */
+  transition: transform 0.2s ease;
+  /* la rotation se fait en douceur */
 }
 
 .faq-liste .faq-item[open] summary::after {
-  content: "";                  /* on garde la flèche (sinon le « − » de base reviendrait) */
-  transform: rotate(-135deg);   /* flèche vers le haut quand c'est ouvert */
+  content: "";
+  /* on garde la flèche (sinon le « − » de base reviendrait) */
+  transform: rotate(-135deg);
+  /* flèche vers le haut quand c'est ouvert */
 }
 
 .faq-liste .faq-answer {
-  padding: 0 0 20px;            /* plus d'espace sur les côtés, 20px en dessous */
-  color: rgb(190, 190, 215);    /* texte adouci */
+  padding: 0 0 20px;
+  /* plus d'espace sur les côtés, 20px en dessous */
+  color: rgb(190, 190, 215);
+  /* texte adouci */
 }
 
 /* Tablette et téléphone : une seule colonne */
 @media (max-width: 900px) {
   .faq-layout {
-    grid-template-columns: 1fr; /* 1 seule colonne : l'intro au-dessus des questions */
+    grid-template-columns: 1fr;
+    /* 1 seule colonne : l'intro au-dessus des questions */
   }
 
   .faq-intro {
-    position: static;           /* plus de colonne « collante » */
+    position: static;
+    /* plus de colonne « collante » */
     align-items: center;
   }
 }
@@ -1151,11 +1645,212 @@ ol.features strong {
    Ce sélecteur est plus précis que « .container » seul (2 classes contre 1) :
    il gagne, mais SEULEMENT pour les formulaires. Les autres sections gardent 1 320 px */
 .formulaire .container {
-  max-width: 980px;             /* 940 px de contenu + 2 × 20 px de marges (le padding de .container) */
+  max-width: 1400px;
+  /* 940 px de contenu + 2 × 20 px de marges (le padding de .container) */
+}
+
+/* ---------- La page Contact : le formulaire à gauche, les informations à droite ---------- */
+
+/* « .formulaire .contact-grille » a la même précision que « .formulaire .container »
+   (2 classes) et est écrite APRÈS : sa largeur gagne. La page Contact retrouve
+   toute la largeur, les autres formulaires gardent 980px */
+.formulaire .contact-grille {
+  max-width: 1380px;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;   /* le formulaire plus large que la colonne de droite */
+  align-items: start;           /* chaque colonne garde sa propre hauteur (pas étirée) */
+  gap: var(--espace-grille);    /* espace entre les 2 colonnes */
+}
+
+/* la colonne de droite : ses cartes l'une sous l'autre */
+.contact-cote {
+  display: grid;                /* grille d'une colonne : sert à utiliser « gap » */
+  gap: var(--espace-grille);
+}
+
+/* une carte : même fond et même bordure que les cartes du site */
+.contact-carte {
+  padding: clamp(20px, 3vw, 32px);   /* espace intérieur adapté à l'écran */
+  background-color: rgb(30, 30, 51);
+  border: 1px solid rgb(55, 55, 95);
+  border-radius: 12px;
+}
+
+/* les titres des cartes : « Informations personnelles », « Et ensuite ? »… */
+.contact-titre {
+  margin: 0 0 var(--espace-texte);   /* l'espace « texte » en dessous */
+  font-family: inherit;         /* Lato, comme le modèle */
+  font-size: 1.25em;
+}
+
+/* le 2e titre du formulaire (« Votre demande ») : de l'espace au-dessus pour séparer les 2 parties */
+form .contact-titre:not(:first-child) {
+  margin-top: var(--espace-bloc);
+}
+
+.note-obligatoire {
+  margin: 0 0 var(--espace-texte);
+  font-size: 0.85em;
+  color: rgb(150, 150, 180);    /* gris-bleu, discret */
+}
+
+/* Dans une carte, la question « disponibilités » n'a pas besoin d'un 2e cadre */
+.contact-carte fieldset {
+  margin: 16px 0;
+  padding: 0;
+  background: none;
+  border: none;
+}
+
+/* la question en gras, comme les labels */
+.contact-carte legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: 700;
+}
+
+/* le bouton d'envoi : toute la largeur de la carte */
+.contact-carte button.btn {
+  width: 100%;
+  margin-top: 8px;
+  font-weight: 700;
+  background-color: rgb(11, 92, 173);  /* le bleu principal : c'est l'action la plus importante */
+}
+
+/* ---------- « Et ensuite ? » : les étapes avec un rond numéroté 01, 02… ---------- */
+
+.etapes-mini {
+  list-style: none;             /* retire les « 1. 2. 3. » du navigateur */
+  counter-reset: etape-mini;    /* un COMPTEUR qui part de 0 */
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--espace-texte);     /* 16px entre les étapes */
+}
+
+.etapes-mini li {
+  counter-increment: etape-mini;  /* +1 à chaque étape */
+  position: relative;           /* repère pour placer le rond */
+  padding-left: 48px;           /* place pour le rond (32px) + 16px d'espace */
+  font-size: 0.9em;
+  color: rgb(190, 190, 215);    /* texte adouci */
+}
+
+/* le rond numéroté */
+.etapes-mini li::before {
+  content: counter(etape-mini, decimal-leading-zero);  /* 01, 02, 03… */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;           /* un cercle */
+  background-color: rgb(11, 92, 173);
+  color: white;
+  font-weight: 700;
+  font-size: 0.85em;
+}
+
+/* le titre de l'étape sur sa propre ligne, en blanc */
+.etapes-mini strong {
+  display: block;
+  color: white;
+}
+
+/* ---------- Me contacter directement ---------- */
+
+/* class="contact-carte contact-direct" : une carte qui RESSORT un peu (bordure et fond bleutés) */
+.contact-direct {
+  border-color: rgb(11, 92, 173);              /* bordure bleue au lieu de grise */
+  background-color: rgba(11, 92, 173, 0.12);   /* fond légèrement bleuté (12 %) */
+}
+
+.contact-direct p {
+  margin: 0 0 var(--espace-texte);
+  font-size: 0.9em;
+  color: rgb(190, 190, 215);
+}
+
+.contact-liens {
+  list-style: none;             /* pas de puces */
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;                    /* espace entre les lignes */
+}
+
+/* chaque lien : toute la ligne est cliquable, l'icône à gauche du texte */
+.contact-liens a {
+  display: flex;                /* icône et texte côte à côte */
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;           /* zone cliquable confortable, surtout au doigt */
+  border: 1px solid rgb(55, 55, 95);
+  border-radius: 8px;
+  color: white;
+  text-decoration: none;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;      /* une longue adresse e-mail passe à la ligne au lieu de déborder */
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-liens a:hover,
+.contact-liens a:focus-visible {
+  background-color: rgb(40, 40, 70);
+  border-color: rgb(90, 160, 240);
+}
+
+.contact-liens svg {
+  flex-shrink: 0;               /* l'icône ne rétrécit jamais */
+  color: rgb(90, 160, 240);     /* bleu clair */
+}
+
+/* le petit mot « E-mail », « Téléphone »… au-dessus du lien */
+.contact-type {
+  display: block;               /* sur sa propre ligne */
+  font-size: 0.8em;
+  color: rgb(150, 150, 180);    /* gris-bleu, discret */
+}
+
+/* ---------- La zone d'intervention ---------- */
+
+.zone-image {
+  display: block;               /* supprime le petit espace sous l'image */
+  width: 100%;                  /* toute la largeur de la carte… */
+  height: auto;                 /* …et la hauteur qui suit, sans déformer */
+  border-radius: 8px;
+}
+
+.zone-liste {
+  margin: var(--espace-texte) 0;
+  padding-left: 20px;           /* décalage des puces */
+  font-size: 0.9em;
+  color: rgb(190, 190, 215);
+}
+
+.zone-liste li {
+  margin-bottom: 6px;
+}
+
+.zone-lien {
+  font-size: 0.9em;
+}
+
+/* Tablette et téléphone : les 2 colonnes l'une sous l'autre */
+@media (max-width: 900px) {
+  .formulaire .contact-grille {
+    grid-template-columns: 1fr;
+  }
 }
 
 form {
-  color-scheme: dark;           /* le navigateur affiche ses éléments de formulaire (listes
+  color-scheme: dark;
+  /* le navigateur affiche ses éléments de formulaire (listes
                                    déroulantes, cases…) dans leur version sombre */
 }
 
@@ -1163,43 +1858,62 @@ form {
 
 /* Les grands blocs : « 1. Votre appareil », « 2. Le problème »… */
 fieldset {
-  margin: 0 0 24px;             /* 24px d'espace sous chaque bloc */
-  padding: 20px 24px;           /* espace intérieur */
-  background-color: rgb(20, 20, 40);  /* fond légèrement plus clair que la page */
-  border: 1px solid rgb(55, 55, 95);  /* bordure fine */
-  border-radius: 12px;          /* coins arrondis */
+  margin: 0 0 24px;
+  /* 24px d'espace sous chaque bloc */
+  padding: 20px 24px;
+  /* espace intérieur */
+  background-color: rgb(20, 20, 40);
+  /* fond légèrement plus clair que la page */
+  border: 1px solid rgb(55, 55, 95);
+  /* bordure fine */
+  border-radius: 12px;
+  /* coins arrondis */
 }
 
 legend {
-  padding: 0 8px;               /* petit espace de chaque côté du titre, dans la bordure */
-  font-family: Didot, "Playfair Display", Georgia, serif;  /* police des titres */
-  font-size: 1.25em;            /* plus grand */
+  padding: 0 8px;
+  /* petit espace de chaque côté du titre, dans la bordure */
+  font-family: Didot, "Playfair Display", Georgia, serif;
+  /* police des titres */
+  font-size: 1.25em;
+  /* plus grand */
 }
 
 /* « fieldset fieldset » = un fieldset placé DANS un autre fieldset :
    les questions à l'intérieur d'un bloc n'ont pas de deuxième cadre */
 fieldset fieldset {
-  margin: 16px 0;               /* 16px au-dessus et en dessous */
-  padding: 0;                   /* pas d'espace intérieur */
-  background: none;             /* pas de fond */
-  border: none;                 /* pas de bordure */
+  margin: 16px 0;
+  /* 16px au-dessus et en dessous */
+  padding: 0;
+  /* pas d'espace intérieur */
+  background: none;
+  /* pas de fond */
+  border: none;
+  /* pas de bordure */
 }
 
 fieldset fieldset legend {
   padding: 0;
-  margin-bottom: 8px;           /* petit espace sous la question */
-  font-family: inherit;         /* reprend la police du parent (Lato) au lieu de celle des titres */
-  font-size: 1em;               /* taille normale */
-  font-weight: 700;             /* en gras */
+  margin-bottom: 8px;
+  /* petit espace sous la question */
+  font-family: inherit;
+  /* reprend la police du parent (Lato) au lieu de celle des titres */
+  font-size: 1em;
+  /* taille normale */
+  font-weight: 700;
+  /* en gras */
 }
 
 /* ---------- Les labels et les champs ---------- */
 
 /* Chaque label au-dessus de son champ */
 label {
-  display: block;               /* en bloc : le label prend toute la ligne, le champ passe dessous */
-  margin: 16px 0 6px;           /* 16px au-dessus, 6px entre le label et son champ */
-  font-weight: 700;             /* en gras */
+  display: block;
+  /* en bloc : le label prend toute la ligne, le champ passe dessous */
+  margin: 16px 0 6px;
+  /* 16px au-dessus, 6px entre le label et son champ */
+  font-weight: 700;
+  /* en gras */
 }
 
 /* Les champs de saisie (texte, e-mail, téléphone, listes, zones de texte) */
@@ -1208,30 +1922,41 @@ input[type="email"],
 input[type="tel"],
 select,
 textarea {
-  width: 100%;                  /* toute la largeur disponible */
-  padding: 10px 12px;           /* espace entre le bord et le texte tapé */
-  font: inherit;                /* même police que le reste de la page (Lato) */
-  color: white;                 /* texte tapé en blanc */
-  background-color: rgb(0, 0, 21);    /* fond bleu nuit */
-  border: 1px solid rgb(80, 80, 130); /* bordure */
-  border-radius: 8px;           /* coins arrondis */
+  width: 100%;
+  /* toute la largeur disponible */
+  padding: 10px 12px;
+  /* espace entre le bord et le texte tapé */
+  font: inherit;
+  /* même police que le reste de la page (Lato) */
+  color: white;
+  /* texte tapé en blanc */
+  background-color: rgb(0, 0, 21);
+  /* fond bleu nuit */
+  border: 1px solid rgb(80, 80, 130);
+  /* bordure */
+  border-radius: 8px;
+  /* coins arrondis */
 }
 
 textarea {
-  min-height: 120px;            /* hauteur minimum de la zone de texte */
-  resize: vertical;             /* on peut l'agrandir en hauteur seulement (pas en largeur) */
+  min-height: 120px;
+  /* hauteur minimum de la zone de texte */
+  resize: vertical;
+  /* on peut l'agrandir en hauteur seulement (pas en largeur) */
 }
 
 /* ::placeholder = PSEUDO-ÉLÉMENT : le texte d'exemple grisé dans un champ vide */
 ::placeholder {
-  color: rgb(150, 150, 180);    /* gris-bleu */
+  color: rgb(150, 150, 180);
+  /* gris-bleu */
 }
 
 /* Le champ où l'on écrit est bien visible, même au clavier */
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid rgb(90, 160, 240);  /* contour bleu */
+  outline: 2px solid rgb(90, 160, 240);
+  /* contour bleu */
   outline-offset: 2px;
 }
 
@@ -1240,16 +1965,20 @@ textarea:focus-visible {
 input:user-invalid,
 select:user-invalid,
 textarea:user-invalid {
-  border-color: #ff6b6b;        /* bordure rouge */
+  border-color: #ff6b6b;
+  /* bordure rouge */
 }
 
 /* ---------- Deux champs côte à côte (Ville et Code postal) ---------- */
 
 .form-row {
-  display: grid;                /* grille… */
-  grid-template-columns: 2fr 1fr;  /* …de 2 colonnes : la ville prend 2 parts, le code postal 1
+  display: grid;
+  /* grille… */
+  grid-template-columns: 2fr 1fr;
+  /* …de 2 colonnes : la ville prend 2 parts, le code postal 1
                                       (un code postal n'a que 5 chiffres, pas besoin d'un grand champ) */
-  gap: 20px;                    /* espace entre les deux champs */
+  gap: 20px;
+  /* espace entre les deux champs */
 }
 
 /* Dans une GRILLE, les marges ne fusionnent pas (contrairement aux blocs normaux) :
@@ -1263,20 +1992,26 @@ textarea:user-invalid {
 
 input[type="radio"],
 input[type="checkbox"] {
-  width: 18px;                  /* cases un peu plus grandes, plus faciles à cocher */
+  width: 18px;
+  /* cases un peu plus grandes, plus faciles à cocher */
   height: 18px;
-  accent-color: rgb(11, 92, 173);  /* couleur de la case quand elle est cochée */
-  vertical-align: middle;       /* alignée au milieu du texte de son label */
+  accent-color: rgb(11, 92, 173);
+  /* couleur de la case quand elle est cochée */
+  vertical-align: middle;
+  /* alignée au milieu du texte de son label */
 }
 
 /* « input[type="radio"] + label » = attribut + VOISIN DIRECT (+) :
    le label placé juste après un bouton radio ou une case à cocher */
-input[type="radio"] + label,
-input[type="checkbox"] + label {
-  display: inline-block;        /* reste sur la même ligne que sa case */
-  margin: 0 18px 10px 6px;      /* 4 valeurs = haut | droite | bas | gauche
+input[type="radio"]+label,
+input[type="checkbox"]+label {
+  display: inline-block;
+  /* reste sur la même ligne que sa case */
+  margin: 0 18px 10px 6px;
+  /* 4 valeurs = haut | droite | bas | gauche
                                    (sens des aiguilles d'une montre) */
-  font-weight: 400;             /* pas en gras */
+  font-weight: 400;
+  /* pas en gras */
 }
 
 /* ---------- Les listes de choix en grille ---------- */
@@ -1293,28 +2028,32 @@ fieldset:has(> input[type="radio"]),
 fieldset:has(> input[type="checkbox"]) {
   display: grid;
   grid-template-columns: repeat(3, auto 1fr);
-                                /* « repeat(3, auto 1fr) » = répète 3 fois le couple « case | texte » :
+  /* « repeat(3, auto 1fr) » = répète 3 fois le couple « case | texte » :
                                    3 choix par ligne. « auto » = la largeur de la case, « 1fr » = le reste */
-  align-items: center;          /* case et texte centrés verticalement l'un par rapport à l'autre */
-  gap: 12px 8px;                /* 2 valeurs = entre les lignes (12px) | entre les colonnes (8px) */
+  align-items: center;
+  /* case et texte centrés verticalement l'un par rapport à l'autre */
+  gap: 12px 8px;
+  /* 2 valeurs = entre les lignes (12px) | entre les colonnes (8px) */
 }
 
 /* dans la grille, c'est « gap » qui gère les espaces : on retire les anciennes marges */
-fieldset:has(> input[type="radio"]) > input + label,
-fieldset:has(> input[type="checkbox"]) > input + label {
+fieldset:has(> input[type="radio"])>input+label,
+fieldset:has(> input[type="checkbox"])>input+label {
   margin: 0;
-  padding-right: 16px;          /* un peu d'air avant le choix suivant */
+  padding-right: 16px;
+  /* un peu d'air avant le choix suivant */
 }
 
 /* les cases ont une petite marge par défaut (plus grande en haut) qui les
    décalait vers le bas : on la retire pour qu'elles soient pile en face du texte */
-fieldset:has(> input[type="radio"]) > input,
-fieldset:has(> input[type="checkbox"]) > input {
+fieldset:has(> input[type="radio"])>input,
+fieldset:has(> input[type="checkbox"])>input {
   margin: 0;
 }
 
 /* Tablette : 2 choix par ligne */
 @media (max-width: 800px) {
+
   fieldset:has(> input[type="radio"]),
   fieldset:has(> input[type="checkbox"]) {
     grid-template-columns: repeat(2, auto 1fr);
@@ -1323,6 +2062,7 @@ fieldset:has(> input[type="checkbox"]) > input {
 
 /* Téléphone : 1 choix par ligne */
 @media (max-width: 480px) {
+
   fieldset:has(> input[type="radio"]),
   fieldset:has(> input[type="checkbox"]) {
     grid-template-columns: auto 1fr;
@@ -1336,26 +2076,32 @@ fieldset:has(> input[type="checkbox"]) > input {
    Même solution : une grille case | texte */
 form :is(div, p):has(> input[type="checkbox"]) {
   display: grid;
-  grid-template-columns: auto 1fr;  /* la case (sa taille) | le texte (le reste) */
-  align-items: start;           /* la case reste en haut, face à la 1re ligne du texte */
-  gap: 10px;                    /* espace entre la case et le texte */
+  grid-template-columns: auto 1fr;
+  /* la case (sa taille) | le texte (le reste) */
+  align-items: start;
+  /* la case reste en haut, face à la 1re ligne du texte */
+  gap: 10px;
+  /* espace entre la case et le texte */
 }
 
-form :is(div, p):has(> input[type="checkbox"]) > input {
-  margin: 4px 0 0;              /* descend de 4px pour s'aligner sur la 1re ligne */
+form :is(div, p):has(> input[type="checkbox"])>input {
+  margin: 4px 0 0;
+  /* descend de 4px pour s'aligner sur la 1re ligne */
 }
 
-form :is(div, p):has(> input[type="checkbox"]) > label {
-  margin: 0;                    /* c'est « gap » qui gère l'espace */
+form :is(div, p):has(> input[type="checkbox"])>label {
+  margin: 0;
+  /* c'est « gap » qui gère l'espace */
 }
 
 /* Une case posée directement dans le formulaire, sans div ni p autour
    (le consentement du diagnostic) : le label redevient « inline », comme du texte.
    Il commence à côté de la case et continue à la ligne si besoin,
    au lieu de sauter en entier à la ligne suivante comme un inline-block */
-form > input[type="checkbox"] + label {
+form>input[type="checkbox"]+label {
   display: inline;
-  margin-left: 6px;             /* petit espace après la case */
+  margin-left: 6px;
+  /* petit espace après la case */
 }
 
 /* ---------- Le bouton d'envoi ---------- */
@@ -1365,17 +2111,20 @@ form > input[type="checkbox"] + label {
    du consentement s'il restait de la place. En « block », il passe
    toujours à la ligne. Un bouton en block NE s'étire PAS sur toute la
    largeur (contrairement à une div) : il garde la taille de son texte */
-form > button[type="submit"] {
+form>button[type="submit"] {
   display: block;
-  margin-top: 24px;             /* espace au-dessus */
+  margin-top: 24px;
+  /* espace au-dessus */
 }
 
 /* ---------- Les formulaires sur téléphone ---------- */
 
 @media (max-width: 560px) {
   .form-row {
-    grid-template-columns: 1fr; /* Ville et Code postal l'un sous l'autre */
-    gap: 16px;                  /* espace entre les deux */
+    grid-template-columns: 1fr;
+    /* Ville et Code postal l'un sous l'autre */
+    gap: 16px;
+    /* espace entre les deux */
   }
 }
 
@@ -1390,29 +2139,42 @@ form > button[type="submit"] {
    ensuite dans le bon ordre à l'écran. */
 
 .etoiles {
-  display: flex;                /* les étoiles en ligne */
-  flex-direction: row-reverse;  /* inverse l'ordre : à l'écran, 1 à gauche, 5 à droite */
-  justify-content: flex-end;    /* avec row-reverse, « flex-end » = le côté GAUCHE */
-  gap: 4px;                     /* espace entre les étoiles */
+  display: flex;
+  /* les étoiles en ligne */
+  flex-direction: row-reverse;
+  /* inverse l'ordre : à l'écran, 1 à gauche, 5 à droite */
+  justify-content: flex-end;
+  /* avec row-reverse, « flex-end » = le côté GAUCHE */
+  gap: 4px;
+  /* espace entre les étoiles */
 }
 
 /* les boutons ronds sont cachés à l'écran, mais restent utilisables au clavier */
 .etoiles input[type="radio"] {
-  position: absolute;           /* ne prennent plus de place */
-  width: 1px;                   /* réduits à 1 pixel */
+  position: absolute;
+  /* ne prennent plus de place */
+  width: 1px;
+  /* réduits à 1 pixel */
   height: 1px;
-  opacity: 0;                   /* totalement transparents (mais toujours là, contrairement à display: none) */
+  opacity: 0;
+  /* totalement transparents (mais toujours là, contrairement à display: none) */
 }
 
 /* les étoiles (ce sont les labels) */
-.etoiles input[type="radio"] + label {
-  margin: 0;                    /* retire les marges des labels de cases */
-  font-size: 2.2rem;            /* grandes étoiles */
+.etoiles input[type="radio"]+label {
+  margin: 0;
+  /* retire les marges des labels de cases */
+  font-size: 2.2rem;
+  /* grandes étoiles */
   font-weight: 400;
-  line-height: 1;               /* pas d'espace en trop au-dessus et en dessous */
-  color: rgb(80, 80, 130);      /* étoile vide : gris-bleu */
-  cursor: pointer;              /* main au survol */
-  transition: color 0.15s ease; /* la couleur change en douceur */
+  line-height: 1;
+  /* pas d'espace en trop au-dessus et en dessous */
+  color: rgb(80, 80, 130);
+  /* étoile vide : gris-bleu */
+  cursor: pointer;
+  /* main au survol */
+  transition: color 0.15s ease;
+  /* la couleur change en douceur */
 }
 
 /* « ~ » = combinateur VOISINS SUIVANTS : tous les éléments qui suivent, pas seulement le 1er.
@@ -1420,14 +2182,15 @@ form > button[type="submit"] {
    CORRIGÉ : « .etoiles label:hover » était MOINS PRÉCIS que la règle de l'étoile vide
    (« .etoiles input[type="radio"] + label ») : l'étoile survolée restait grise.
    « .etoiles input + label:hover » a la même précision et est écrit APRÈS : il gagne */
-.etoiles input:checked ~ label,
-.etoiles input + label:hover,
-.etoiles label:hover ~ label {
-  color: #f5c518;               /* jaune doré */
+.etoiles input:checked~label,
+.etoiles input+label:hover,
+.etoiles label:hover~label {
+  color: #f5c518;
+  /* jaune doré */
 }
 
 /* au clavier : un contour sur l'étoile active */
-.etoiles input:focus-visible + label {
+.etoiles input:focus-visible+label {
   outline: 2px solid rgb(90, 160, 240);
   outline-offset: 2px;
   border-radius: 4px;
@@ -1435,9 +2198,12 @@ form > button[type="submit"] {
 
 /* la petite phrase d'aide sous les étoiles */
 .aide-note {
-  margin: 8px 0 0;              /* 8px au-dessus */
-  font-size: 0.85em;            /* plus petit */
-  color: rgb(150, 150, 180);    /* gris-bleu */
+  margin: 8px 0 0;
+  /* 8px au-dessus */
+  font-size: 0.85em;
+  /* plus petit */
+  color: rgb(150, 150, 180);
+  /* gris-bleu */
 }
 
 
@@ -1446,10 +2212,14 @@ form > button[type="submit"] {
    ========================================================================== */
 
 .carte {
-  width: 100%;                  /* prend toute la largeur disponible… */
-  max-width: 600px;             /* …sans dépasser 600px */
-  border: 0;                    /* retire la bordure par défaut des iframes */
-  border-radius: 12px;          /* coins arrondis */
+  width: 100%;
+  /* prend toute la largeur disponible… */
+  max-width: 600px;
+  /* …sans dépasser 600px */
+  border: 0;
+  /* retire la bordure par défaut des iframes */
+  border-radius: 12px;
+  /* coins arrondis */
 }
 
 
@@ -1458,83 +2228,116 @@ form > button[type="submit"] {
    ========================================================================== */
 
 footer {
-  margin-top: clamp(48px, 8vw, 96px);    /* espace entre le contenu et le footer */
-  padding-top: clamp(40px, 6vw, 64px);   /* espace intérieur au-dessus des colonnes */
-  background-color: rgb(20, 20, 40);     /* fond légèrement plus clair que la page */
-  border-top: 1px solid rgb(55, 55, 95); /* un trait fin pour séparer du contenu */
-  color: rgb(190, 190, 215);             /* texte un peu adouci */
-  font-size: 0.9em;                      /* texte un peu plus petit */
+  margin-top: var(--espace-section);
+  /* le même espace qu'entre deux sections */
+  padding-top: clamp(40px, 6vw, 64px);
+  /* espace intérieur au-dessus des colonnes */
+  background-color: rgb(20, 20, 40);
+  /* fond légèrement plus clair que la page */
+  border-top: 1px solid rgb(55, 55, 95);
+  /* un trait fin pour séparer du contenu */
+  color: rgb(190, 190, 215);
+  /* texte un peu adouci */
+  font-size: 0.9em;
+  /* texte un peu plus petit */
 }
 
 /* les 4 colonnes : la 1re (la marque) un peu plus large */
 .footer-grille {
   display: grid;
   grid-template-columns: 1.4fr repeat(3, 1fr);
-                                /* 1,4 part pour la marque, puis 3 colonnes d'1 part */
-  gap: 40px;                    /* espace entre les colonnes */
+  /* 1,4 part pour la marque, puis 3 colonnes d'1 part */
+  gap: 40px;
+  /* espace entre les colonnes */
 }
 
 /* les titres des colonnes : petits, en majuscules espacées, comme le sur-titre */
 .footer-titre {
-  margin: 0 0 14px;             /* seulement 14px en dessous */
-  font-family: inherit;         /* Lato au lieu de la police des titres */
-  font-size: 0.8em;             /* petit */
-  font-weight: 700;             /* en gras */
-  letter-spacing: 0.15em;       /* lettres espacées */
-  text-transform: uppercase;    /* en majuscules */
-  color: rgb(90, 160, 240);     /* bleu clair */
+  margin: 0 0 14px;
+  /* seulement 14px en dessous */
+  font-family: inherit;
+  /* Lato au lieu de la police des titres */
+  font-size: 0.8em;
+  /* petit */
+  font-weight: 700;
+  /* en gras */
+  letter-spacing: 0.15em;
+  /* lettres espacées */
+  text-transform: uppercase;
+  /* en majuscules */
+  color: rgb(90, 160, 240);
+  /* bleu clair */
 }
 
 /* « footer p » = les paragraphes DANS le footer */
 footer p {
-  margin: 0 0 10px;             /* 10px en dessous */
+  margin: 0 0 10px;
+  /* 10px en dessous */
   line-height: 1.6;
 }
 
 footer ul {
-  list-style: none;             /* pas de puces */
+  list-style: none;
+  /* pas de puces */
   margin: 0;
-  padding: 0;                   /* pas de décalage à gauche */
-  display: grid;                /* grille d'une colonne : sert à utiliser « gap » */
-  gap: 8px;                     /* espace entre les liens */
+  padding: 0;
+  /* pas de décalage à gauche */
+  display: grid;
+  /* grille d'une colonne : sert à utiliser « gap » */
+  gap: 8px;
+  /* espace entre les liens */
 }
 
 footer a {
-  color: rgb(190, 190, 215);    /* même couleur que le texte du footer */
-  text-decoration: none;        /* pas soulignés */
+  color: rgb(190, 190, 215);
+  /* même couleur que le texte du footer */
+  text-decoration: none;
+  /* pas soulignés */
 }
 
 footer a:hover,
 footer a:focus-visible {
-  color: white;                 /* plus clair au survol */
-  text-decoration: underline;   /* le soulignement revient au survol */
+  color: white;
+  /* plus clair au survol */
+  text-decoration: underline;
+  /* le soulignement revient au survol */
 }
 
 /* le logo dans la 1re colonne */
 .footer-marque .logo {
-  display: inline-block;        /* accepte une marge du bas (un lien est « en ligne ») */
-  margin-bottom: 14px;          /* espace sous le logo */
+  display: inline-block;
+  /* accepte une marge du bas (un lien est « en ligne ») */
+  margin-bottom: 14px;
+  /* espace sous le logo */
 }
 
 /* la barre du bas : copyright à gauche, liens légaux à droite */
 .footer-bas {
-  display: flex;                /* en ligne */
-  flex-wrap: wrap;              /* passe à la ligne s'il manque de place */
-  justify-content: space-between;  /* un élément à chaque bout */
+  display: flex;
+  /* en ligne */
+  flex-wrap: wrap;
+  /* passe à la ligne s'il manque de place */
+  justify-content: space-between;
+  /* un élément à chaque bout */
   gap: 12px;
-  margin-top: 40px;             /* espace sous les colonnes */
+  margin-top: 40px;
+  /* espace sous les colonnes */
   padding-top: 20px;
   padding-bottom: 20px;
-  border-top: 1px solid rgb(55, 55, 95);  /* trait de séparation */
-  font-size: 0.85em;            /* texte plus petit */
+  border-top: 1px solid rgb(55, 55, 95);
+  /* trait de séparation */
+  font-size: 0.85em;
+  /* texte plus petit */
 }
 
 .footer-bas p {
-  margin: 0;                    /* pas de marge : la barre reste fine */
+  margin: 0;
+  /* pas de marge : la barre reste fine */
 }
 
 .footer-bas ul {
-  display: flex;                /* les liens légaux côte à côte (au lieu de l'un sous l'autre) */
+  display: flex;
+  /* les liens légaux côte à côte (au lieu de l'un sous l'autre) */
   gap: 20px;
 }
 
@@ -1553,7 +2356,8 @@ footer a:focus-visible {
   }
 
   .footer-bas {
-    flex-direction: column;     /* copyright et liens l'un sous l'autre */
+    flex-direction: column;
+    /* copyright et liens l'un sous l'autre */
   }
 }
 
@@ -1571,30 +2375,39 @@ footer a:focus-visible {
 }
 
 .page-legale h2 {
-  margin: 40px 0 12px;          /* 40px au-dessus, 12px en dessous */
-  padding-bottom: 8px;          /* espace entre le titre et son trait */
+  margin: var(--espace-bloc) 0 var(--espace-texte);
+  /* l'espace « bloc » au-dessus, « texte » en dessous */
+  padding-bottom: 8px;
+  /* espace entre le titre et son trait */
   font-size: 1.4em;
-  border-bottom: 1px solid rgb(55, 55, 95);  /* un trait fin sous chaque titre */
+  border-bottom: 1px solid rgb(55, 55, 95);
+  /* un trait fin sous chaque titre */
 }
 
 .page-legale p,
 .page-legale li {
-  line-height: 1.7;             /* lignes aérées : texte long à lire */
-  color: rgb(210, 210, 230);    /* blanc légèrement adouci */
+  line-height: 1.7;
+  /* lignes aérées : texte long à lire */
+  color: rgb(210, 210, 230);
+  /* blanc légèrement adouci */
 }
 
 .page-legale ul {
-  padding-left: 20px;           /* décalage des puces */
+  padding-left: 20px;
+  /* décalage des puces */
 }
 
 .page-legale li {
-  margin-bottom: 6px;           /* espace entre les éléments de liste */
+  margin-bottom: 6px;
+  /* espace entre les éléments de liste */
 }
 
 /* la date de mise à jour, discrète */
 .maj {
-  font-size: 0.85em;            /* plus petit */
-  font-style: italic;           /* en italique */
+  font-size: 0.85em;
+  /* plus petit */
+  font-style: italic;
+  /* en italique */
 }
 
 
@@ -1608,17 +2421,20 @@ footer a:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .banniere-video {
-    display: none;              /* la vidéo n'est pas affichée : l'image de fond la remplace */
+    display: none;
+    /* la vidéo n'est pas affichée : l'image de fond la remplace */
   }
 
   * {
-    transition: none !important;  /* plus aucune transition.
+    transition: none !important;
+    /* plus aucune transition.
                                      !important = gagne contre TOUTES les autres règles
                                      (à utiliser très rarement) */
   }
 
   .btn:hover,
   .btn:focus-visible {
-    transform: none;            /* le bouton ne « se soulève » plus */
+    transform: none;
+    /* le bouton ne « se soulève » plus */
   }
 }
