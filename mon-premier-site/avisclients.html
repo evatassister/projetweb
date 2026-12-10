@@ -54,75 +54,79 @@
         <section class="formulaire">
             <div class="container">
 
-                <p>Les champs marqués d'un * sont obligatoires.</p>
+                <!-- Le formulaire dans une carte, comme sur la page Contact -->
+                <div class="contact-carte">
 
-                <form action="..." method="post">
+                    <p class="note-obligatoire">Les champs marqués d'un * sont obligatoires.</p>
 
-
-                    <p>
-                        <label for="name">Prénom&#42;&nbsp;:</label>
-                        <input type="text" name="name" id="name" placeholder="Votre prénom" autocomplete="given-name"
-                            required>
-                    </p>
+                    <form action="..." method="post">
 
 
-                    <label for="prestation">Type de prestation&#42;&nbsp;:</label>
-                    <select name="prestation" id="prestation" required>
-                        <option value="">Veuillez choisir une prestation</option>
-                        <option value="assistance">Assistance informatique</option>
-                        <option value="depannage">Dépannage informatique</option>
-                        <option value="installation">Installation et configuration</option>
-                        <option value="creationsite">Création de site internet</option>
-                        <option value="developpement">Développement web</option>
-                        <option value="refonte">Refonte de site internet</option>
-                        <option value="maintenance">maintenance informatique ou web</option>
-                        <option value="autre">Autre demande</option>
-                    </select>
+                        <p>
+                            <label for="name">Prénom&#42;&nbsp;:</label>
+                            <input type="text" name="name" id="name" placeholder="Votre prénom" autocomplete="given-name"
+                                required>
+                        </p>
 
 
-                    <p>
-                        <label for="message">Votre message&#42;&nbsp;:</label>
-                        <textarea id="message" name="message" placeholder="Écrivez votre message ici..."
-                            required></textarea>
-                    </p>
+                        <label for="prestation">Type de prestation&#42;&nbsp;:</label>
+                        <select name="prestation" id="prestation" required>
+                            <option value="">Veuillez choisir une prestation</option>
+                            <option value="assistance">Assistance informatique</option>
+                            <option value="depannage">Dépannage informatique</option>
+                            <option value="installation">Installation et configuration</option>
+                            <option value="creationsite">Création de site internet</option>
+                            <option value="developpement">Développement web</option>
+                            <option value="refonte">Refonte de site internet</option>
+                            <option value="maintenance">maintenance informatique ou web</option>
+                            <option value="autre">Autre demande</option>
+                        </select>
 
-                    <fieldset class="notation">
-                        <legend>Votre note&#42;</legend>
 
-                        <div class="etoiles">
-                            <input type="radio" id="note5" name="note" value="5" required>
-                            <label for="note5" title="5 étoiles">★<span class="visuellement-cache">5
-                                    étoiles</span></label>
+                        <p>
+                            <label for="message">Votre message&#42;&nbsp;:</label>
+                            <textarea id="message" name="message" placeholder="Écrivez votre message ici..."
+                                required></textarea>
+                        </p>
 
-                            <input type="radio" id="note4" name="note" value="4">
-                            <label for="note4" title="4 étoiles">★<span class="visuellement-cache">4
-                                    étoiles</span></label>
+                        <fieldset class="notation">
+                            <legend>Votre note&#42;</legend>
 
-                            <input type="radio" id="note3" name="note" value="3">
-                            <label for="note3" title="3 étoiles">★<span class="visuellement-cache">3
-                                    étoiles</span></label>
+                            <div class="etoiles">
+                                <input type="radio" id="note5" name="note" value="5" required>
+                                <label for="note5" title="5 étoiles">★<span class="visuellement-cache">5
+                                        étoiles</span></label>
 
-                            <input type="radio" id="note2" name="note" value="2">
-                            <label for="note2" title="2 étoiles">★<span class="visuellement-cache">2
-                                    étoiles</span></label>
+                                <input type="radio" id="note4" name="note" value="4">
+                                <label for="note4" title="4 étoiles">★<span class="visuellement-cache">4
+                                        étoiles</span></label>
 
-                            <input type="radio" id="note1" name="note" value="1">
-                            <label for="note1" title="1 étoile">★<span class="visuellement-cache">1
-                                    étoile</span></label>
-                        </div>
+                                <input type="radio" id="note3" name="note" value="3">
+                                <label for="note3" title="3 étoiles">★<span class="visuellement-cache">3
+                                        étoiles</span></label>
 
-                        <p class="aide-note">1 étoile = pas satisfait · 5 étoiles = très satisfait</p>
-                    </fieldset>
+                                <input type="radio" id="note2" name="note" value="2">
+                                <label for="note2" title="2 étoiles">★<span class="visuellement-cache">2
+                                        étoiles</span></label>
 
-                    <p>
-                        <input type="checkbox" id="publication" name="publication" required>
-                        <label for="publication">J'accepte que mon avis soit publié sur le site avec mon
-                            prénom&#42;</label>
-                    </p>
-                    <p>
-                        <button type="submit" class="btn">Envoyer mon avis</button>
-                    </p>
-                </form>
+                                <input type="radio" id="note1" name="note" value="1">
+                                <label for="note1" title="1 étoile">★<span class="visuellement-cache">1
+                                        étoile</span></label>
+                            </div>
+
+                            <p class="aide-note">1 étoile = pas satisfait · 5 étoiles = très satisfait</p>
+                        </fieldset>
+
+                        <p>
+                            <input type="checkbox" id="publication" name="publication" required>
+                            <label for="publication">J'accepte que mon avis soit publié sur le site avec mon
+                                prénom&#42;</label>
+                        </p>
+                        <p>
+                            <button type="submit" class="btn">Envoyer mon avis</button>
+                        </p>
+                    </form>
+                </div>
             </div>
         </section>
 
