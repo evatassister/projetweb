@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Réalisations - Eva T'Assister</title>
+    <meta name="description"
+        content="Les plateformes et sites réalisés par Eva T'Assister, et des exemples de sites pour différentes activités : des idées concrètes pour votre projet web.">
+    <link rel="icon" type="image/webp" href="images/favicon.webp">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <a href="#contenu" class="lien-evitement">Aller au contenu</a>
+
+    <header>
+        <a href="index.html" class="logo"><img src="images/logo.webp" alt="Eva T'Assister, retour à l'accueil"
+                width="48" height="48"></a>
+        <nav class="menu" aria-label="Menu principal">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="assistance.html">Assistance</a></li>
+                <li><a href="developpement.html">Développement</a></li>
+                <li><a href="realisations.html" aria-current="page">Réalisations</a></li>
+                <li><a href="avisclients.html">Avis clients</a></li>
+                <li><a href="apropos.html">À propos</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <a href="diagnostic.html" class="menu-cta">Diagnostic en ligne</a>
+    </header>
+
+    <main id="contenu">
+
+        <div class="banniere-titre" style="--bg-banniere: url('images/banniere1.webp');">
+            <div class="banniere-contenu">
+                <p class="surtitre">Mes réalisations</p>
+                <h1>Des projets concrets, des idées devenues réalité</h1>
+                <p>Découvrez une sélection de sites internet et de plateformes que j'ai imaginés et développés. Chaque
+                    réalisation reflète un projet unique, pensé pour répondre à des besoins précis.</p>
+            </div>
+        </div>
+
+        <!-- Le sommaire de la page : 2 liens vers les sections plus bas (#projets-realises et #exemples) -->
+        <nav class="sous-menu" aria-label="Dans cette page">
+            <a href="#projets-realises" class="btn">Projets réalisés</a>
+            <a href="#exemples" class="btn">Exemples de sites</a>
+        </nav>
+
+        <!--PROJETS RÉALISÉS-->
+        <section class="section" id="projets-realises">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Projets réalisés</h2>
+                    <p>Des plateformes de gestion conçues sur mesure et utilisées au quotidien par des communautés de
+                        jeu.</p>
+                </div>
+
+                <div class="services">
+                    <article class="service">
+                        <!-- APERÇU EN DIRECT : la vraie page d'accueil de la plateforme, réduite à 1/3 (voir .apercu-direct
+                             dans style.css, partie 7).
+                             - loading="lazy"   : l'iframe ne se charge que quand le visiteur arrive à cet endroit
+                             - tabindex="-1"    : la touche Tab n'entre pas dedans (c'est un simple aperçu)
+                             - aria-hidden      : les lecteurs d'écran l'ignorent ; le vrai lien est plus bas dans la carte
+                             Si l'aperçu reste vide ou montre une page de connexion : remplace ce bloc par une capture,
+                             <img src="images/apercu-plateforme-multi.webp" class="service-apercu" width="640" height="400" alt="…"> -->
+                        <div class="apercu-direct">
+                            <iframe src="https://basesiterp.eva-gauchou.workers.dev" title="Aperçu de la plateforme multi-entreprises" loading="lazy"
+                                tabindex="-1" aria-hidden="true"></iframe>
+                        </div>
+                        <h3>Plateforme multi-entreprises</h3>
+                        <p>Gestion de plusieurs entreprises roleplay sur une même plateforme&nbsp;: comptabilité, stocks, employés, rôles, pages interconnectées, gestion d'événements, suivi de dossiers citoyens et carte de fidélité.</p>
+                        <a href="https://basesiterp.eva-gauchou.workers.dev" target="_blank" rel="noopener">Voir la plateforme multi-entreprises<span
+                                class="visuellement-cache"> (nouvel onglet)</span></a>
+                    </article>
+
+                    <article class="service">
+                        <!-- APERÇU EN DIRECT : la vraie page d'accueil de la plateforme, réduite à 1/3 (voir .apercu-direct
+                             dans style.css, partie 7).
+                             - loading="lazy"   : l'iframe ne se charge que quand le visiteur arrive à cet endroit
+                             - tabindex="-1"    : la touche Tab n'entre pas dedans (c'est un simple aperçu)
+                             - aria-hidden      : les lecteurs d'écran l'ignorent ; le vrai lien est plus bas dans la carte
+                             Si l'aperçu reste vide ou montre une page de connexion : remplace ce bloc par une capture,
+                             <img src="images/apercu-plateforme-entreprise.webp" class="service-apercu" width="640" height="400" alt="…"> -->
+                        <div class="apercu-direct">
+                            <iframe src="https://federation-drive-elite-portal.passimaleva.workers.dev" title="Aperçu de la plateforme d'entreprise" loading="lazy"
+                                tabindex="-1" aria-hidden="true"></iframe>
+                        </div>
+                        <h3>Plateforme d'entreprise</h3>
+                        <p>Gestion d'une entreprise roleplay&nbsp;: comptabilité, stocks, employés, rôles et gestion d'événements.</p>
+                        <a href="https://federation-drive-elite-portal.passimaleva.workers.dev" target="_blank" rel="noopener">Voir la plateforme d'entreprise<span
+                                class="visuellement-cache"> (nouvel onglet)</span></a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!--EXEMPLES DE SITES-->
+        <section class="section" id="exemples">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Exemples de sites</h2>
+                    <p>Des sites fictifs que je réalise pour m'entraîner et pour vous donner des idées. Les entreprises
+                        présentées n'existent pas.</p>
+                </div>
+
+                <div class="services">
+                    <article class="service">
+                        <span class="popular">Exemple fictif</span>
+                        <img src="images/apercu-vitrine.svg" class="service-apercu" width="640" height="400"
+                            alt="Aperçu d'un exemple de site vitrine pour une boulangerie fictive">
+                        <h3>Vitrine d'entreprise</h3>
+                        <p>Un site professionnel pour présenter une activité, mettre en valeur ses services et permettre aux visiteurs de découvrir l'entreprise.</p>
+                        <!-- À ajouter quand la maquette sera en ligne :
+                        <a href="exemples/…/index.html">Voir l'exemple de vitrine</a> -->
+                    </article>
+
+                    <article class="service">
+                        <span class="popular">Exemple fictif</span>
+                        <img src="images/apercu-boutique.svg" class="service-apercu" width="640" height="400"
+                            alt="Aperçu d'un exemple de boutique en ligne de bougies et savons fictive">
+                        <h3>Boutique en ligne</h3>
+                        <p>Une boutique personnalisée pour présenter et vendre des produits directement sur internet.</p>
+                        <!-- À ajouter quand la maquette sera en ligne :
+                        <a href="exemples/…/index.html">Voir l'exemple de boutique</a> -->
+                    </article>
+
+                    <article class="service">
+                        <span class="popular">Exemple fictif</span>
+                        <img src="images/apercu-photos.svg" class="service-apercu" width="640" height="400"
+                            alt="Aperçu d'un exemple d'album photo partagé en famille">
+                        <h3>Partage de photos privé</h3>
+                        <p>Un espace réservé à une famille ou à un groupe d'amis pour partager, consulter et conserver leurs photos au même endroit.</p>
+                        <!-- À ajouter quand la maquette sera en ligne :
+                        <a href="exemples/…/index.html">Voir l'exemple de partage de photos</a> -->
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!--DEMANDE DE DEVIS-->
+        <section class="quote-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Un projet web en tête&nbsp;?</h2>
+                </div>
+                <p>Parlez-moi de votre projet et recevez une proposition adaptée à vos besoins et à votre budget.</p>
+                <a href="contact.html" class="btn">Me contacter</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container footer-grille">
+            <div class="footer-marque">
+                <a href="index.html" class="logo"><img src="images/logo.webp" alt="Eva T'Assister, retour à l'accueil"
+                        width="48" height="48"></a>
+                <p>Assistance informatique et création de sites internet dans le Libournais.</p>
+            </div>
+
+            <nav aria-label="Plan du site">
+                <h2 class="footer-titre">Navigation</h2>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="assistance.html">Assistance informatique</a></li>
+                    <li><a href="developpement.html">Création de sites</a></li>
+                    <li><a href="realisations.html">Réalisations</a></li>
+                    <li><a href="avisclients.html">Avis clients</a></li>
+                    <li><a href="apropos.html">À propos</a></li>
+                </ul>
+            </nav>
+
+            <div>
+                <h2 class="footer-titre">Zone d'intervention</h2>
+                <p>Libourne, Coutras, Guîtres, Saint-Denis-de-Pile, Saint-Médard-de-Guizières, Les Églisottes et
+                    alentours.</p>
+                <p>Assistance à distance et création web, où que vous soyez.</p>
+            </div>
+
+            <div>
+                <h2 class="footer-titre">Contact</h2>
+                <ul>
+                    <li><a href="contact.html">Formulaire de contact</a></li>
+                    <li><a href="diagnostic.html">Diagnostic en ligne</a></li>
+                    <!-- À COMPLÉTER : ton adresse e-mail professionnelle et/ou ton téléphone, par exemple :
+                    <li><a href="mailto:contact@exemple.fr">contact@exemple.fr</a></li> -->
+                </ul>
+            </div>
+        </div>
+
+        <div class="container footer-bas">
+            <p>&copy; 2026 Eva T'Assister. Tous droits réservés.</p>
+            <ul>
+                <li><a href="mentions-legales.html">Mentions légales</a></li>
+                <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+            </ul>
+        </div>
+    </footer>
+
+</body>
+
+</html>

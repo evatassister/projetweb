@@ -618,6 +618,51 @@ button.btn {
   color: rgb(90, 160, 240);         /* les icônes Lucide prennent la couleur du texte (color) */
 }
 
+/* ---------- L'aperçu d'un site en haut d'une carte (page Réalisations) ---------- */
+
+.service-apercu {
+  display: block;                   /* supprime le petit espace sous l'image */
+  width: 100%;                      /* toute la largeur de la carte… */
+  height: auto;                     /* …et la hauteur qui suit, sans déformer */
+  aspect-ratio: 16 / 10;            /* même format pour toutes les images (640 × 400), même une capture différente */
+  object-fit: cover;                /* si la capture n'a pas ce format : elle remplit le cadre, recadrée… */
+  object-position: top;             /* …en gardant le HAUT de la page (le menu et le titre) */
+  margin-bottom: 16px;              /* espace avant le titre de la carte */
+  border: 1px solid rgb(55, 55, 95);  /* bordure fine */
+  border-radius: 8px;               /* coins arrondis */
+}
+
+/* ---------- L'aperçu EN DIRECT d'un site (iframe réduite, page Réalisations) ---------- */
+/* En HTML : <div class="apercu-direct"><iframe src="…"></iframe></div>
+   La vraie page du site s'affiche en miniature, en temps réel */
+
+/* le cadre : même format et même style que les images d'aperçu (.service-apercu, juste au-dessus) */
+.apercu-direct {
+  position: relative;               /* repère pour placer l'iframe (en absolute) */
+  aspect-ratio: 16 / 10;            /* même format que les autres aperçus */
+  overflow: hidden;                 /* ce qui dépasse du cadre est caché */
+  margin-bottom: 16px;              /* espace avant le titre de la carte */
+  border: 1px solid rgb(55, 55, 95);  /* bordure fine */
+  border-radius: 8px;               /* coins arrondis */
+  background-color: rgb(20, 20, 40);  /* fond visible pendant le chargement */
+}
+
+/* L'ASTUCE : l'iframe est 3 fois plus grande que le cadre, puis réduite 3 fois.
+   Sans ça, le site s'afficherait à la largeur de la carte (environ 400px),
+   donc dans sa version TÉLÉPHONE. Ici, il s'affiche comme sur un grand écran,
+   en miniature. Les tailles en % s'adaptent toutes seules à la largeur de la carte */
+.apercu-direct iframe {
+  position: absolute;               /* sort du flux et se place par rapport au cadre… */
+  top: 0;                           /* …collée en haut… */
+  left: 0;                          /* …à gauche */
+  width: 300%;                      /* 3 fois la largeur du cadre… */
+  height: 300%;                     /* …et 3 fois sa hauteur */
+  border: 0;                        /* retire la bordure par défaut des iframes */
+  transform: scale(0.3333);         /* …puis tout est réduit 3 fois (1/3 = 0,3333) */
+  transform-origin: top left;       /* la réduction part du coin en haut à gauche (pas du centre) */
+  pointer-events: none;             /* on ne peut pas cliquer dedans : c'est un aperçu, le lien est en dessous */
+}
+
 /* ---------- Variante : cartes compactes (prestations à la carte) ---------- */
 /* class="services services-compact" : la carte a LES DEUX classes.
    Cette règle est écrite APRÈS .services : à précision égale, elle gagne */
@@ -1067,6 +1112,24 @@ ol.features strong {
   .zone-accueil {
     grid-template-columns: 1fr;     /* 1 seule colonne */
   }
+}
+
+
+/* ---------- Le sommaire d'une page (page Réalisations) ---------- */
+/* Des boutons qui mènent aux sections de la même page (href="#id-de-la-section") */
+
+.sous-menu {
+  display: flex;                    /* les boutons côte à côte */
+  flex-wrap: wrap;                  /* passent à la ligne s'il manque de place */
+  justify-content: center;          /* centrés */
+  gap: 12px;                        /* espace entre les boutons */
+  padding: var(--espace-titre) 20px 0;  /* espace au-dessus (sous la bannière), et 20px sur les côtés */
+}
+
+/* quand on clique sur un bouton du sommaire, la section s'arrête à 20px du haut de l'écran */
+#projets-realises,
+#exemples {
+  scroll-margin-top: 20px;          /* au lieu de coller au bord de l'écran */
 }
 
 
