@@ -385,7 +385,7 @@ header {
   z-index: 1;                   /* ordre d'empilement : plus le chiffre est grand, plus l'élément
                                    passe DEVANT. Le texte passe ainsi au-dessus du voile */
   max-width: 800px;             /* le texte ne s'étale pas sur toute la largeur */
-  text-align: left;           /* texte centré */
+  text-align: center;           /* texte centré */
 }
 
 .banniere-contenu h1 {
@@ -402,6 +402,50 @@ header {
                                    32px d'espace entre le titre et le paragraphe */
   font-size: 1.15em;            /* texte 15 % plus grand que le texte normal */
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);  /* ombre plus marquée : lisible sur l'image */
+}
+
+/* ---------- Variante : bannière avec photo (page À propos) ---------- */
+/* class="banniere-contenu banniere-profil" : la div a LES DEUX classes.
+   Elle garde tout le style commun (.banniere-contenu) et cette règle,
+   écrite APRÈS, change seulement la mise en page */
+
+.banniere-profil {
+  display: grid;                /* GRILLE de 2 colonnes… */
+  grid-template-columns: auto 1fr;  /* …la photo (sa propre largeur) | le texte (le reste) */
+  align-items: center;          /* photo et texte centrés verticalement l'un par rapport à l'autre */
+  gap: clamp(24px, 4vw, 56px);  /* espace entre la photo et le texte, adapté à l'écran */
+  max-width: 1000px;            /* un peu plus large que les autres bannières (800px) : la photo prend de la place */
+  text-align: left;             /* texte aligné à gauche, collé à la photo */
+}
+
+.photo-profil {
+  display: block;               /* supprime le petit espace sous l'image (élément « en ligne ») */
+  width: clamp(140px, 18vw, 240px);  /* entre 140px (téléphone) et 240px (ordinateur) */
+  height: auto;                 /* hauteur calculée pour garder les proportions */
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.5));
+                                /* OMBRE qui suit la FORME de l'image (ici le rond),
+                                   alors que box-shadow suivrait le carré */
+}
+
+/* Le sur-titre : collé à gauche au lieu d'être centré.
+   « .banniere-contenu p » (partie 5, plus haut) lui donnait 32px au-dessus et 0 en dessous :
+   « .banniere-profil .surtitre » a 2 classes, il est plus précis et gagne */
+.banniere-profil .surtitre {
+  justify-content: flex-start;  /* trait + texte au début de la ligne (à gauche) */
+  margin: 0 0 12px;             /* 0 au-dessus, 12px en dessous, comme ailleurs */
+}
+
+/* Téléphone : la photo au-dessus du texte, tout centré */
+@media (max-width: 700px) {
+  .banniere-profil {
+    grid-template-columns: 1fr; /* 1 seule colonne : photo, puis texte */
+    justify-items: center;      /* chaque élément centré dans sa colonne */
+    text-align: center;         /* texte centré */
+  }
+
+  .banniere-profil .surtitre {
+    justify-content: center;    /* le sur-titre centré lui aussi */
+  }
 }
 
 /* ---------- Le sur-titre (petit texte en majuscules avec un trait devant) ---------- */
@@ -685,6 +729,239 @@ ol.features strong {
   color: rgb(90, 160, 240);     /* bleu clair */
 }
 
+/* ---------- Les étapes sur une ligne (page À propos, « Ma façon de travailler ») ---------- */
+
+/* L'en-tête : le titre à gauche, la phrase à droite */
+.travail-entete {
+  display: flex;                /* titre et phrase côte à côte */
+  justify-content: space-between;  /* le maximum d'espace entre les deux : un à chaque bout */
+  align-items: flex-end;        /* alignés par le BAS : la phrase se cale sur la base du titre */
+  flex-wrap: wrap;              /* sur petit écran, la phrase passe sous le titre */
+  gap: 24px 48px;               /* 24px entre les lignes, 48px entre le titre et la phrase */
+  margin: clamp(48px, 8vw, 100px) 0 clamp(40px, 5vw, 64px);
+                                /* 3 valeurs = haut | gauche et droite | bas, adaptés à l'écran */
+}
+
+.travail-entete h2 {
+  margin: 0;                    /* retire la marge par défaut des titres */
+  font-size: clamp(2em, 5vw, 3.4em);  /* très grand titre, plus petit sur téléphone */
+  line-height: 1.1;             /* lignes serrées pour un grand titre */
+}
+
+.travail-entete p {
+  margin: 0;
+  max-width: 42ch;              /* une phrase courte, sur 2 ou 3 lignes */
+  color: rgb(190, 190, 215);    /* texte adouci */
+}
+
+/* La liste : 4 colonnes égales */
+.etapes-ligne {
+  list-style: none;             /* retire les « 1. 2. 3. » du navigateur */
+  counter-reset: etape-ligne;   /* crée un COMPTEUR qui part de 0 */
+  margin: 0;
+  padding: 0;                   /* retire le décalage à gauche des listes */
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);  /* 4 colonnes de même largeur */
+  gap: 32px;                    /* espace entre les étapes */
+}
+
+/* chaque étape */
+.etapes-ligne li {
+  counter-increment: etape-ligne;  /* +1 au compteur à chaque étape */
+  position: relative;           /* repère pour placer le rond et le trait (en absolute) */
+  padding-top: 92px;            /* laisse la place au rond (64px) au-dessus du titre */
+}
+
+/* le rond avec le numéro */
+.etapes-ligne li::before {
+  content: counter(etape-ligne, decimal-leading-zero);
+                                /* decimal-leading-zero = avec un zéro devant : 01, 02, 03… */
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;                   /* le rond passe DEVANT le trait */
+  width: 64px;
+  height: 64px;
+  display: flex;                /* flexbox pour centrer le numéro… */
+  align-items: center;          /* …verticalement… */
+  justify-content: center;      /* …et horizontalement */
+  border-radius: 50%;           /* un cercle */
+  background-color: rgb(11, 92, 173);  /* bleu principal */
+  color: white;
+  font-family: Didot, "Playfair Display", Georgia, serif;  /* police des titres */
+  font-size: 1.4em;
+  font-weight: 700;
+}
+
+/* le trait qui relie un rond au suivant */
+.etapes-ligne li::after {
+  content: "";                  /* obligatoire, même vide */
+  position: absolute;
+  top: 32px;                    /* à mi-hauteur du rond (64px / 2) */
+  left: 64px;                   /* commence juste après le rond… */
+  right: -32px;                 /* …et dépasse de 32px à droite : il traverse le « gap »
+                                   jusqu'au rond suivant */
+  height: 2px;                  /* un trait de 2px d'épaisseur */
+  background-color: rgb(55, 55, 95);  /* même couleur que les bordures du site */
+}
+
+/* :last-child = la DERNIÈRE étape : son trait s'arrête au bord, sans dépasser */
+.etapes-ligne li:last-child::after {
+  right: 0;
+}
+
+.etapes-ligne h3 {
+  margin: 0 0 10px;             /* 10px sous le titre */
+  font-size: 1.3em;
+  color: rgb(90, 160, 240);     /* bleu clair, comme les autres sous-titres */
+}
+
+.etapes-ligne p {
+  margin: 0;
+  color: rgb(190, 190, 215);    /* texte adouci */
+  line-height: 1.6;
+}
+
+/* Tablette et téléphone : les étapes l'une sous l'autre, avec un trait VERTICAL */
+@media (max-width: 800px) {
+  .etapes-ligne {
+    grid-template-columns: 1fr; /* 1 seule colonne */
+  }
+
+  .etapes-ligne li {
+    padding-top: 0;             /* le rond n'est plus au-dessus… */
+    padding-left: 88px;         /* …mais à GAUCHE du texte */
+    min-height: 64px;           /* au moins la hauteur du rond */
+  }
+
+  .etapes-ligne li::after {
+    top: 64px;                  /* part du bas du rond… */
+    bottom: -32px;              /* …et descend jusqu'au rond suivant (à travers le gap) */
+    left: 31px;                 /* au milieu du rond : (64px - 2px) / 2 */
+    right: auto;                /* on annule le « right » de la version ordinateur */
+    width: 2px;                 /* trait vertical de 2px */
+    height: auto;               /* sa hauteur vient de top et bottom */
+  }
+
+  .etapes-ligne li:last-child::after {
+    display: none;              /* pas de trait après la dernière étape */
+  }
+}
+
+/* ---------- Le texte de présentation (page À propos, « Mon parcours ») ---------- */
+/* class="container parcours" : même précision (1 classe chacune), mais .parcours
+   est écrite APRÈS .container (partie 2) : sa largeur gagne */
+
+.parcours {
+  text-align: center; 
+  margin-top: 50px;          /* centre le TEXTE (titres et paragraphes héritent de la règle) */
+}
+
+.parcours h2 {
+  margin: 50px 0 16px;          /* 48px au-dessus : chaque partie respire ; 16px en dessous */
+  font-size: 1.5em;
+  color: rgb(90, 160, 240);     /* bleu clair, comme les autres sous-titres */
+}
+
+/* :first-child = le 1er titre : pas d'espace au-dessus, la section en a déjà */
+.parcours h2:first-child {
+  margin-top: 0;
+}
+
+.parcours p {
+  margin: 10px auto 16px;          /* 3 valeurs = haut (0) | gauche et droite (auto) | bas (16px).
+                                   « auto » centre la BOÎTE du paragraphe, limitée à 125ch
+                                   par « .container > p » (partie 2) */
+  line-height: 1.7;
+  color: rgb(210, 210, 230);
+}
+
+
+/* ---------- Mes valeurs (page À propos) : 4 petites cartes en 2 colonnes ---------- */
+
+/* class="container valeurs" : .valeurs est écrite APRÈS .container (partie 2),
+   à précision égale c'est sa largeur qui gagne */
+.valeurs {
+  max-width: 980px;             /* un bloc plus étroit que le reste de la page : 940 px + 2 × 20 px */
+}
+
+/* L'en-tête : titre, phrase, puis un trait fin en dessous */
+.valeurs-entete {
+  margin-top: clamp(48px, 8vw, 100px);  /* même espace au-dessus que les autres titres de section */
+  padding-bottom: 24px;         /* espace entre la phrase et le trait */
+  border-bottom: 1px solid rgb(55, 55, 95);  /* le trait de séparation */
+  text-align: center;           /* tout centré */
+}
+
+.valeurs-entete h2 {
+  margin: 0;
+  font-size: 2em;
+}
+
+/* la petite barre bleue SOUS le titre, dessinée avec ::after (pas de HTML en plus) */
+.valeurs-entete h2::after {
+  content: "";                  /* obligatoire, même vide */
+  display: block;               /* en bloc : elle passe SOUS le texte du titre */
+  width: 72px;                  /* une barre de 72px de long… */
+  height: 3px;                  /* …et 3px d'épaisseur */
+  margin: 12px auto 0;          /* 12px sous le titre ; « auto » à gauche et à droite = centrée */
+  border-radius: 2px;           /* bouts arrondis */
+  background-color: rgb(90, 160, 240);  /* bleu clair */
+}
+
+.valeurs-entete p {
+  margin: 16px 0 0;             /* 16px au-dessus */
+  color: rgb(190, 190, 215);    /* texte adouci */
+  font-size: 0.9em;
+}
+
+/* La grille : 2 colonnes égales */
+.valeurs-grille {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);  /* 2 colonnes de même largeur → 2 lignes pour 4 cartes */
+  gap: 12px;                    /* espace entre les cartes */
+  margin-top: 24px;             /* espace sous le trait */
+}
+
+/* une carte */
+.valeur {
+  padding: 14px 18px;           /* petite carte : peu d'espace intérieur */
+  background-color: rgb(30, 30, 51);  /* même fond que les autres cartes */
+  border-radius: 10px;          /* coins arrondis */
+}
+
+/* le titre de la carte, avec son icône sur la même ligne */
+.valeur h3 {
+  display: flex;                /* l'icône et le texte côte à côte… */
+  align-items: center;          /* …centrés verticalement… */
+  gap: 10px;                    /* …avec 10px entre les deux */
+  margin: 0 0 6px;              /* 6px sous le titre */
+  font-family: inherit;         /* Lato (police du texte) au lieu de la police des titres, comme le modèle */
+  font-size: 1.05em;
+  font-weight: 700;
+}
+
+/* l'icône Lucide : une fois chargée, elle devient un <svg> */
+.valeur h3 svg {
+  flex-shrink: 0;               /* ne rétrécit jamais, même si le titre est long */
+  width: 22px;
+  height: 22px;
+  color: rgb(90, 160, 240);     /* bleu clair (l'icône prend la couleur du texte) */
+}
+
+.valeur p {
+  margin: 0;
+  font-size: 0.9em;             /* texte plus petit */
+  line-height: 1.5;
+  color: rgb(190, 190, 215);    /* texte adouci */
+}
+
+/* Téléphone : 1 carte par ligne */
+@media (max-width: 600px) {
+  .valeurs-grille {
+    grid-template-columns: 1fr;
+  }
+}
 /* ---------- Les encadrés d'astuce (class="notice") ---------- */
 
 .notice {

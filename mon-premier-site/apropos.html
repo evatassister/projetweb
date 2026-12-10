@@ -43,122 +43,128 @@
     <main id="contenu">
 
         <div class="banniere-titre" style="--bg-banniere: url('images/banniere1.webp');">
-            <div class="banniere-contenu">
-                <img src="images/eva.webp" alt="Eva, fondatrice d'Eva T'Assister" width="200" height="305"
-                    class="photo-profil">
-                <p class="surtitre">A propos de moi</p>
-                <h1>Derrière Eva T’Assister, une passion pour le numérique</h1>
-                <p>Découvrez mon parcours, mes projets et ma volonté de rendre l'informatique plus accessible à tous.
-                </p>
+            <!-- 2 classes : banniere-contenu (le style commun des bannières)
+                 + banniere-profil (la variante avec photo, seulement sur cette page) -->
+            <div class="banniere-contenu banniere-profil">
+                <img src="images/eva-profil.webp" alt="Portrait d'Eva, fondatrice d'Eva T'Assister" width="240"
+                    height="243" class="photo-profil">
+                <!-- le texte regroupé dans une div : il forme UNE colonne de la grille, à droite de la photo -->
+                <div class="banniere-texte">
+                    <p class="surtitre">À propos de moi</p>
+                    <h1>Derrière Eva T'Assister, une passion pour le numérique</h1>
+                    <p>Découvrez mon parcours, mes projets et ma volonté de rendre l'informatique plus accessible à
+                        tous.</p>
+                </div>
             </div>
         </div>
 
-        <section class="hero">
-            <div class="hero-text">
-                <p>Derrière Eva T'Assister, il y a une volonté simple&nbsp;: rendre l'informatique plus accessible et
-                    accompagner chacun dans ses projets numériques.</p>
+        <!--MON PARCOURS-->
+        <section class="section">
+            <!-- 2 classes : container (largeur et marges) + parcours (colonne de lecture plus étroite) -->
+            <div class="container parcours">
 
-                <p>Je m'appelle Eva et j'apprends à coder depuis 3&nbsp;ans. J'ai commencé avec des amis, en apprenant
-                    le langage Lua pour
-                    créer un serveur de jeu roleplay sur FiveM, et j'y ai découvert une véritable passion. Depuis, je ne
-                    cesse d'apprendre et de m'améliorer que ce soit sur l'informatique ou le développement.</p>
+                <h2>Une passion née de la curiosité</h2>
+                <p>Je m'appelle Eva et j'ai 40&nbsp;ans. Mon aventure dans le monde de l'informatique a commencé il y
+                    a trois ans, lorsque j'ai découvert la programmation aux côtés d'amis, en apprenant le langage Lua
+                    pour participer à la création d'un serveur de jeu de rôle sur FiveM.</p>
+                <p>Ce premier projet a rapidement éveillé une véritable passion. J'ai pris goût à la création, à la
+                    résolution de problèmes et à la découverte de nouvelles possibilités offertes par le numérique.
+                    Depuis, je continue d'apprendre, d'expérimenter et de faire évoluer mes compétences.</p>
 
-                <p>Cette passion m'a amenée à concevoir de véritables plateformes de gestion (comptabilité, stocks,
-                    employés, rendez-vous) utilisées au quotidien par plusieurs serveurs de jeu et joueurs. Aujourd'hui,
-                    je mets ces
-                    compétences au service des particuliers et des professionnels, pour leur assistance informatique
-                    comme pour leurs sites internet.</p>
+                <h2>De mes premiers projets à mes réalisations</h2>
+                <p>Au fil de mes expériences, j'ai eu l'occasion de concevoir des plateformes de gestion permettant
+                    notamment de suivre la comptabilité, les stocks, les employés et les rendez-vous. Des outils
+                    développés pour répondre à des besoins concrets et utilisés au quotidien par plusieurs communautés
+                    de jeu.</p>
+                <p>Ces projets m'ont permis de développer mon sens de l'organisation, ma capacité à trouver des
+                    solutions et mon envie de concevoir des outils pratiques, fonctionnels et adaptés à leurs
+                    utilisateurs.</p>
+
+                <h2>Pourquoi Eva T'Assister&nbsp;?</h2>
+                <p>Aujourd'hui, j'ai choisi de mettre cette passion et les compétences acquises au fil de mes projets
+                    au service des particuliers et des professionnels.</p>
+                <p>À travers Eva T'Assister, je propose un accompagnement en assistance informatique et en
+                    développement web, avec une approche basée sur l'écoute, la proximité et l'adaptation à chaque
+                    besoin.</p>
+                <p>Mon objectif est simple&nbsp;: rendre l'informatique plus accessible, vous aider à surmonter vos
+                    difficultés et donner vie à vos projets numériques.</p>
+
             </div>
-            <div class="hero-line"></div>
         </section>
-
 
         <!--MES VALEURS-->
         <section class="section">
-            <div class="container">
+            <!-- 2 classes : container (marges) + valeurs (bloc plus étroit et centré) -->
+            <div class="container valeurs">
 
-                <div class="section-title">
+                <!-- L'en-tête : le titre (avec sa barre bleue en ::after), la phrase, puis un trait -->
+                <div class="valeurs-entete">
                     <h2>Mes valeurs</h2>
+                    <p>Les principes qui guident chacun de mes accompagnements.</p>
                 </div>
 
-                <div class="services">
-
-                    <article class="service">
-                        <i data-lucide="ear" class="service-icon" aria-hidden="true"></i>
-                        <h3>Écoute</h3>
+                <!-- La grille de 2 colonnes : l'icône est DANS le h3, pour être sur la même ligne que le titre -->
+                <div class="valeurs-grille">
+                    <article class="valeur">
+                        <h3><i data-lucide="ear" aria-hidden="true"></i>Écoute</h3>
                         <p>Comprendre vos besoins avant de proposer une solution.</p>
                     </article>
 
-                    <article class="service">
-                        <i data-lucide="users-collaboration" class="service-icon" aria-hidden="true"></i>
-                        <h3>Proximité</h3>
+                    <article class="valeur">
+                        <h3><i data-lucide="users-collaboration" aria-hidden="true"></i>Proximité</h3>
                         <p>Privilégier un accompagnement humain et accessible.</p>
                     </article>
 
-                    <article class="service">
-                        <i data-lucide="eye" class="service-icon" aria-hidden="true"></i>
-                        <h3>Transparence</h3>
+                    <article class="valeur">
+                        <h3><i data-lucide="eye" aria-hidden="true"></i>Transparence</h3>
                         <p>Expliquer les interventions et annoncer les tarifs avant de commencer.</p>
                     </article>
 
-                    <article class="service">
-                        <i data-lucide="puzzle" class="service-icon" aria-hidden="true"></i>
-                        <h3>Adaptabilité</h3>
+                    <article class="valeur">
+                        <h3><i data-lucide="puzzle" aria-hidden="true"></i>Adaptabilité</h3>
                         <p>Proposer des solutions adaptées à votre situation et à votre budget.</p>
                     </article>
                 </div>
             </div>
         </section>
 
+        
         <!--DÉROULEMENT INTERVENTION-->
         <section class="section">
             <div class="container">
 
-                <div class="section-title">
+                <!-- L'en-tête : le titre à gauche, la phrase d'introduction à droite -->
+                <div class="travail-entete">
                     <h2>Ma façon de travailler</h2>
+                    <p>Une démarche simple, pour que vous sachiez à chaque étape où en est votre demande et ce qui
+                        arrive ensuite.</p>
                 </div>
 
-                <p>Je privilégie une approche simple&nbsp;:</p>
-                <ol class="features">
-                    <li>Vous m'expliquez votre besoin.</li>
-                    <li>J'analyse votre situation.</li>
-                    <li>Je vous propose une solution adaptée et son tarif.</li>
-                    <li>Je réalise la prestation et vous accompagne.</li>
+                <!-- Les étapes : les numéros 01, 02… et le trait sont ajoutés par le CSS (::before et ::after) -->
+                <ol class="etapes-ligne" role="list">
+                    <li>
+                        <h3>Écoute</h3>
+                        <p>Vous m'expliquez votre besoin ou votre problème,par visio, par téléphone, par e-mail ou avec
+                            le
+                            diagnostic en ligne.</p>
+                    </li>
+                    <li>
+                        <h3>Analyse</h3>
+                        <p>J'étudie votre situation et je vous pose les bonnes questions, sans jargon.</p>
+                    </li>
+                    <li>
+                        <h3>Proposition</h3>
+                        <p>Je vous propose une solution adaptée et son tarif, avant de commencer. Vous décidez.</p>
+                    </li>
+                    <li>
+                        <h3>Réalisation et suivi</h3>
+                        <p>Je réalise la prestation, je vous explique ce que j'ai fait et je reste disponible
+                            ensuite.</p>
+                    </li>
                 </ol>
             </div>
         </section>
 
-        <!--DIAGNOSTIC ET DEVIS-->
-        <section class="quote-section">
-            <div class="container">
-
-                <div class="section-title">
-                    <h2>Un problème ou un projet&nbsp;?</h2>
-                </div>
-
-                <p>Faites le point sur votre besoin en quelques questions, ou contactez-moi directement pour en
-                    discuter.</p>
-
-                <a href="diagnostic.html" class="btn">Lancer un diagnostic</a>
-                <a href="contact.html" class="btn">Me contacter</a>
-
-            </div>
-        </section>
-
-        <!--MES TARIFS ET AVIS CLIENTS-->
-        <section class="quote-section">
-            <div class="container">
-
-                <div class="section-title">
-                    <h2>Pour plus d'informations</h2>
-                </div>
-
-                <a href="assistance.html#tarifs" class="btn">Tarifs assistance</a>
-                <a href="developpement.html#tarifs" class="btn">Tarifs création web</a>
-                <a href="avisclients.html" class="btn">Les avis de mes clients</a>
-
-            </div>
-        </section>
 
     </main>
 
