@@ -385,7 +385,7 @@ header {
   z-index: 1;                   /* ordre d'empilement : plus le chiffre est grand, plus l'élément
                                    passe DEVANT. Le texte passe ainsi au-dessus du voile */
   max-width: 800px;             /* le texte ne s'étale pas sur toute la largeur */
-  text-align: center;           /* texte centré */
+  text-align: left;           /* texte centré */
 }
 
 .banniere-contenu h1 {
@@ -410,7 +410,7 @@ header {
 .surtitre {
   display: flex;                /* flexbox : le trait (::before) et le texte côte à côte */
   align-items: center;          /* le trait centré verticalement par rapport au texte */
-  justify-content: center;      /* le tout centré horizontalement */
+  justify-content: left;      /* le tout centré horizontalement */
   gap: 12px;                    /* espace entre le trait et le texte */
   margin: 0 0 12px;             /* seulement 12px en dessous */
   font-size: 0.8em;             /* petit texte */
