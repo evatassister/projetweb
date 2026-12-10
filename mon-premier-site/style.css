@@ -851,6 +851,225 @@ ol.features strong {
   color: rgb(90, 160, 240);         /* bleu clair */
 }
 
+/* ---------- Les petites cartes en 2 colonnes (« Pourquoi choisir… » sur l'accueil, « Mes valeurs » sur À propos) ---------- */
+
+/* class="container valeurs" : .valeurs est écrite APRÈS .container (partie 2),
+   à précision égale c'est sa largeur qui gagne */
+.valeurs {
+  max-width: 980px;                 /* un bloc plus étroit que le reste de la page : 940 px + 2 × 20 px */
+}
+
+/* La grille : 2 colonnes égales */
+.valeurs-grille {
+  display: grid;                    /* GRILLE… */
+  grid-template-columns: repeat(2, 1fr);
+                                    /* 2 colonnes de même largeur → 2 lignes pour 4 cartes */
+  gap: var(--espace-grille-petit);  /* espace entre les cartes */
+  margin-top: var(--espace-titre);  /* espace sous le trait : l'espace « titre » */
+}
+
+/* une carte */
+.valeur {
+  padding: 14px 18px;               /* petite carte : peu d'espace intérieur */
+  background-color: rgb(30, 30, 51);
+                                    /* même fond que les autres cartes */
+  border-radius: 10px;              /* coins arrondis */
+}
+
+/* le titre de la carte, avec son icône sur la même ligne */
+.valeur h3 {
+  display: flex;                    /* l'icône et le texte côte à côte… */
+  align-items: center;              /* …centrés verticalement… */
+  gap: 10px;                        /* …avec 10px entre les deux */
+  margin: 0 0 6px;                  /* 6px sous le titre */
+  font-family: inherit;             /* Lato (police du texte) au lieu de la police des titres, comme le modèle */
+  font-size: 1.05em;                /* un peu plus grand que le texte */
+  font-weight: 700;                 /* en gras */
+}
+
+/* l'icône Lucide : une fois chargée, elle devient un <svg> */
+.valeur h3 svg {
+  flex-shrink: 0;                   /* ne rétrécit jamais, même si le titre est long */
+  width: 22px;                      /* icône de 22px… */
+  height: 22px;                     /* …de côté */
+  color: rgb(90, 160, 240);         /* bleu clair (l'icône prend la couleur du texte) */
+}
+
+.valeur p {
+  margin: 0;                        /* pas de marge : la carte gère l'espace */
+  font-size: 0.9em;                 /* texte plus petit */
+  line-height: 1.5;                 /* lignes un peu serrées */
+  color: rgb(190, 190, 215);        /* texte adouci */
+}
+
+/* Téléphone : 1 carte par ligne */
+@media (max-width: 600px) {
+  .valeurs-grille {
+    grid-template-columns: 1fr;       /* 1 seule colonne */
+  }
+}
+
+
+/* ---------- Les étapes 01 à 04 reliées par un trait (« Comment ça fonctionne ? » sur l'accueil, « Ma façon de travailler » sur À propos) ---------- */
+
+/* La liste : 4 colonnes égales */
+.etapes-ligne {
+  list-style: none;                 /* retire les « 1. 2. 3. » du navigateur */
+  counter-reset: etape-ligne;       /* crée un COMPTEUR qui part de 0 */
+  margin: 0;                        /* pas de marge par défaut */
+  padding: 0;                       /* retire le décalage à gauche des listes */
+  display: grid;                    /* GRILLE… */
+  grid-template-columns: repeat(4, 1fr);
+                                    /* 4 colonnes de même largeur */
+  gap: 32px;                        /* espace entre les étapes */
+}
+
+/* chaque étape */
+.etapes-ligne li {
+  counter-increment: etape-ligne;   /* +1 au compteur à chaque étape */
+  position: relative;               /* repère pour placer le rond et le trait (en absolute) */
+  padding-top: 92px;                /* laisse la place au rond (64px) au-dessus du titre */
+}
+
+/* le rond avec le numéro */
+.etapes-ligne li::before {
+  content: counter(etape-ligne, decimal-leading-zero);
+                                    /* decimal-leading-zero = avec un zéro devant : 01, 02, 03… */
+  position: absolute;               /* placé par rapport au li (en relative) */
+  top: 0;                           /* en haut… */
+  left: 0;                          /* …à gauche de l'étape */
+  z-index: 1;                       /* le rond passe DEVANT le trait */
+  width: 64px;                      /* un rond de 64px… */
+  height: 64px;                     /* …de côté */
+  display: flex;                    /* flexbox pour centrer le numéro… */
+  align-items: center;              /* …verticalement… */
+  justify-content: center;          /* …et horizontalement */
+  border-radius: 50%;               /* un cercle */
+  background-color: rgb(11, 92, 173);
+                                    /* bleu principal */
+  color: white;                     /* numéro en blanc */
+  font-family: Didot, "Playfair Display", Georgia, serif;
+                                    /* police des titres */
+  font-size: 1.4em;                 /* numéro bien visible */
+  font-weight: 700;                 /* en gras */
+}
+
+/* le trait qui relie un rond au suivant */
+.etapes-ligne li::after {
+  content: "";                      /* obligatoire, même vide */
+  position: absolute;               /* placé par rapport au li (en relative) */
+  top: 32px;                        /* à mi-hauteur du rond (64px / 2) */
+  left: 64px;                       /* commence juste après le rond… */
+  right: -32px;                     /* …et dépasse de 32px à droite : il traverse le « gap »
+                                       jusqu'au rond suivant */
+  height: 2px;                      /* un trait de 2px d'épaisseur */
+  background-color: rgb(55, 55, 95);
+                                    /* même couleur que les bordures du site */
+}
+
+/* :last-child = la DERNIÈRE étape : son trait s'arrête au bord, sans dépasser */
+.etapes-ligne li:last-child::after {
+  right: 0;                         /* le trait de la dernière étape s'arrête au bord */
+}
+
+.etapes-ligne h3 {
+  margin: 0 0 10px;                 /* 10px sous le titre */
+  font-size: 1.3em;                 /* taille du titre de l'étape */
+  color: rgb(90, 160, 240);         /* bleu clair, comme les autres sous-titres */
+}
+
+.etapes-ligne p {
+  margin: 0;                        /* pas de marge par défaut */
+  color: rgb(190, 190, 215);        /* texte adouci */
+  line-height: 1.6;                 /* lignes aérées */
+}
+
+/* Tablette et téléphone : les étapes l'une sous l'autre, avec un trait VERTICAL */
+@media (max-width: 800px) {
+  .etapes-ligne {
+    grid-template-columns: 1fr;       /* 1 seule colonne */
+  }
+
+  .etapes-ligne li {
+    padding-top: 0;                   /* le rond n'est plus au-dessus… */
+    padding-left: 88px;               /* …mais à GAUCHE du texte */
+    min-height: 64px;                 /* au moins la hauteur du rond */
+  }
+
+  .etapes-ligne li::after {
+    top: 64px;                        /* part du bas du rond… */
+    bottom: -32px;                    /* …et descend jusqu'au rond suivant (à travers le gap) */
+    left: 31px;                       /* au milieu du rond : (64px - 2px) / 2 */
+    right: auto;                      /* on annule le « right » de la version ordinateur */
+    width: 2px;                       /* trait vertical de 2px */
+    height: auto;                     /* sa hauteur vient de top et bottom */
+  }
+
+  .etapes-ligne li:last-child::after {
+    display: none;                    /* pas de trait après la dernière étape */
+  }
+}
+
+/* ---------- La zone d'intervention (page d'accueil) ---------- */
+/* La même image SVG que sur la page Contact, à côté d'une liste de points forts */
+
+.zone-accueil {
+  display: grid;                    /* GRILLE de 2 colonnes… */
+  grid-template-columns: 1fr 1fr;   /* …de même largeur : l'image | la liste */
+  align-items: center;              /* image et liste centrées verticalement l'une par rapport à l'autre */
+  gap: var(--espace-titre);         /* espace entre les 2 colonnes */
+}
+
+.zone-accueil-image {
+  display: block;                   /* supprime le petit espace sous l'image */
+  width: 100%;                      /* toute la largeur de sa colonne… */
+  height: auto;                     /* …et la hauteur qui suit, sans déformer */
+  border: 1px solid rgb(55, 55, 95);  /* bordure fine, comme les cartes */
+  border-radius: 12px;              /* coins arrondis */
+}
+
+.zone-points {
+  list-style: none;                 /* pas de puces : ce sont les icônes qui servent de repères */
+  margin: 0;                        /* pas de marge par défaut */
+  padding: 0;                       /* retire le décalage à gauche des listes */
+  display: grid;                    /* grille d'une colonne : sert à utiliser « gap » */
+  gap: var(--espace-texte);         /* 16px entre les points */
+}
+
+/* chaque point : l'icône à gauche, le texte à droite */
+.zone-points li {
+  display: flex;                    /* icône et texte côte à côte */
+  align-items: flex-start;          /* l'icône reste en haut, face à la 1re ligne */
+  gap: 14px;                        /* espace entre l'icône et le texte */
+  color: rgb(190, 190, 215);        /* texte adouci */
+  font-size: 0.95em;                /* texte un peu plus petit */
+}
+
+/* l'icône Lucide (devenue un <svg>) dans un petit carré bleuté */
+.zone-points svg {
+  flex-shrink: 0;                   /* ne rétrécit jamais, même si le texte est long */
+  width: 40px;                      /* un carré de 40px… */
+  height: 40px;                     /* …de côté */
+  padding: 9px;                     /* …avec l'icône de 22px au milieu (40 - 2 × 9) */
+  border-radius: 10px;              /* coins arrondis */
+  background-color: rgba(11, 92, 173, 0.2);  /* fond bleu transparent (20 %) */
+  color: rgb(90, 160, 240);         /* icône bleu clair */
+}
+
+/* le titre du point, sur sa propre ligne, en blanc */
+.zone-points strong {
+  display: block;                   /* en bloc : passe à la ligne */
+  color: white;                     /* titre en blanc, la phrase reste adoucie */
+}
+
+/* Téléphone : l'image au-dessus de la liste */
+@media (max-width: 750px) {
+  .zone-accueil {
+    grid-template-columns: 1fr;     /* 1 seule colonne */
+  }
+}
+
+
 /* ---------- L'encadré d'appel à l'action (class="quote-section") ---------- */
 /* « Un problème ou un projet ? » : un encadré centré, avec ses boutons */
 
@@ -891,12 +1110,20 @@ ol.features strong {
 /* ---------- Les encadrés d'astuce (class="notice") ---------- */
 
 .notice {
+  margin: var(--espace-grille) 0 0;  /* 24px au-dessus : le même espace qu'entre les cartes */
   padding: 10px 14px;               /* espace intérieur */
   background-color: rgba(11, 92, 173, 0.15);
                                     /* bleu très transparent (15 %) */
   border-left: 4px solid rgb(11, 92, 173);
                                     /* une bordure seulement à gauche */
   border-radius: 4px;               /* coins légèrement arrondis */
+}
+
+/* « .container > p » (partie 2) limite les paragraphes à 125 caractères : l'encadré
+   s'arrêtait avant le bord des cartes. « .container > .notice » a 2 classes : il est plus
+   précis et lui rend toute la largeur, alignée sur les cartes au-dessus */
+.container > .notice {
+  max-width: none;                  /* aucune largeur maximum */
 }
 
 
@@ -1443,8 +1670,8 @@ form .contact-titre:not(:first-child) {
    13. LA PAGE À PROPOS
    ========================================================================== */
 /* La bannière avec photo de cette page est dans la partie 5 (avec les autres bannières).
-   Ici : le texte de présentation, les valeurs et « Ma façon de travailler »,
-   dans l'ordre de la page. */
+   Les cartes de valeurs et les étapes 01 à 04 servent aussi sur l'accueil :
+   elles sont dans la partie 9. Ici : ce qui n'existe QUE sur la page À propos. */
 
 
 /* ---------- Le texte de présentation (page À propos, « Mon parcours ») ---------- */
@@ -1477,13 +1704,7 @@ form .contact-titre:not(:first-child) {
 }
 
 
-/* ---------- Mes valeurs (page À propos) : 4 petites cartes en 2 colonnes ---------- */
-
-/* class="container valeurs" : .valeurs est écrite APRÈS .container (partie 2),
-   à précision égale c'est sa largeur qui gagne */
-.valeurs {
-  max-width: 980px;                 /* un bloc plus étroit que le reste de la page : 940 px + 2 × 20 px */
-}
+/* ---------- L'en-tête de « Mes valeurs » (les cartes sont dans la partie 9) ---------- */
 
 /* L'en-tête : titre, phrase, puis un trait fin en dessous */
 .valeurs-entete {
@@ -1515,58 +1736,7 @@ form .contact-titre:not(:first-child) {
   color: rgb(190, 190, 215);        /* texte adouci */
 }
 
-/* La grille : 2 colonnes égales */
-.valeurs-grille {
-  display: grid;                    /* GRILLE… */
-  grid-template-columns: repeat(2, 1fr);
-                                    /* 2 colonnes de même largeur → 2 lignes pour 4 cartes */
-  gap: var(--espace-grille-petit);  /* espace entre les cartes */
-  margin-top: var(--espace-titre);  /* espace sous le trait : l'espace « titre » */
-}
-
-/* une carte */
-.valeur {
-  padding: 14px 18px;               /* petite carte : peu d'espace intérieur */
-  background-color: rgb(30, 30, 51);
-                                    /* même fond que les autres cartes */
-  border-radius: 10px;              /* coins arrondis */
-}
-
-/* le titre de la carte, avec son icône sur la même ligne */
-.valeur h3 {
-  display: flex;                    /* l'icône et le texte côte à côte… */
-  align-items: center;              /* …centrés verticalement… */
-  gap: 10px;                        /* …avec 10px entre les deux */
-  margin: 0 0 6px;                  /* 6px sous le titre */
-  font-family: inherit;             /* Lato (police du texte) au lieu de la police des titres, comme le modèle */
-  font-size: 1.05em;                /* un peu plus grand que le texte */
-  font-weight: 700;                 /* en gras */
-}
-
-/* l'icône Lucide : une fois chargée, elle devient un <svg> */
-.valeur h3 svg {
-  flex-shrink: 0;                   /* ne rétrécit jamais, même si le titre est long */
-  width: 22px;                      /* icône de 22px… */
-  height: 22px;                     /* …de côté */
-  color: rgb(90, 160, 240);         /* bleu clair (l'icône prend la couleur du texte) */
-}
-
-.valeur p {
-  margin: 0;                        /* pas de marge : la carte gère l'espace */
-  font-size: 0.9em;                 /* texte plus petit */
-  line-height: 1.5;                 /* lignes un peu serrées */
-  color: rgb(190, 190, 215);        /* texte adouci */
-}
-
-/* Téléphone : 1 carte par ligne */
-@media (max-width: 600px) {
-  .valeurs-grille {
-    grid-template-columns: 1fr;       /* 1 seule colonne */
-  }
-}
-
-
-/* ---------- Les étapes sur une ligne (page À propos, « Ma façon de travailler ») ---------- */
+/* ---------- L'en-tête de « Ma façon de travailler » (les étapes sont dans la partie 9) ---------- */
 
 /* L'en-tête : le titre à gauche, la phrase à droite */
 .travail-entete {
@@ -1589,105 +1759,6 @@ form .contact-titre:not(:first-child) {
   max-width: 42ch;                  /* une phrase courte, sur 2 ou 3 lignes */
   color: rgb(190, 190, 215);        /* texte adouci */
 }
-
-/* La liste : 4 colonnes égales */
-.etapes-ligne {
-  list-style: none;                 /* retire les « 1. 2. 3. » du navigateur */
-  counter-reset: etape-ligne;       /* crée un COMPTEUR qui part de 0 */
-  margin: 0;                        /* pas de marge par défaut */
-  padding: 0;                       /* retire le décalage à gauche des listes */
-  display: grid;                    /* GRILLE… */
-  grid-template-columns: repeat(4, 1fr);
-                                    /* 4 colonnes de même largeur */
-  gap: 32px;                        /* espace entre les étapes */
-}
-
-/* chaque étape */
-.etapes-ligne li {
-  counter-increment: etape-ligne;   /* +1 au compteur à chaque étape */
-  position: relative;               /* repère pour placer le rond et le trait (en absolute) */
-  padding-top: 92px;                /* laisse la place au rond (64px) au-dessus du titre */
-}
-
-/* le rond avec le numéro */
-.etapes-ligne li::before {
-  content: counter(etape-ligne, decimal-leading-zero);
-                                    /* decimal-leading-zero = avec un zéro devant : 01, 02, 03… */
-  position: absolute;               /* placé par rapport au li (en relative) */
-  top: 0;                           /* en haut… */
-  left: 0;                          /* …à gauche de l'étape */
-  z-index: 1;                       /* le rond passe DEVANT le trait */
-  width: 64px;                      /* un rond de 64px… */
-  height: 64px;                     /* …de côté */
-  display: flex;                    /* flexbox pour centrer le numéro… */
-  align-items: center;              /* …verticalement… */
-  justify-content: center;          /* …et horizontalement */
-  border-radius: 50%;               /* un cercle */
-  background-color: rgb(11, 92, 173);
-                                    /* bleu principal */
-  color: white;                     /* numéro en blanc */
-  font-family: Didot, "Playfair Display", Georgia, serif;
-                                    /* police des titres */
-  font-size: 1.4em;                 /* numéro bien visible */
-  font-weight: 700;                 /* en gras */
-}
-
-/* le trait qui relie un rond au suivant */
-.etapes-ligne li::after {
-  content: "";                      /* obligatoire, même vide */
-  position: absolute;               /* placé par rapport au li (en relative) */
-  top: 32px;                        /* à mi-hauteur du rond (64px / 2) */
-  left: 64px;                       /* commence juste après le rond… */
-  right: -32px;                     /* …et dépasse de 32px à droite : il traverse le « gap »
-                                       jusqu'au rond suivant */
-  height: 2px;                      /* un trait de 2px d'épaisseur */
-  background-color: rgb(55, 55, 95);
-                                    /* même couleur que les bordures du site */
-}
-
-/* :last-child = la DERNIÈRE étape : son trait s'arrête au bord, sans dépasser */
-.etapes-ligne li:last-child::after {
-  right: 0;                         /* le trait de la dernière étape s'arrête au bord */
-}
-
-.etapes-ligne h3 {
-  margin: 0 0 10px;                 /* 10px sous le titre */
-  font-size: 1.3em;                 /* taille du titre de l'étape */
-  color: rgb(90, 160, 240);         /* bleu clair, comme les autres sous-titres */
-}
-
-.etapes-ligne p {
-  margin: 0;                        /* pas de marge par défaut */
-  color: rgb(190, 190, 215);        /* texte adouci */
-  line-height: 1.6;                 /* lignes aérées */
-}
-
-/* Tablette et téléphone : les étapes l'une sous l'autre, avec un trait VERTICAL */
-@media (max-width: 800px) {
-  .etapes-ligne {
-    grid-template-columns: 1fr;       /* 1 seule colonne */
-  }
-
-  .etapes-ligne li {
-    padding-top: 0;                   /* le rond n'est plus au-dessus… */
-    padding-left: 88px;               /* …mais à GAUCHE du texte */
-    min-height: 64px;                 /* au moins la hauteur du rond */
-  }
-
-  .etapes-ligne li::after {
-    top: 64px;                        /* part du bas du rond… */
-    bottom: -32px;                    /* …et descend jusqu'au rond suivant (à travers le gap) */
-    left: 31px;                       /* au milieu du rond : (64px - 2px) / 2 */
-    right: auto;                      /* on annule le « right » de la version ordinateur */
-    width: 2px;                       /* trait vertical de 2px */
-    height: auto;                     /* sa hauteur vient de top et bottom */
-  }
-
-  .etapes-ligne li:last-child::after {
-    display: none;                    /* pas de trait après la dernière étape */
-  }
-}
-
 
 /* ==========================================================================
    14. LA PAGE CONTACT

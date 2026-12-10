@@ -91,22 +91,107 @@
             </div>
         </section>
 
-        <!--ZONE D'INTERVENTION-->
+        <!--POURQUOI CHOISIR EVA T'ASSISTER-->
+        <section class="section">
+            <!-- 2 classes : container (marges) + valeurs (bloc plus étroit : 980px) -->
+            <div class="container valeurs">
+
+                <div class="section-title">
+                    <h2>Pourquoi choisir Eva T'Assister&nbsp;?</h2>
+                </div>
+
+                <!-- Les mêmes petites cartes que « Mes valeurs » (page À propos) -->
+                <div class="valeurs-grille">
+                    <article class="valeur">
+                        <h3><i data-lucide="headphones" aria-hidden="true"></i>Accompagnement humain</h3>
+                        <p>Un interlocuteur à votre écoute.</p>
+                    </article>
+
+                    <article class="valeur">
+                        <h3><i data-lucide="shield-check" aria-hidden="true"></i>Transparence</h3>
+                        <p>Des prestations et des tarifs expliqués clairement.</p>
+                    </article>
+
+                    <article class="valeur">
+                        <h3><i data-lucide="sliders-horizontal" aria-hidden="true"></i>Solutions adaptées</h3>
+                        <p>Des réponses selon vos besoins et votre budget.</p>
+                    </article>
+
+                    <article class="valeur">
+                        <h3><i data-lucide="map-pin" aria-hidden="true"></i>Proximité</h3>
+                        <p>Une assistance locale ou à distance.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!--COMMENT ÇA FONCTIONNE-->
         <section class="section">
             <div class="container">
+
+                <div class="section-title">
+                    <h2>Comment ça fonctionne&nbsp;?</h2>
+                </div>
+
+                <!-- Les mêmes étapes que « Ma façon de travailler » (page À propos) :
+                     les numéros 01, 02… et le trait sont ajoutés par le CSS (::before et ::after) -->
+                <ol class="etapes-ligne" role="list">
+                    <li>
+                        <h3>Vous me contactez</h3>
+                        <p>Vous m'expliquez votre besoin ou votre projet.</p>
+                    </li>
+                    <li>
+                        <h3>Nous échangeons</h3>
+                        <p>Nous étudions ensemble la solution la plus adaptée.</p>
+                    </li>
+                    <li>
+                        <h3>Je réalise la prestation</h3>
+                        <p>L'intervention ou le développement commence après votre validation.</p>
+                    </li>
+                    <li>
+                        <h3>Vous profitez du résultat</h3>
+                        <p>Vous bénéficiez d'une solution qui fonctionne et d'un accompagnement adapté.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!--ZONE D'INTERVENTION-->
+        <section class="section">
+            <!-- 2 classes : container (marges) + valeurs (bloc plus étroit : 980px, comme « Pourquoi choisir ») -->
+            <div class="container valeurs">
 
                 <div class="section-title">
                     <h2>Une assistance informatique au plus proche de vous</h2>
                 </div>
 
-                <ul class="features">
-                    <li>Intervention à domicile à Libourne, Saint-Médard-de-Guizières, Les Églisottes, Guîtres,
-                        Saint-Denis-de-Pile, Coutras et alentours.</li>
-                    <li>Assistance à distance lorsque la prestation le permet.</li>
-                    <li>Création et développement web, où que vous soyez.</li>
-                    <li>Devis gratuit.</li>
-                </ul>
+                <!-- 2 colonnes : la carte de la zone à gauche, les points forts à droite -->
+                <div class="zone-accueil">
 
+                    <img src="images/zone-intervention.svg" class="zone-accueil-image" width="400" height="300"
+                        alt="Carte de la zone d'intervention : Libourne, Saint-Denis-de-Pile, Guîtres, Coutras, Saint-Médard-de-Guizières et Les Églisottes">
+
+                    <!-- Chaque point : une icône, un titre en gras et une phrase -->
+                    <ul class="zone-points" role="list">
+                        <li>
+                            <i data-lucide="house" aria-hidden="true"></i>
+                            <span><strong>À domicile</strong>Libourne, Saint-Médard-de-Guizières, Les Églisottes, Guîtres, Saint-Denis-de-Pile, Coutras et alentours.</span>
+                        </li>
+                        <li>
+                            <i data-lucide="monitor-smartphone" aria-hidden="true"></i>
+                            <span><strong>À distance</strong>Lorsque la prestation le permet.</span>
+                        </li>
+                        <li>
+                            <i data-lucide="globe" aria-hidden="true"></i>
+                            <span><strong>Création web</strong>Où que vous soyez.</span>
+                        </li>
+                        <li>
+                            <i data-lucide="badge-check" aria-hidden="true"></i>
+                            <span><strong>Devis gratuit</strong>Le tarif est toujours annoncé avant de commencer.</span>
+                        </li>
+                    </ul>
+
+                </div>
             </div>
         </section>
 
@@ -174,6 +259,12 @@
             </ul>
         </div>
     </footer>
+
+    <!-- Lucide : transforme chaque <i data-lucide="…"> en icône -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+    </script>
 
 </body>
 
