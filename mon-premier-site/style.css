@@ -116,6 +116,7 @@
   /* la taille de TOUS les titres de section : 1,5em (téléphone) → 2em */
   --largeur-contenu: 1280px;
   /* largeur du contenu dans .container (sans ses marges) */
+  --couleur-accent: hsl(173 73% 40%);
 }
 
 /* « * » = le sélecteur UNIVERSEL : il vise TOUS les éléments de la page */
@@ -235,6 +236,7 @@ a {
   /* la même taille pour tous les titres de section */
   line-height: 1.2;
   /* lignes serrées pour un grand titre */
+  color: rgb(90, 160, 240);
 }
 
 /* Le paragraphe sous le titre de section */
@@ -391,14 +393,14 @@ header {
    :hover = la souris passe dessus ; :focus-visible = sélectionné au clavier */
 .menu a:hover,
 .menu a:focus-visible {
-  background-color: rgb(55, 55, 95);
+  background-color: hsl(from var(--couleur-accent) h s l / 0.4);
   /* fond plus clair au survol */
 }
 
 /* [aria-current="page"] = sélecteur d'ATTRIBUT :
    le lien qui a cet attribut, c'est-à-dire la page où l'on se trouve */
 .menu a[aria-current="page"] {
-  background-color: rgb(11, 92, 173);
+  background-color: hsl(from var(--couleur-accent) h s l / 0.1);
   /* fond bleu : on voit sur quelle page on est */
 }
 
@@ -415,7 +417,7 @@ header {
   /* pas de soulignement */
   font-weight: 700;
   /* texte en gras (400 = normal, 700 = gras) */
-  background-color: rgb(11, 92, 173);
+  background-color: hsl(from var(--couleur-accent) h s l / 0.1);
   /* fond bleu */
   border: 1px solid rgb(90, 160, 240);
   /* bordure : épaisseur, style, couleur */
@@ -429,7 +431,7 @@ header {
 .menu-cta:hover,
 .menu-cta:focus-visible,
 .menu-cta[aria-current="page"] {
-  background-color: rgb(25, 105, 190);
+  background-color: hsl(from var(--couleur-accent) h s l / 0.6);
   /* bleu plus clair */
 }
 
@@ -548,7 +550,7 @@ header {
 .banniere-contenu h1 {
   margin: 0;
   /* retire la marge par défaut des titres */
-  color: #ffffff;
+  color: rgb(168, 206, 248);
   /* blanc */
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
   /* OMBRE du texte : décalage horizontal (0), vertical (2px),
@@ -689,26 +691,25 @@ header {
    ========================================================================== */
 
 .btn {
+
   display: inline-block;
   /* reste sur la ligne (comme du texte) mais accepte padding et marges
                                        dans tous les sens (comme un bloc) */
   padding: 0.75rem 1.5rem;
   /* 2 valeurs = haut et bas | gauche et droite */
-  background-color: rgb(10, 61, 112);
-  /* bleu foncé */
   color: white;
   /* texte blanc */
   text-decoration: none;
   /* un lien avec la classe .btn n'est pas souligné */
   border-radius: 8px;
   /* coins arrondis */
-  transition: transform 0.2s ease, background-color 0.2s ease;
-  /* le mouvement et la couleur changent en douceur */
+  background-color: hsl(from var(--couleur-accent) h s l / 0.1);
+  color: rgb(96, 157, 226);
 }
 
 .btn:hover,
 .btn:focus-visible {
-  background-color: rgb(30, 120, 210);
+  background-color: hsl(from var(--couleur-accent) h s l / 0.6);
   /* bleu plus clair */
   transform: translateY(-2px);
   /* déplace le bouton de 2px vers le HAUT : il « se soulève » */
@@ -759,15 +760,13 @@ button.btn {
   /* bordure fine */
 }
 
-/* les icônes Lucide en haut des cartes */
-.service-icon {
-  width: 48px;
-  /* taille des icônes */
-  height: 48px;
-  /* icône carrée : même hauteur que la largeur */
+.service h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   color: rgb(90, 160, 240);
-  /* les icônes Lucide prennent la couleur du texte (color) */
 }
+
 
 .service img {
   display: block;         /* supprime le petit espace sous l'image */
@@ -870,13 +869,6 @@ button.btn {
   /* …en COLONNE : les éléments de la carte, l'un sous l'autre */
   padding: 16px;
   /* au lieu de 24px */
-}
-
-.services-compact .service-icon {
-  width: 32px;
-  /* au lieu de 48px */
-  height: 32px;
-  /* icône carrée */
 }
 
 .services-compact h3 {
@@ -996,7 +988,7 @@ button.btn {
   /* à 24px du bord gauche */
   padding: 4px 12px;
   /* espace intérieur */
-  background-color: rgb(11, 92, 173);
+  background-color: hsl(from var(--couleur-accent) h s l / 0.55);
   /* fond bleu */
   color: white;
   /* texte blanc */
@@ -1036,7 +1028,7 @@ button.btn {
   /* pour que la marge du haut fonctionne (un span est « en ligne ») */
   margin-top: 8px;
   /* espace au-dessus */
-  font-weight: 700;
+  font-weight: 100;
   /* en gras */
   color: rgb(90, 160, 240);
   /* bleu clair */
@@ -1050,22 +1042,22 @@ button.btn {
   /* bleu clair */
 }
 
-.icone-badge {
-  --couleur: hsl(173 73% 40%);                            /* couleur du badge : on ne la change qu'ici */
+.icone-badge {    
+  --couleur: var(--couleur-accent);                     /* couleur du badge : on ne la change qu'ici */
   display: flex;                                          /* boîte flexible, pour centrer l'icône */
   align-items: center;                                    /* centre l'icône à la verticale */
   justify-content: center;                                /* centre l'icône à l'horizontale */
   width: 40px;                                            /* largeur du badge */
   height: 40px;                                           /* hauteur du badge */
   border-radius: 50% 20% / 10% 40%;                       /* coins arrondis irréguliers (forme de galet) */
-  color: var(--couleur);                                  /* couleur de l'icône (Lucide utilise currentColor) */
-  background-color: hsl(from var(--couleur) h s l / 0.1); /* fond : la même couleur à 10 % d'opacité */
-  border: 1px solid hsl(from var(--couleur) h s l / 0.3); /* bordure fine : la même couleur à 30 % */
+  color: rgb(90, 160, 240);                            /* couleur de l'icône (Lucide utilise currentColor) */
+  background-color: hsl(from var(--couleur-accent) h s l / 0.1); /* fond : la même couleur à 10 % d'opacité */
+  border: 1px solid hsl(from var(--couleur-accent) h s l / 0.3); /* bordure fine : la même couleur à 30 % */
 }
 
 .icone-badge svg {
-  width: 18px;                                            /* largeur de l'icône dans le badge */
-  height: 18px;                                           /* hauteur de l'icône */
+  width: 32px;                                            /* largeur de l'icône dans le badge */
+  height: 32px;                                           /* hauteur de l'icône */
   stroke-width: 1.75;                                     /* épaisseur du trait (2 par défaut chez Lucide) */
 }
 
@@ -1150,7 +1142,7 @@ ol.features li::before {
   /* …et horizontalement dans le rond */
   border-radius: 50%;
   /* …arrondi à 50 % : un cercle parfait */
-  background-color: hsl(173, 73%, 40%, 0.1);
+  background-color: hsl(from var(--couleur-accent) h s l / 0.1);
   /* fond bleu */
   color: white;
   /* chiffre en blanc */
@@ -1166,7 +1158,7 @@ ol.features strong {
   /* un strong est « en ligne » : en bloc, il prend toute la ligne */
   margin-bottom: 4px;
   /* petit espace avant le texte */
-  color: rgb(90, 160, 240);
+  color: hsl(from var(--couleur-accent) h s l / 0.85);
   /* bleu clair */
 }
 
@@ -1217,18 +1209,13 @@ ol.features strong {
   /* un peu plus grand que le texte */
   font-weight: 700;
   /* en gras */
+  color: hsl(from var(--couleur-accent) h s l / 0.85);
 }
 
 /* l'icône Lucide : une fois chargée, elle devient un <svg> */
 .valeur h3 svg {
   flex-shrink: 0;
   /* ne rétrécit jamais, même si le titre est long */
-  width: 22px;
-  /* icône de 22px… */
-  height: 22px;
-  /* …de côté */
-  color: rgb(90, 160, 240);
-  /* bleu clair (l'icône prend la couleur du texte) */
 }
 
 .valeur p {
@@ -1305,8 +1292,7 @@ ol.features strong {
   /* …et horizontalement */
   border-radius: 50%;
   /* un cercle */
-  background-color: hsl(173, 73%, 40%, 0.2);
-  /* bleu principal */
+  background-color: hsl(from var(--couleur-accent) h s l / 0.1);
   color: white;
   /* numéro en blanc */
   font-family: Didot, "Playfair Display", Georgia, serif;
@@ -1347,7 +1333,7 @@ ol.features strong {
   /* 10px sous le titre */
   font-size: 1.3em;
   /* taille du titre de l'étape */
-  color: rgb(90, 160, 240);
+  color: hsl(from var(--couleur-accent) h s l / 0.85);
   /* bleu clair, comme les autres sous-titres */
 }
 
@@ -1451,29 +1437,11 @@ ol.features strong {
   /* texte un peu plus petit */
 }
 
-/* l'icône Lucide (devenue un <svg>) dans un petit carré bleuté */
-.zone-points svg {
-  flex-shrink: 0;
-  /* ne rétrécit jamais, même si le texte est long */
-  width: 40px;
-  /* un carré de 40px… */
-  height: 40px;
-  /* …de côté */
-  padding: 9px;
-  /* …avec l'icône de 22px au milieu (40 - 2 × 9) */
-  border-radius: 10px;
-  /* coins arrondis */
-  background-color: rgba(11, 92, 173, 0.2);
-  /* fond bleu transparent (20 %) */
-  color: rgb(90, 160, 240);
-  /* icône bleu clair */
-}
-
 /* le titre du point, sur sa propre ligne, en blanc */
 .zone-points strong {
   display: block;
   /* en bloc : passe à la ligne */
-  color: white;
+  color: hsl(from var(--couleur-accent) h s l / 0.85);
   /* titre en blanc, la phrase reste adoucie */
 }
 
@@ -2124,6 +2092,7 @@ form>button[type="submit"] {
   /* Lato, comme le modèle */
   font-size: 1.25em;
   /* un peu plus grand que le texte */
+  color: rgb(90, 160, 240);
 }
 
 /* le 2e titre du formulaire (« Votre demande ») : de l'espace au-dessus pour séparer les 2 parties */
@@ -2175,9 +2144,16 @@ form .contact-titre:not(:first-child) {
   /* petit espace au-dessus */
   font-weight: 700;
   /* texte en gras */
-  background-color: rgb(11, 92, 173);
-  /* le bleu principal : c'est l'action la plus importante */
 }
+
+button.btn:hover,
+button.btn:focus-visible {
+  background-color: hsl(from var(--couleur-accent) h s l / 0.6);
+  /* bleu plus clair */
+  transform: translateY(-2px);
+  /* déplace le bouton de 2px vers le HAUT : il « se soulève » */
+}
+
 
 /* ---------- Les formulaires sur téléphone ---------- */
 
@@ -2335,6 +2311,7 @@ form .contact-titre:not(:first-child) {
   /* aucune marge : l'espace au-dessus vient de la section (--espace-section) */
   font-size: var(--taille-h2);
   /* même taille que les autres titres de section */
+  color: rgb(90, 160, 240);
 }
 
 /* la petite barre bleue SOUS le titre, dessinée avec ::after (pas de HTML en plus) */
@@ -2387,6 +2364,7 @@ form .contact-titre:not(:first-child) {
   /* la même taille que tous les titres de section */
   line-height: 1.2;
   /* lignes serrées pour un grand titre */
+  color: rgb(90, 160, 240);
 }
 
 .travail-entete p {
@@ -2484,8 +2462,7 @@ form .contact-titre:not(:first-child) {
   /* …et horizontalement */
   border-radius: 50%;
   /* un cercle */
-  background-color: hsl(173, 73%, 40%, 0.1);
-  /* bleu principal */
+  background-color: hsl(from var(--couleur-accent) h s l / 0.1);
   color: white;
   /* numéro en blanc */
   font-weight: 700;
