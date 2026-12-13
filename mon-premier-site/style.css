@@ -73,13 +73,20 @@
      rgb(rouge, vert, bleu) : chaque valeur de 0 à 255
      rgba(r, v, b, opacité) : opacité de 0 (transparent) à 1 (opaque)
      #ffffff                : la même chose en hexadécimal (#ffffff = blanc)
+     hsl(teinte saturation luminosité) : teinte de 0 à 360°, puis 2 pourcentages
+     hsl(from var(--couleur-accent) h s l / 0.1) : la couleur d'accent, avec
+                              la même teinte, saturation et luminosité, à 10 %
 
      rgb(0, 0, 21)          bleu nuit presque noir : le fond de la page
      rgb(20, 20, 40)        fond des formulaires et du footer
      rgb(30, 30, 51)        fond des cartes et du header
      rgb(55, 55, 95)        les bordures fines
-     rgb(11, 92, 173)       le bleu principal (boutons, pastilles)
-     rgb(90, 160, 240)      le bleu clair (icônes, prix, sous-titres)
+     hsl(173 73% 40%)       le vert d'eau, ou COULEUR D'ACCENT (variable --couleur-accent) :
+                            fonds transparents des boutons, du menu, des badges et des pastilles
+     rgb(11, 92, 173)       le bleu principal (cartes mises en avant, encadrés, FAQ ouverte)
+     rgb(90, 160, 240)      le bleu clair (titres de section, icônes, prix, sous-titres)
+     rgb(96, 157, 226)      le bleu du texte des boutons
+     rgb(168, 206, 248)     le bleu très clair du titre de la bannière
      rgb(190, 190, 215)     texte adouci (réponses, footer)
    ========================================================================== */
 
@@ -117,6 +124,7 @@
   --largeur-contenu: 1280px;
   /* largeur du contenu dans .container (sans ses marges) */
   --couleur-accent: hsl(173 73% 40%);
+  /* la couleur d'ACCENT du site (vert d'eau) : on ne la change qu'ici */
 }
 
 /* « * » = le sélecteur UNIVERSEL : il vise TOUS les éléments de la page */
@@ -237,6 +245,7 @@ a {
   line-height: 1.2;
   /* lignes serrées pour un grand titre */
   color: rgb(90, 160, 240);
+  /* titres de section en bleu clair */
 }
 
 /* Le paragraphe sous le titre de section */
@@ -394,14 +403,14 @@ header {
 .menu a:hover,
 .menu a:focus-visible {
   background-color: hsl(from var(--couleur-accent) h s l / 0.4);
-  /* fond plus clair au survol */
+  /* fond : la couleur d'accent à 40 %, au survol ou au clavier */
 }
 
 /* [aria-current="page"] = sélecteur d'ATTRIBUT :
    le lien qui a cet attribut, c'est-à-dire la page où l'on se trouve */
 .menu a[aria-current="page"] {
   background-color: hsl(from var(--couleur-accent) h s l / 0.25);
-  /* fond bleu : on voit sur quelle page on est */
+  /* fond : la couleur d'accent à 25 % : on voit sur quelle page on est */
 }
 
 /* ---------- Le bouton Diagnostic (3e colonne du header, tout à droite) ---------- */
@@ -418,9 +427,9 @@ header {
   font-weight: 700;
   /* texte en gras (400 = normal, 700 = gras) */
   background-color: hsl(from var(--couleur-accent) h s l / 0.1);
-  /* fond bleu */
+  /* fond : la couleur d'accent à 10 %, très léger */
   border: 1px solid rgb(90, 160, 240);
-  /* bordure : épaisseur, style, couleur */
+  /* bordure : épaisseur, style, couleur (bleu clair) */
   border-radius: 20px;
   /* coins très arrondis : forme de « pilule » */
   transition: background-color 0.2s ease;
@@ -432,7 +441,7 @@ header {
 .menu-cta:focus-visible,
 .menu-cta[aria-current="page"] {
   background-color: hsl(from var(--couleur-accent) h s l / 0.6);
-  /* bleu plus clair */
+  /* fond : la couleur d'accent à 60 %, plus marqué */
 }
 
 /* ---------- Le header sur tablette et téléphone ---------- */
@@ -551,7 +560,7 @@ header {
   margin: 0;
   /* retire la marge par défaut des titres */
   color: rgb(168, 206, 248);
-  /* blanc */
+  /* bleu très clair */
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
   /* OMBRE du texte : décalage horizontal (0), vertical (2px),
                                        flou (8px), couleur (noir à 60 %) */
@@ -691,7 +700,6 @@ header {
    ========================================================================== */
 
 .btn {
-
   display: inline-block;
   /* reste sur la ligne (comme du texte) mais accepte padding et marges
                                        dans tous les sens (comme un bloc) */
@@ -702,15 +710,19 @@ header {
   border-radius: 8px;
   /* coins arrondis */
   background-color: hsl(from var(--couleur-accent) h s l / 0.1);
+  /* fond : la couleur d'accent à 10 %, très léger */
   color: rgb(96, 157, 226);
+  /* texte bleu */
   transition: transform 0.2s ease, background-color 0.2s ease;
+  /* le mouvement et la couleur changent en douceur, en 0,2 seconde */
 }
 
 .btn:hover,
 .btn:focus-visible {
   background-color: hsl(from var(--couleur-accent) h s l / 0.6);
-  /* bleu plus clair */
-  color:white;
+  /* fond : la couleur d'accent à 60 %, plus marqué */
+  color: white;
+  /* texte blanc : il reste lisible sur le fond plus marqué */
   transform: translateY(-2px);
   /* déplace le bouton de 2px vers le HAUT : il « se soulève » */
 }
@@ -760,19 +772,28 @@ button.btn {
   /* bordure fine */
 }
 
+/* le titre de la carte, avec son badge d'icône sur la même ligne */
 .service h3 {
   display: flex;
+  /* le badge et le texte côte à côte */
   align-items: center;
+  /* centrés verticalement l'un par rapport à l'autre */
   gap: 12px;
+  /* 12px entre le badge et le texte */
   color: rgb(90, 160, 240);
+  /* titre en bleu clair */
 }
 
-
+/* l'image en haut d'une carte (« Mes domaines d'expertise » sur l'accueil) */
 .service img {
-  display: block;         /* supprime le petit espace sous l'image */
-  width: 100%;            /* toute la largeur de la carte */
-  height: auto;           /* la hauteur suit, sans déformer */
-  border-radius: 8px;     /* coins arrondis, comme les autres images */
+  display: block;
+  /* supprime le petit espace sous l'image */
+  width: 100%;
+  /* toute la largeur de la carte */
+  height: auto;
+  /* la hauteur suit, sans déformer */
+  border-radius: 8px;
+  /* coins arrondis, comme les autres images */
 }
 
 /* ---------- L'aperçu d'un site en haut d'une carte (page Réalisations) ---------- */
@@ -961,6 +982,47 @@ button.btn {
 }
 
 
+/* ---------- Le badge d'icône (cartes, « Pourquoi choisir… », valeurs, zone d'intervention) ---------- */
+/* En HTML : <span class="icone-badge"><i data-lucide="…"></i></span>
+   Le script Lucide remplace le <i> par un <svg> : c'est pour ça qu'on vise « svg » */
+
+/* le badge : un petit carré coloré, avec l'icône au centre */
+.icone-badge {
+  --couleur: var(--couleur-accent);
+  /* VARIABLE locale : la couleur du fond et de la bordure du badge */
+  display: flex;
+  /* boîte flexible, pour centrer l'icône */
+  align-items: center;
+  /* centre l'icône à la verticale */
+  justify-content: center;
+  /* centre l'icône à l'horizontale */
+  flex-shrink: 0;
+  /* le badge ne rétrécit jamais, même à côté d'un long texte */
+  width: 40px;
+  /* largeur du badge */
+  height: 40px;
+  /* hauteur du badge */
+  border-radius: 50% 20% / 10% 40%;
+  /* coins arrondis irréguliers (forme de galet) */
+  color: rgb(90, 160, 240);
+  /* couleur de l'icône : bleu clair (Lucide dessine avec currentColor) */
+  background-color: hsl(from var(--couleur) h s l / 0.1);
+  /* fond : la couleur du badge à 10 % */
+  border: 1px solid hsl(from var(--couleur) h s l / 0.3);
+  /* bordure fine : la couleur du badge à 30 % */
+}
+
+/* « .icone-badge svg » = combinateur DESCENDANT : l'icône DANS le badge */
+.icone-badge svg {
+  width: 25px;
+  /* largeur de l'icône dans le badge */
+  height: 25px;
+  /* hauteur de l'icône */
+  stroke-width: 1.75;
+  /* épaisseur du trait (2 par défaut chez Lucide) */
+}
+
+
 /* ==========================================================================
    8. LES TARIFS (page Développement)
    ========================================================================== */
@@ -989,7 +1051,7 @@ button.btn {
   padding: 4px 12px;
   /* espace intérieur */
   background-color: hsl(from var(--couleur-accent) h s l / 0.55);
-  /* fond bleu */
+  /* fond : la couleur d'accent à 55 % */
   color: white;
   /* texte blanc */
   font-size: 0.8em;
@@ -1006,7 +1068,7 @@ button.btn {
   /* 8px au-dessus, 12px en dessous */
   font-family: Didot, "Playfair Display", Georgia, serif;
   /* même police que les titres */
-  font-size: 1.8em;
+  font-size: 1.55em;
   /* prix bien visible */
   font-weight: 700;
   /* en gras */
@@ -1028,7 +1090,7 @@ button.btn {
   /* pour que la marge du haut fonctionne (un span est « en ligne ») */
   margin-top: 8px;
   /* espace au-dessus */
-  font-weight: 100;
+  font-weight: 700;
   /* en gras */
   color: rgb(90, 160, 240);
   /* bleu clair */
@@ -1040,26 +1102,6 @@ button.btn {
   /* 30 % plus grand */
   color: rgb(90, 160, 240);
   /* bleu clair */
-}
-
-.icone-badge {    
-  --couleur: var(--couleur-accent);                     /* couleur du badge : on ne la change qu'ici */
-  display: flex;                                          /* boîte flexible, pour centrer l'icône */
-  align-items: center;                                    /* centre l'icône à la verticale */
-  justify-content: center; 
-  flex-shrink: 0;                               /* centre l'icône à l'horizontale */
-  width: 40px;                                            /* largeur du badge */
-  height: 40px;                                           /* hauteur du badge */
-  border-radius: 50% 20% / 10% 40%;                       /* coins arrondis irréguliers (forme de galet) */
-  color: rgb(90, 160, 240);                            /* couleur de l'icône (Lucide utilise currentColor) */
-  background-color: hsl(from var(--couleur-accent) h s l / 0.1); /* fond : la même couleur à 10 % d'opacité */
-  border: 1px solid hsl(from var(--couleur-accent) h s l / 0.3); /* bordure fine : la même couleur à 30 % */
-}
-
-.icone-badge svg {
-  width: 25px;                                            /* largeur de l'icône dans le badge */
-  height: 25px;                                           /* hauteur de l'icône */
-  stroke-width: 1.75;                                     /* épaisseur du trait (2 par défaut chez Lucide) */
 }
 
 /* ==========================================================================
@@ -1081,7 +1123,7 @@ button.btn {
 /* ---------- Les étapes numérotées (ol.features) ---------- */
 /* ol.features = une liste <ol> qui a la classe features.
    Cette règle est écrite APRÈS « .container > ol » (partie 2) : même précision,
-   donc c'est sa largeur (820px) qui gagne */
+   donc c'est sa largeur (1000px) qui gagne */
 
 ol.features {
   list-style: none;
@@ -1144,7 +1186,7 @@ ol.features li::before {
   border-radius: 50%;
   /* …arrondi à 50 % : un cercle parfait */
   background-color: hsl(from var(--couleur-accent) h s l / 0.1);
-  /* fond bleu */
+  /* fond : la couleur d'accent à 10 % */
   color: white;
   /* chiffre en blanc */
   font-family: Didot, "Playfair Display", Georgia, serif;
@@ -1153,14 +1195,14 @@ ol.features li::before {
   /* en gras */
 }
 
-/* le titre de l'étape (« Prise de contact ») sur sa propre ligne, en bleu */
+/* le titre de l'étape (« Prise de contact ») sur sa propre ligne, couleur d'accent */
 ol.features strong {
   display: block;
   /* un strong est « en ligne » : en bloc, il prend toute la ligne */
   margin-bottom: 4px;
   /* petit espace avant le texte */
   color: hsl(from var(--couleur-accent) h s l / 0.85);
-  /* bleu clair */
+  /* la couleur d'accent à 85 % */
 }
 
 /* ---------- Les petites cartes en 2 colonnes (« Pourquoi choisir… » sur l'accueil, « Mes valeurs » sur À propos) ---------- */
@@ -1169,7 +1211,7 @@ ol.features strong {
    à précision égale c'est sa largeur qui gagne */
 .valeurs {
   max-width: 1100px;
-  /* un bloc plus étroit que le reste de la page : 940 px + 2 × 20 px */
+  /* un bloc plus étroit que le reste de la page : 1 060 px + 2 × 20 px */
 }
 
 /* La grille : 2 colonnes égales */
@@ -1211,6 +1253,7 @@ ol.features strong {
   font-weight: 700;
   /* en gras */
   color: hsl(from var(--couleur-accent) h s l / 0.85);
+  /* titre : la couleur d'accent à 85 % */
 }
 
 /* l'icône Lucide : une fois chargée, elle devient un <svg> */
@@ -1294,6 +1337,7 @@ ol.features strong {
   border-radius: 50%;
   /* un cercle */
   background-color: hsl(from var(--couleur-accent) h s l / 0.1);
+  /* fond : la couleur d'accent à 10 % */
   color: white;
   /* numéro en blanc */
   font-family: Didot, "Playfair Display", Georgia, serif;
@@ -1335,7 +1379,7 @@ ol.features strong {
   font-size: 1.3em;
   /* taille du titre de l'étape */
   color: hsl(from var(--couleur-accent) h s l / 0.85);
-  /* bleu clair, comme les autres sous-titres */
+  /* la couleur d'accent à 85 % */
 }
 
 .etapes-ligne p {
@@ -1438,12 +1482,12 @@ ol.features strong {
   /* texte un peu plus petit */
 }
 
-/* le titre du point, sur sa propre ligne, en blanc */
+/* le titre du point, sur sa propre ligne, couleur d'accent */
 .zone-points strong {
   display: block;
   /* en bloc : passe à la ligne */
   color: hsl(from var(--couleur-accent) h s l / 0.85);
-  /* titre en blanc, la phrase reste adoucie */
+  /* titre : la couleur d'accent à 85 %, la phrase reste adoucie */
 }
 
 /* Téléphone : l'image au-dessus de la liste */
@@ -2094,6 +2138,7 @@ form>button[type="submit"] {
   font-size: 1.25em;
   /* un peu plus grand que le texte */
   color: rgb(90, 160, 240);
+  /* bleu clair */
 }
 
 /* le 2e titre du formulaire (« Votre demande ») : de l'espace au-dessus pour séparer les 2 parties */
@@ -2146,15 +2191,6 @@ form .contact-titre:not(:first-child) {
   font-weight: 700;
   /* texte en gras */
 }
-
-button.btn:hover,
-button.btn:focus-visible {
-  background-color: hsl(from var(--couleur-accent) h s l / 0.6);
-  /* bleu plus clair */
-  transform: translateY(-2px);
-  /* déplace le bouton de 2px vers le HAUT : il « se soulève » */
-}
-
 
 /* ---------- Les formulaires sur téléphone ---------- */
 
@@ -2313,6 +2349,7 @@ button.btn:focus-visible {
   font-size: var(--taille-h2);
   /* même taille que les autres titres de section */
   color: rgb(90, 160, 240);
+  /* bleu clair, comme les autres titres de section */
 }
 
 /* la petite barre bleue SOUS le titre, dessinée avec ::after (pas de HTML en plus) */
@@ -2366,6 +2403,7 @@ button.btn:focus-visible {
   line-height: 1.2;
   /* lignes serrées pour un grand titre */
   color: rgb(90, 160, 240);
+  /* bleu clair, comme les autres titres de section */
 }
 
 .travail-entete p {
@@ -2464,6 +2502,7 @@ button.btn:focus-visible {
   border-radius: 50%;
   /* un cercle */
   background-color: hsl(from var(--couleur-accent) h s l / 0.1);
+  /* fond : la couleur d'accent à 10 % */
   color: white;
   /* numéro en blanc */
   font-weight: 700;
@@ -2549,8 +2588,8 @@ button.btn:focus-visible {
 .contact-liens svg {
   flex-shrink: 0;
   /* l'icône ne rétrécit jamais */
-  color: hsl(173, 73%, 40%, 0.5);
-  /* bleu clair */
+  color: hsl(from var(--couleur-accent) h s l / 0.5);
+  /* vert d'eau à 50 % (ancienne écriture, avec des virgules) */
 }
 
 /* le petit mot « E-mail », « Téléphone »… au-dessus du lien */
