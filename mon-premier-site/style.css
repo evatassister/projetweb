@@ -448,7 +448,7 @@ header {
 
 /* @media = MEDIA QUERY : les règles à l'intérieur ne s'appliquent
    QUE si la condition est vraie. Ici : écran de 1000px de large ou moins */
-@media (max-width: 1000px) {
+@media (max-width: 1240px) {
   header {
     grid-template-columns: auto auto;
     /* plus que 2 colonnes : le logo et le bouton */
@@ -459,6 +459,8 @@ header {
     /* le bouton va dans la 2e colonne… */
     grid-row: 1;
     /* …de la 1re ligne, à côté du logo */
+    white-space: nowrap;
+    /* interdire au bouton de passer à la ligne */
   }
 
   .menu {
