@@ -1024,6 +1024,37 @@ button.btn {
   /* épaisseur du trait (2 par défaut chez Lucide) */
 }
 
+/* Agrandissement d'un aperçu (lightbox) : caché tant qu'il n'est pas ciblé par un lien #id */
+.lightbox {
+    display: none;                              /* caché au départ */
+    position: fixed;                            /* fixé à l'écran, même si on fait défiler la page */
+    inset: 0;                                   /* collé aux 4 bords (raccourci de top, right, bottom, left : 0) */
+    z-index: 100;                               /* passe au-dessus de tout le reste de la page */
+    background: hsl(0 0% 0% / 0.85);            /* fond noir transparent à 85 % */
+    padding: 2rem;                              /* marge autour de l'image */
+    cursor: zoom-out;                           /* curseur loupe « − » : on comprend qu'un clic ferme */
+}
+
+/* Quand l'adresse se termine par #zoom-cabinet : l'élément est ciblé, on l'affiche */
+.lightbox:target {
+    display: flex;                              /* affiche la lightbox et active flex */
+    justify-content: center;                    /* centre l'image horizontalement */
+    align-items: center;                        /* centre l'image verticalement */
+}
+
+/* La grande image : la plus grande possible, sans jamais dépasser l'écran */
+.lightbox img {
+    max-width: 100%;                            /* jamais plus large que l'écran */
+    max-height: 100%;                           /* jamais plus haute que l'écran */
+    width: auto;                                /* garde les proportions */
+    height: auto;                               /* garde les proportions */
+    border-radius: 8px;                         /* coins légèrement arrondis */
+}
+
+/* La miniature dans la carte : curseur loupe « + » pour montrer qu'on peut agrandir */
+.service a[href^="#zoom"] {
+    cursor: zoom-in;                            /* curseur loupe « + » */
+}
 
 /* ==========================================================================
    8. LES TARIFS (page Développement)

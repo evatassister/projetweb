@@ -73,13 +73,16 @@
                              Si l'aperçu reste vide ou montre une page de connexion : remplace ce bloc par une capture,
                              <img src="images/apercu-plateforme-multi.webp" class="service-apercu" width="640" height="400" alt="…"> -->
                         <div class="apercu-direct">
-                            <iframe src="https://basesiterp.eva-gauchou.workers.dev" title="Aperçu de la plateforme multi-entreprises" loading="lazy"
-                                tabindex="-1" aria-hidden="true"></iframe>
+                            <iframe src="https://basesiterp.eva-gauchou.workers.dev"
+                                title="Aperçu de la plateforme multi-entreprises" loading="lazy" tabindex="-1"
+                                aria-hidden="true"></iframe>
                         </div>
                         <h3>Plateforme multi-entreprises</h3>
-                        <p>Gestion de plusieurs entreprises roleplay sur une même plateforme&nbsp;: comptabilité, stocks, employés, rôles, pages interconnectées, gestion d'événements, suivi de dossiers citoyens et carte de fidélité.</p>
-                        <a href="https://basesiterp.eva-gauchou.workers.dev" target="_blank" rel="noopener">Voir la plateforme multi-entreprises<span
-                                class="visuellement-cache"> (nouvel onglet)</span></a>
+                        <p>Gestion de plusieurs entreprises roleplay sur une même plateforme&nbsp;: comptabilité,
+                            stocks, employés, rôles, pages interconnectées, gestion d'événements, suivi de dossiers
+                            citoyens et carte de fidélité.</p>
+                        <a href="https://basesiterp.eva-gauchou.workers.dev" target="_blank" rel="noopener">Voir la
+                            plateforme multi-entreprises<span class="visuellement-cache"> (nouvel onglet)</span></a>
                     </article>
 
                     <article class="service">
@@ -91,13 +94,43 @@
                              Si l'aperçu reste vide ou montre une page de connexion : remplace ce bloc par une capture,
                              <img src="images/apercu-plateforme-entreprise.webp" class="service-apercu" width="640" height="400" alt="…"> -->
                         <div class="apercu-direct">
-                            <iframe src="https://federation-drive-elite-portal.passimaleva.workers.dev" title="Aperçu de la plateforme d'entreprise" loading="lazy"
-                                tabindex="-1" aria-hidden="true"></iframe>
+                            <iframe src="https://federation-drive-elite-portal.passimaleva.workers.dev"
+                                title="Aperçu de la plateforme d'entreprise" loading="lazy" tabindex="-1"
+                                aria-hidden="true"></iframe>
                         </div>
                         <h3>Plateforme d'entreprise</h3>
-                        <p>Gestion d'une entreprise roleplay&nbsp;: comptabilité, stocks, employés, rôles et gestion d'événements.</p>
-                        <a href="https://federation-drive-elite-portal.passimaleva.workers.dev" target="_blank" rel="noopener">Voir la plateforme d'entreprise<span
-                                class="visuellement-cache"> (nouvel onglet)</span></a>
+                        <p>Gestion d'une entreprise roleplay&nbsp;: comptabilité, stocks, employés, rôles et gestion
+                            d'événements.</p>
+                        <a href="https://federation-drive-elite-portal.passimaleva.workers.dev" target="_blank"
+                            rel="noopener">Voir la plateforme d'entreprise<span class="visuellement-cache"> (nouvel
+                                onglet)</span></a>
+                    </article>
+
+                    <article class="service">
+                        <!-- APERÇU EN DIRECT : la vraie page d'accueil de la plateforme, réduite à 1/3 (voir .apercu-direct
+                             dans style.css, partie 7).
+                             - loading="lazy"   : l'iframe ne se charge que quand le visiteur arrive à cet endroit
+                             - tabindex="-1"    : la touche Tab n'entre pas dedans (c'est un simple aperçu)
+                             - aria-hidden      : les lecteurs d'écran l'ignorent ; le vrai lien est plus bas dans la carte
+                             Si l'aperçu reste vide ou montre une page de connexion : remplace ce bloc par une capture,
+                             <img src="images/apercu-plateforme-entreprise.webp" class="service-apercu" width="640" height="400" alt="…"> -->
+                        <a href="#zoom-cabinet">
+                            <img src="images/avocatminiature.webp" class="service-apercu" width="640" height="364"
+                                alt="Aperçu de la plateforme de cabinet d'avocats" loading="lazy">
+                        </a>
+                        <h3>Plateforme de cabinet d'avocats</h3>
+                        <p>Gestion d'un cabinet d'avocats roleplay&nbsp;: comptabilité, employés, rôles et gestion des
+                            dossiers clients (audience, rappels, dépôt de preuves, signatures en ligne).</p>
+                        <a href="https://thiagoavocat.thiagocardenas21112000.workers.dev" target="_blank"
+                            rel="noopener">Voir la plateforme de cabinet d'avocats<span class="visuellement-cache">
+                                (nouvel
+                                onglet)</span></a>
+                        <!-- AGRANDISSEMENT : caché au départ ; s'ouvre au clic sur la miniature (#zoom-cabinet),
+     se ferme au clic n'importe où (href="#" = plus aucun élément ciblé) -->
+                        <a href="#" id="zoom-cabinet" class="lightbox">
+                            <img src="images/avocatgrand.webp" width="1877" height="1069" loading="lazy"
+                                alt="Aperçu de la plateforme de cabinet d'avocats en grand">
+                        </a>
                     </article>
                 </div>
             </div>
@@ -118,7 +151,8 @@
                         <img src="images/apercu-vitrine.svg" class="service-apercu" width="640" height="400"
                             alt="Aperçu d'un exemple de site vitrine pour une boulangerie fictive">
                         <h3>Vitrine d'entreprise</h3>
-                        <p>Un site professionnel pour présenter une activité, mettre en valeur ses services et permettre aux visiteurs de découvrir l'entreprise.</p>
+                        <p>Un site professionnel pour présenter une activité, mettre en valeur ses services et permettre
+                            aux visiteurs de découvrir l'entreprise.</p>
                         <!-- À ajouter quand la maquette sera en ligne :
                         <a href="exemples/…/index.html">Voir l'exemple de vitrine</a> -->
                     </article>
@@ -128,7 +162,8 @@
                         <img src="images/apercu-boutique.svg" class="service-apercu" width="640" height="400"
                             alt="Aperçu d'un exemple de boutique en ligne de bougies et savons fictive">
                         <h3>Boutique en ligne</h3>
-                        <p>Une boutique personnalisée pour présenter et vendre des produits directement sur internet.</p>
+                        <p>Une boutique personnalisée pour présenter et vendre des produits directement sur internet.
+                        </p>
                         <!-- À ajouter quand la maquette sera en ligne :
                         <a href="exemples/…/index.html">Voir l'exemple de boutique</a> -->
                     </article>
@@ -138,7 +173,8 @@
                         <img src="images/apercu-photos.svg" class="service-apercu" width="640" height="400"
                             alt="Aperçu d'un exemple d'album photo partagé en famille">
                         <h3>Partage de photos privé</h3>
-                        <p>Un espace réservé à une famille ou à un groupe d'amis pour partager, consulter et conserver leurs photos au même endroit.</p>
+                        <p>Un espace réservé à une famille ou à un groupe d'amis pour partager, consulter et conserver
+                            leurs photos au même endroit.</p>
                         <!-- À ajouter quand la maquette sera en ligne :
                         <a href="exemples/…/index.html">Voir l'exemple de partage de photos</a> -->
                     </article>

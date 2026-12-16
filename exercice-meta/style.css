@@ -1,34 +1,16 @@
 body {
   font: 1.2em / 1.5 sans-serif;
 }
-
-ul {
+.grid {
   list-style: none;
   margin: 0;
   padding: 0;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
 }
 
-li {
-  margin-bottom: 0.5em;
-}
-
-a {
-  display: block;
-  padding: 0.5em;
-}
-
-a {
-  border: 5px solid grey;
-}
-
-/* Ajoutez des styles ici */
-a[title] {
-  border-color: pink;
-}
-
-a[href*="contact"] {
-  border-color: orange;
-}
-a[href^="https"] {
-  border-color: green;
+.grid li {
+  border: 1px solid #666666;
+  padding: 10px;
 }
