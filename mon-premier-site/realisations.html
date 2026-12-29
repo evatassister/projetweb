@@ -64,26 +64,6 @@
                 </div>
 
                 <div class="services">
-                    <article class="service">
-                        <!-- APERÇU EN DIRECT : la vraie page d'accueil de la plateforme, réduite à 1/3 (voir .apercu-direct
-                             dans style.css, partie 7).
-                             - loading="lazy"   : l'iframe ne se charge que quand le visiteur arrive à cet endroit
-                             - tabindex="-1"    : la touche Tab n'entre pas dedans (c'est un simple aperçu)
-                             - aria-hidden      : les lecteurs d'écran l'ignorent ; le vrai lien est plus bas dans la carte
-                             Si l'aperçu reste vide ou montre une page de connexion : remplace ce bloc par une capture,
-                             <img src="images/apercu-plateforme-multi.webp" class="service-apercu" width="640" height="400" alt="…"> -->
-                        <div class="apercu-direct">
-                            <iframe src="https://basesiterp.eva-gauchou.workers.dev"
-                                title="Aperçu de la plateforme multi-entreprises" loading="lazy" tabindex="-1"
-                                aria-hidden="true"></iframe>
-                        </div>
-                        <h3>Plateforme multi-entreprises</h3>
-                        <p>Gestion de plusieurs entreprises roleplay sur une même plateforme&nbsp;: comptabilité,
-                            stocks, employés, rôles, pages interconnectées, gestion d'événements, suivi de dossiers
-                            citoyens et carte de fidélité.</p>
-                        <a href="https://basesiterp.eva-gauchou.workers.dev" target="_blank" rel="noopener">Voir la
-                            plateforme multi-entreprises<span class="visuellement-cache"> (nouvel onglet)</span></a>
-                    </article>
 
                     <article class="service">
                         <!-- APERÇU EN DIRECT : la vraie page d'accueil de la plateforme, réduite à 1/3 (voir .apercu-direct
@@ -130,6 +110,33 @@
                         <a href="#" id="zoom-cabinet" class="lightbox">
                             <img src="images/avocatgrand.webp" width="1877" height="1069" loading="lazy"
                                 alt="Aperçu de la plateforme de cabinet d'avocats en grand">
+                        </a>
+                    </article>
+
+                    <article class="service">
+                        <!-- APERÇU EN DIRECT : la vraie page d'accueil de la plateforme, réduite à 1/3 (voir .apercu-direct
+                             dans style.css, partie 7).
+                             - loading="lazy"   : l'iframe ne se charge que quand le visiteur arrive à cet endroit
+                             - tabindex="-1"    : la touche Tab n'entre pas dedans (c'est un simple aperçu)
+                             - aria-hidden      : les lecteurs d'écran l'ignorent ; le vrai lien est plus bas dans la carte
+                             Si l'aperçu reste vide ou montre une page de connexion : remplace ce bloc par une capture,
+                             <img src="images/apercu-plateforme-entreprise.webp" class="service-apercu" width="640" height="400" alt="…"> -->
+                        <a href="#zoom-plateforme">
+                            <img src="images/miniature-basesiterp.webp" class="service-apercu" width="640" height="362"
+                                alt="Aperçu de la plateforme de gestion d'entreprises de serveur roleplay" loading="lazy">
+                        </a>
+                        <h3>Plateforme de gestion d'entreprises</h3>
+                        <p>Gestion d'une plateforme de gestion d'entreprises de serveur roleplay&nbsp;: comptabilité, employés, rôles, gestion des
+                           joueurs et gestion du serveur de jeu.</p>
+                        <a href="https://basesiterp.eva-gauchou.workers.dev/" target="_blank"
+                            rel="noopener">Voir la plateforme de gestion d'entreprises<span class="visuellement-cache">
+                                (nouvel
+                                onglet)</span></a>
+                        <!-- AGRANDISSEMENT : caché au départ ; s'ouvre au clic sur la miniature (#zoom-plateforme),
+     se ferme au clic n'importe où (href="#" = plus aucun élément ciblé) -->
+                        <a href="#" id="zoom-plateforme" class="lightbox">
+                            <img src="images/basesiterp.webp" width="1880" height="1063" loading="lazy"
+                                alt="Aperçu de la plateforme de gestion d'entreprises de serveur roleplay en grand">
                         </a>
                     </article>
                 </div>
