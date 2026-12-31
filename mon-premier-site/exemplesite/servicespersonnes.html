@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Lato:wght@400;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Lato:wght@400;700&family=Fredoka:wght@300..700&display=swap"
         rel="stylesheet">
     <style>
         * {
@@ -28,15 +28,33 @@
 
         body {
             padding: 0 0 1em;
+            background-color: #003366;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: "Fredoka", Georgia, serif;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1350px;
+            padding: 0 20px;
+            margin: 0 auto;
         }
 
         header {
             display: flex;
+            position: sticky;
+            top: 0;
+            z-index: 10;
             justify-content: space-between;
             align-items: center;
-            background-color: #5472AE;
+            background-color: #425B8A;
             color: #fff;
-            padding: 0.5em 1em;
+            padding: 0.3em;
         }
 
         .menu ul {
@@ -68,15 +86,49 @@
         }
 
         .banniere img {
-            width: 50%;
+            width: 40%;
             height: auto;
             margin: 0;
-            padding-top: 1.5em;
+            padding-top: 1em;
         }
 
         .banniere-contenu {
             background-color: #8EA2C6;
-            padding: 0.5em;
+            padding: 0.1em;
+        }
+
+        .banniere-contenu h1 {
+            font-size: 2.2em;
+            color: #22427C;
+            text-transform: uppercase;
+        }
+
+        .banniere-contenu p {
+            color: #22427C;
+        }
+
+        h1::after {
+            content: "";
+            display: block;
+            width: 220px;
+            height: 4px;
+            background-color: #5472AE;
+            margin: 10px auto 0;
+            border-radius: 50% / 100%;
+        }
+
+        h2::after {
+            content: "";
+            display: block;
+            width: 160px;
+            height: 4px;
+            background-color: white;
+            margin: 10px auto 0;
+            border-radius: 50% / 100%;
+        }
+
+        .banniere-contenu p {
+            font-size: 1.3em;
         }
 
         .lien-evitement {
@@ -100,7 +152,7 @@
 
         .logo img {
             display: block;
-            height: 48px;
+            height: 70px;
             width: auto;
         }
 
@@ -113,6 +165,22 @@
             padding: 1em 1em;
         }
 
+        .section-title {
+            text-align: center;
+            margin-top: 100px;
+            color: white;
+
+        }
+
+        .section-title h2 {
+            font-size: 2em;
+            text-transform: uppercase;
+        }
+
+        .section-title p {
+            font-size: 1.2em;
+        }
+
         .services {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -123,11 +191,15 @@
         }
 
         .service {
-           position: relative;
-           background-color: #56739A; 
-           padding: 24px;
-           border-radius: 12px;
-           border: 1px solid #067790;
+            position: relative;
+            background-color: #357AB7;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid #067790;
+        }
+
+        .service h3 {
+            color: #DFF2FF;
         }
 
         .service img {
@@ -138,6 +210,142 @@
             object-fit: cover;
             border-radius: 8px;
         }
+
+        footer {
+            padding-top: clamp(10px, 6vw, 34px);
+            /* espace intérieur au-dessus des colonnes */
+            background-color: rgb(20, 20, 40);
+            /* fond légèrement plus clair que la page */
+            border-top: 1px solid rgb(55, 55, 95);
+            /* un trait fin pour séparer du contenu */
+            color: rgb(190, 190, 215);
+            /* texte un peu adouci */
+            font-size: 0.9em;
+            /* texte un peu plus petit */
+        }
+
+        /* les 4 colonnes : la 1re (la marque) un peu plus large */
+        .footer-grille {
+            display: grid;
+            /* GRILLE… */
+            grid-template-columns: repeat(4, 1fr);
+            /* 1,4 part pour la marque, puis 3 colonnes d'1 part */
+            gap: 40px;
+            /* espace entre les colonnes */
+        }
+
+        /* les titres des colonnes : petits, en majuscules espacées, comme le sur-titre */
+        .footer-titre {
+            margin: 0 0 14px;
+            /* seulement 14px en dessous */
+            font-family: inherit;
+            /* Lato au lieu de la police des titres */
+            font-size: 0.8em;
+            /* petit */
+            font-weight: 600;
+            /* en gras */
+            letter-spacing: 0.15em;
+            /* lettres espacées */
+            text-transform: uppercase;
+            /* en majuscules */
+            color: rgb(90, 160, 240);
+            /* bleu clair */
+        }
+
+        .footer-titre::after {
+            content: "";
+            display: block;
+            width: 50px;
+            height: 4px;
+            background-color: white;
+            margin: 10px auto 0;
+            border-radius: 50% / 100%;
+        }
+
+        /* « footer p » = les paragraphes DANS le footer */
+        footer p {
+            margin: 0 0 5px;
+            line-height: 1.6;
+            /* lignes un peu aérées */
+            text-align: center;
+            /* texte centré, comme les titres */
+        }
+
+        footer ul {
+            list-style: none;
+            /* pas de puces */
+            margin: 0;
+            /* pas de marge par défaut */
+            padding: 0;
+            /* pas de décalage à gauche */
+            display: grid;
+            /* grille d'une colonne : sert à utiliser « gap » */
+            gap: 8px;
+            /* espace entre les liens */
+            text-align: center;
+        }
+
+        footer a {
+            color: rgb(190, 190, 215);
+            /* même couleur que le texte du footer */
+            text-decoration: none;
+            /* pas soulignés */
+
+        }
+
+        footer a:hover,
+        footer a:focus-visible {
+            color: white;
+            /* plus clair au survol */
+            text-decoration: underline;
+            /* le soulignement revient au survol */
+        }
+
+        .footer-marque {
+            text-align: center;
+        }
+
+        /* le logo dans la 1re colonne */
+        .footer-marque .logo {
+            display: inline-block;
+            /* accepte une marge du bas (un lien est « en ligne ») */
+            margin-bottom: 5px;
+            /* espace sous le logo */
+        }
+
+        /* la barre du bas : copyright à gauche, liens légaux à droite */
+        .footer-bas {
+            display: flex;
+            /* en ligne */
+            flex-wrap: wrap;
+            /* passe à la ligne s'il manque de place */
+            justify-content: space-between;
+            /* un élément à chaque bout */
+            gap: 12px;
+            /* 12px entre le copyright et les liens */
+            margin-top: 10px;
+            /* espace sous les colonnes */
+            padding-top: 20px;
+            /* espace au-dessus du texte (sous le trait)… */
+            padding-bottom: 20px;
+            /* …et en dessous */
+            border-top: 1px solid rgb(55, 55, 95);
+            /* trait de séparation */
+            font-size: 0.85em;
+            /* texte plus petit */
+        }
+
+        .footer-bas p {
+            margin: 0;
+            /* pas de marge : la barre reste fine */
+        }
+
+        .footer-bas ul {
+            display: flex;
+            /* les liens légaux côte à côte (au lieu de l'un sous l'autre) */
+            gap: 20px;
+            /* 20px entre les liens */
+        }
     </style>
 
 </head>
@@ -147,8 +355,8 @@
     <a href="#contenu" class="lien-evitement">Aller au contenu</a>
 
     <header>
-        <a href="servicespersonnes.html" class="logo"><img src="../images/faviconservicesp.webp"
-                alt="Maisonelle, retour à l'accueil" width="48" height="48"></a>
+        <a href="servicespersonnes.html" class="logo"><img src="../images/servicespersonnes1.webp"
+                alt="Maisonelle, retour à l'accueil" width="100" height="67"></a>
         <nav class="menu" aria-label="Menu principal">
             <ul>
                 <li><a href="servicespersonnes.html" aria-current="page">Accueil</a></li>
@@ -163,7 +371,7 @@
             <img src="../images/servicespersonnes.webp" alt="" width="1200" height="400">
 
             <div class="banniere-contenu">
-                <h1>Services à la personne</h1>
+                <h1>Une aide à domicile sur mesure</h1>
                 <p>Maisonelle est une entreprise de services à domicile qui vous accompagne au quotidien en proposant
                     des prestations adaptées à vos besoins. Notre priorité est de vous offrir un service de qualité,
                     personnalisé et bienveillant, afin de simplifier votre quotidien et vous permettre de profiter
@@ -217,13 +425,13 @@
         </section>
     </main>
 
- <footer>
+    <footer>
         <div class="container footer-grille">
 
             <!-- Colonne 1 : la marque -->
             <div class="footer-marque">
-        <a href="servicespersonnes.html" class="logo"><img src="../images/faviconservicesp.webp"
-                alt="Maisonelle, retour à l'accueil" width="48" height="48"></a>
+                <a href="servicespersonnes.html" class="logo"><img src="../images/servicespersonnes1.webp"
+                        alt="Maisonelle, retour à l'accueil" width="100" height="67"></a>
                 <p>Services à la personne.</p>
             </div>
 
@@ -231,8 +439,8 @@
             <nav aria-label="Plan du site">
                 <h2 class="footer-titre">Navigation</h2>
                 <ul>
-                <li><a href="servicespersonnes.html">Accueil</a></li>
-                <li><a href="contactsp.html">Contact</a></li>
+                    <li><a href="servicespersonnes.html">Accueil</a></li>
+                    <li><a href="contactsp.html">Contact</a></li>
                 </ul>
             </nav>
 
@@ -245,7 +453,7 @@
             <div>
                 <h2 class="footer-titre">Contact</h2>
                 <ul>
-                    <li><a href="contact.html">Formulaire de contact</a></li>
+                    <li><a href="contactsp.html">Formulaire de contact</a></li>
 
                 </ul>
             </div>
@@ -254,8 +462,8 @@
         <div class="container footer-bas">
             <p>&copy; 2026 Maisonelle (site fictif). Tous droits réservés.</p>
             <ul>
-                <li><a href="mentions-legales.html">Mentions légales</a></li>
-                <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+                <li><a href="../mentions-legales.html">Mentions légales</a></li>
+                <li><a href="../confidentialite.html">Politique de confidentialité</a></li>
             </ul>
         </div>
     </footer>
